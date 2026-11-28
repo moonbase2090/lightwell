@@ -1,0 +1,46 @@
+{
+  "source_head": "0ddc8e94be23a62993d081c3473be292d992b820",
+  "source_tree": "bc82b8ad2a1525b445be1d1b200f50f1e0023115",
+  "tracked_source_diff": "empty",
+  "cases": {
+    "portal": {
+      "case": "portal",
+      "backend": "/usr/libexec/xdg-desktop-portal-gtk",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_preserved_workspace_and_source": true,
+      "no_picker_left_visible": true
+    },
+    "zenity": {
+      "case": "zenity",
+      "backend": "/usr/bin/zenity",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_preserved_workspace_and_source": true,
+      "no_picker_left_visible": true
+    },
+    "kdialog": {
+      "case": "kdialog",
+      "backend": "/usr/bin/kdialog",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_preserved_workspace_and_source": true,
+      "no_picker_left_visible": true
+    },
+    "failures": {
+      "case": "failures",
+      "backend": "/usr/bin/zenity",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_preserved_workspace_and_source": true,
+      "no_picker_left_visible": true,
+      "empty_error_visible": true,
+      "loaded_error_preserved_source": true,
+      "spawn_error_visible": true,
+      "retry_succeeded_and_cleared_error": true
+    }
+  },
+  "vm_state_after_proof": "terminated",
+  "screenshot_processing": "Original window captures; no screenshot edits. OCR inputs are separate and omitted.",
+  "package_hash_labels": "Stable filenames lightwell.deb and lightwell.rpm replace generated package filenames."
+}

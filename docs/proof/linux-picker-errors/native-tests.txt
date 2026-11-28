@@ -1,0 +1,975 @@
+Frontend tests
+-
+  duration_ms: 1.093148
+  type: 'test'
+  ...
+# Subtest: handles Rust block comments, string escapes, guarded arms, and payload variants
+ok 316 - handles Rust block comments, string escapes, guarded arms, and payload variants
+  ---
+  duration_ms: 1.037808
+  type: 'test'
+  ...
+# Subtest: keeps a Rust lifetime from masking the rest of the file and ignores enum mentions that are not transitions
+ok 317 - keeps a Rust lifetime from masking the rest of the file and ignores enum mentions that are not transitions
+  ---
+  duration_ms: 0.777003
+  type: 'test'
+  ...
+# Subtest: ignores TypeScript enum comparisons inside a switch case
+ok 318 - ignores TypeScript enum comparisons inside a switch case
+  ---
+  duration_ms: 0.543246
+  type: 'test'
+  ...
+# Subtest: detects assignment to the matched Rust state and merges duplicate transitions
+ok 319 - detects assignment to the matched Rust state and merges duplicate transitions
+  ---
+  duration_ms: 0.596696
+  type: 'test'
+  ...
+# Subtest: bounds large charts with explicit summary states and transition counts
+ok 320 - bounds large charts with explicit summary states and transition counts
+  ---
+  duration_ms: 7.19216
+  type: 'test'
+  ...
+# Subtest: caps transition evidence independently of the state cap
+ok 321 - caps transition evidence independently of the state cap
+  ---
+  duration_ms: 10.707257
+  type: 'test'
+  ...
+# Subtest: omitted counts include machines after a budget is exhausted
+ok 322 - omitted counts include machines after a budget is exhausted
+  ---
+  duration_ms: 6.002153
+  type: 'test'
+  ...
+# Subtest: ranks an acyclic chain into rows and a cycle by distance from its entry
+ok 323 - ranks an acyclic chain into rows and a cycle by distance from its entry
+  ---
+  duration_ms: 3.038922
+  type: 'test'
+  ...
+# Subtest: starts a cycle at its initial state, or where an earlier state enters it
+ok 324 - starts a cycle at its initial state, or where an earlier state enters it
+  ---
+  duration_ms: 5.086334
+  type: 'test'
+  ...
+# Subtest: places states downstream of a cycle below its last row
+ok 325 - places states downstream of a cycle below its last row
+  ---
+  duration_ms: 1.133353
+  type: 'test'
+  ...
+# Subtest: routes shortcuts and cycle back-edges around non-endpoint states
+ok 326 - routes shortcuts and cycle back-edges around non-endpoint states
+  ---
+  duration_ms: 1.481003
+  type: 'test'
+  ...
+# Subtest: routes two-way transitions on distinct paths
+ok 327 - routes two-way transitions on distinct paths
+  ---
+  duration_ms: 0.667384
+  type: 'test'
+  ...
+# Subtest: routes a self-loop outside its state card
+ok 328 - routes a self-loop outside its state card
+  ---
+  duration_ms: 0.566328
+  type: 'test'
+  ...
+# Subtest: keeps a self-loop separate from an incoming transition
+ok 329 - keeps a self-loop separate from an incoming transition
+  ---
+  duration_ms: 0.286704
+  type: 'test'
+  ...
+# Subtest: contains multiple self-loops without crossing a neighboring state
+ok 330 - contains multiple self-loops without crossing a neighboring state
+  ---
+  duration_ms: 0.751451
+  type: 'test'
+  ...
+# Subtest: lays out cycles and disconnected states deterministically without overlaps
+ok 331 - lays out cycles and disconnected states deterministically without overlaps
+  ---
+  duration_ms: 0.774609
+  type: 'test'
+  ...
+# Subtest: returns an empty bounded layout when no state machine is detected
+ok 332 - returns an empty bounded layout when no state machine is detected
+  ---
+  duration_ms: 0.148305
+  type: 'test'
+  ...
+# Subtest: labels TypeScript transitions with the if guard that wraps them
+ok 333 - labels TypeScript transitions with the if guard that wraps them
+  ---
+  duration_ms: 0.591436
+  type: 'test'
+  ...
+# Subtest: labels a Rust return with the if that wraps it when the arm has no guard
+ok 334 - labels a Rust return with the if that wraps it when the arm has no guard
+  ---
+  duration_ms: 0.242177
+  type: 'test'
+  ...
+# Subtest: reads guard labels at the right offset after astral characters in comments and strings
+ok 335 - reads guard labels at the right offset after astral characters in comments and strings
+  ---
+  duration_ms: 0.610113
+  type: 'test'
+  ...
+# Subtest: swift highlighter registers Monarch provider on first call
+ok 336 - swift highlighter registers Monarch provider on first call
+  ---
+  duration_ms: 2.658318
+  type: 'test'
+  ...
+# Subtest: swift highlighter skips register when swift is already present
+ok 337 - swift highlighter skips register when swift is already present
+  ---
+  duration_ms: 3.356757
+  type: 'test'
+  ...
+# Subtest: parseSwiftSource records import modules and keeps symbol lines after block comments
+ok 338 - parseSwiftSource records import modules and keeps symbol lines after block comments
+  ---
+  duration_ms: 1.857799
+  type: 'test'
+  ...
+# Subtest: swift fixture lists targets, imports, and top-level symbols
+ok 339 - swift fixture lists targets, imports, and top-level symbols
+  ---
+  duration_ms: 13.136614
+  type: 'test'
+  ...
+# Subtest: swift fixture extracts targets, files, symbols, and import edges
+ok 340 - swift fixture extracts targets, files, symbols, and import edges
+  ---
+  duration_ms: 2.386921
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes swift modules when Package.swift is present
+ok 341 - cargo extraction includes swift modules when Package.swift is present
+  ---
+  duration_ms: 35.283621
+  type: 'test'
+  ...
+# Subtest: Package.swift alone opens a workspace without Cargo.toml
+ok 342 - Package.swift alone opens a workspace without Cargo.toml
+  ---
+  duration_ms: 4.21511
+  type: 'test'
+  ...
+# Subtest: swift workspace fingerprint matches Rust swift:target:basename:hash format
+ok 343 - swift workspace fingerprint matches Rust swift:target:basename:hash format
+  ---
+  duration_ms: 5.208077
+  type: 'test'
+  ...
+# Subtest: xcodeproj without Package.swift discovers targets and files
+ok 344 - xcodeproj without Package.swift discovers targets and files
+  ---
+  duration_ms: 3.164399
+  type: 'test'
+  ...
+# Subtest: definition IPC validates names, block IDs and one-based positions
+ok 345 - definition IPC validates names, block IDs and one-based positions
+  ---
+  duration_ms: 1.909168
+  type: 'test'
+  ...
+# Subtest: Tauri map, project notes, and editor IPC responses pass boundary checks
+ok 346 - Tauri map, project notes, and editor IPC responses pass boundary checks
+  ---
+  duration_ms: 1.399217
+  type: 'test'
+  ...
+# Subtest: language pack IPC parses loaded and invalid entries
+ok 347 - language pack IPC parses loaded and invalid entries
+  ---
+  duration_ms: 1.513951
+  type: 'test'
+  ...
+# Subtest: notes Git IPC validates states and commit receipts
+ok 348 - notes Git IPC validates states and commit receipts
+  ---
+  duration_ms: 0.430812
+  type: 'test'
+  ...
+# Subtest: range IPC preserves exact count and endpoints and rejects impossible empty ranges
+ok 349 - range IPC preserves exact count and endpoints and rejects impossible empty ranges
+  ---
+  duration_ms: 0.37357
+  type: 'test'
+  ...
+# Subtest: remove sends the loaded revision when the notes CAS flag is on
+ok 350 - remove sends the loaded revision when the notes CAS flag is on
+  ---
+  duration_ms: 1.639779
+  type: 'test'
+  ...
+# Subtest: remove sends no revision when the notes CAS flag is off
+ok 351 - remove sends no revision when the notes CAS flag is off
+  ---
+  duration_ms: 0.168403
+  type: 'test'
+  ...
+# Subtest: remove sends a null revision for a note that was not loaded
+ok 352 - remove sends a null revision for a note that was not loaded
+  ---
+  duration_ms: 0.141683
+  type: 'test'
+  ...
+# Subtest: theme preference accepts only the four saved choices
+ok 353 - theme preference accepts only the four saved choices
+  ---
+  duration_ms: 0.914332
+  type: 'test'
+  ...
+# Subtest: stored theme falls back to the Blueprint default when the value is missing or invalid
+ok 354 - stored theme falls back to the Blueprint default when the value is missing or invalid
+  ---
+  duration_ms: 0.367162
+  type: 'test'
+  ...
+# Subtest: theme storage failures leave the session on the Blueprint default
+ok 355 - theme storage failures leave the session on the Blueprint default
+  ---
+  duration_ms: 0.307091
+  type: 'test'
+  ...
+# Subtest: saving a theme writes the preference and resolution follows system only for that choice
+ok 356 - saving a theme writes the preference and resolution follows system only for that choice
+  ---
+  duration_ms: 0.303814
+  type: 'test'
+  ...
+# Subtest: tree selection opens source by default and only stored show-details changes that
+ok 357 - tree selection opens source by default and only stored show-details changes that
+  ---
+  duration_ms: 0.870921
+  type: 'test'
+  ...
+# Subtest: tree selection choice survives unreadable storage by keeping the default
+ok 358 - tree selection choice survives unreadable storage by keeping the default
+  ---
+  duration_ms: 0.242115
+  type: 'test'
+  ...
+# Subtest: text size clamps scales to a tenth and code size to a pixel
+ok 359 - text size clamps scales to a tenth and code size to a pixel
+  ---
+  duration_ms: 1.142505
+  type: 'test'
+  ...
+# Subtest: text size steps stop at the bounds
+ok 360 - text size steps stop at the bounds
+  ---
+  duration_ms: 0.217914
+  type: 'test'
+  ...
+# Subtest: text size parsing fills and rejects bad stored values
+ok 361 - text size parsing fills and rejects bad stored values
+  ---
+  duration_ms: 1.079234
+  type: 'test'
+  ...
+# Subtest: text size storage returns the defaults when it throws
+ok 362 - text size storage returns the defaults when it throws
+  ---
+  duration_ms: 0.524285
+  type: 'test'
+  ...
+# Subtest: text size formatting and code or edge pixels are fixed numbers
+ok 363 - text size formatting and code or edge pixels are fixed numbers
+  ---
+  duration_ms: 0.195507
+  type: 'test'
+  ...
+# Subtest: stylesheet raises the small defaults and scales ui text separately from labels
+ok 364 - stylesheet raises the small defaults and scales ui text separately from labels
+  ---
+  duration_ms: 1.272174
+  type: 'test'
+  ...
+# Subtest: the app applies the stored sizes to the shell, the map labels, and the source view
+ok 365 - the app applies the stored sizes to the shell, the map labels, and the source view
+  ---
+  duration_ms: 1.207079
+  type: 'test'
+  ...
+# Subtest: preview upload-artifact steps are pinned to a full commit SHA
+ok 366 - preview upload-artifact steps are pinned to a full commit SHA
+  ---
+  duration_ms: 1.06398
+  type: 'test'
+  ...
+# Subtest: layout drops connections whose ends are not on the map and styles the rest
+ok 367 - layout drops connections whose ends are not on the map and styles the rest
+  ---
+  duration_ms: 107.301267
+  type: 'test'
+  ...
+# Subtest: layout keeps an isolated block and returns nothing for an empty map
+ok 368 - layout keeps an isolated block and returns nothing for an empty map
+  ---
+  duration_ms: 11.681464
+  type: 'test'
+  ...
+# Subtest: emphasis highlights a block and its direct neighbors and fades the rest
+ok 369 - emphasis highlights a block and its direct neighbors and fades the rest
+  ---
+  duration_ms: 0.802712
+  type: 'test'
+  ...
+# Subtest: emphasis uses the feature membership and paints crate-to-crate edges teal
+ok 370 - emphasis uses the feature membership and paints crate-to-crate edges teal
+  ---
+  duration_ms: 0.310162
+  type: 'test'
+  ...
+# Subtest: emphasis leaves every block readable when nothing is selected
+ok 371 - emphasis leaves every block readable when nothing is selected
+  ---
+  duration_ms: 0.337276
+  type: 'test'
+  ...
+# Subtest: noted cards carry their note text and open callback; other cards do not
+ok 372 - noted cards carry their note text and open callback; other cards do not
+  ---
+  duration_ms: 0.375249
+  type: 'test'
+  ...
+# Subtest: a commit's added connection is highlighted on the graph
+ok 373 - a commit's added connection is highlighted on the graph
+  ---
+  duration_ms: 0.365092
+  type: 'test'
+  ...
+# Subtest: a commit's changed blocks stay lit and carry their counts while the rest dims
+ok 374 - a commit's changed blocks stay lit and carry their counts while the rest dims
+  ---
+  duration_ms: 0.24976
+  type: 'test'
+  ...
+# Subtest: atlas layout is deterministic, bounded, and preserves every outline node
+ok 375 - atlas layout is deterministic, bounded, and preserves every outline node
+  ---
+  duration_ms: 12.40801
+  type: 'test'
+  ...
+# Subtest: atlas layout retains deeply grouped nodes after their regions become too small to label
+ok 376 - atlas layout retains deeply grouped nodes after their regions become too small to label
+  ---
+  duration_ms: 3.902204
+  type: 'test'
+  ...
+# Subtest: atlas layout leaves positive drawable space through deep folder nesting
+ok 377 - atlas layout leaves positive drawable space through deep folder nesting
+  ---
+  duration_ms: 0.777647
+  type: 'test'
+  ...
+# Subtest: focused lens counts containment and depends-on, and draws only depends-on curves
+ok 378 - focused lens counts containment and depends-on, and draws only depends-on curves
+  ---
+  duration_ms: 0.523031
+  type: 'test'
+  ...
+# Subtest: a module with no depends-on link still reports its parent contains edge
+ok 379 - a module with no depends-on link still reports its parent contains edge
+  ---
+  duration_ms: 0.224333
+  type: 'test'
+  ...
+# Subtest: selection dims unrelated leaves and leaves ancestor folders at full strength
+ok 380 - selection dims unrelated leaves and leaves ancestor folders at full strength
+  ---
+  duration_ms: 0.403832
+  type: 'test'
+  ...
+# Subtest: labels ellipsize to the cell width and a short name is kept
+ok 381 - labels ellipsize to the cell width and a short name is kept
+  ---
+  duration_ms: 0.190137
+  type: 'test'
+  ...
+# Subtest: framing a tiny cell keeps it inside the atlas and larger than the cell
+ok 382 - framing a tiny cell keeps it inside the atlas and larger than the cell
+  ---
+  duration_ms: 0.426523
+  type: 'test'
+  ...
+# Subtest: a release folder of many files stays within the leaf weight cap of a single crate file
+ok 383 - a release folder of many files stays within the leaf weight cap of a single crate file
+  ---
+  duration_ms: 1.262754
+  type: 'test'
+  ...
+# Subtest: atlas outline respects expansion and keeps ancestors of search matches
+ok 384 - atlas outline respects expansion and keeps ancestors of search matches
+  ---
+  duration_ms: 1.05054
+  type: 'test'
+  ...
+# Subtest: atlas outline keeps only changed branches without losing their ancestors
+ok 385 - atlas outline keeps only changed branches without losing their ancestors
+  ---
+  duration_ms: 0.21844
+  type: 'test'
+  ...
+# Subtest: atlas fit shows top-level groups and keeps file and nested labels hidden
+ok 386 - atlas fit shows top-level groups and keeps file and nested labels hidden
+  ---
+  duration_ms: 0.227266
+  type: 'test'
+  ...
+# Subtest: atlas label detail follows on-screen dimensions and configured text size
+ok 387 - atlas label detail follows on-screen dimensions and configured text size
+  ---
+  duration_ms: 0.144494
+  type: 'test'
+  ...
+# Subtest: a layer wider than the row cap wraps into rows no wider than the cap
+ok 388 - a layer wider than the row cap wraps into rows no wider than the cap
+  ---
+  duration_ms: 1.294044
+  type: 'test'
+  ...
+# Subtest: wrapped nodes never overlap
+ok 389 - wrapped nodes never overlap
+  ---
+  duration_ms: 0.54486
+  type: 'test'
+  ...
+# Subtest: a layer at or under the cap keeps its ELK positions
+ok 390 - a layer at or under the cap keeps its ELK positions
+  ---
+  duration_ms: 0.961862
+  type: 'test'
+  ...
+# Subtest: layers below a wrapped layer move down by the extra rows
+ok 391 - layers below a wrapped layer move down by the extra rows
+  ---
+  duration_ms: 0.257856
+  type: 'test'
+  ...
+# Subtest: the Modules layout keeps a 212-child root within the row cap
+ok 392 - the Modules layout keeps a 212-child root within the row cap
+  ---
+  duration_ms: 369.332762
+  type: 'test'
+  ...
+# Subtest: a wrapped layer stays centred under its parent
+ok 393 - a wrapped layer stays centred under its parent
+  ---
+  duration_ms: 176.744754
+  type: 'test'
+  ...
+# Subtest: web pack maps Monaco ids per extension
+ok 394 - web pack maps Monaco ids per extension
+  ---
+  duration_ms: 3.130968
+  type: 'test'
+  ...
+# Subtest: web fixture lists peers, configs, and routes
+ok 395 - web fixture lists peers, configs, and routes
+  ---
+  duration_ms: 8.553068
+  type: 'test'
+  ...
+# Subtest: comparison and shift operators do not block later exports
+ok 396 - comparison and shift operators do not block later exports
+  ---
+  duration_ms: 0.310487
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes web modules by default
+ok 397 - cargo extraction includes web modules by default
+  ---
+  duration_ms: 31.71625
+  type: 'test'
+  ...
+# Subtest: extraction opens a JavaScript-only project without Cargo.toml
+ok 398 - extraction opens a JavaScript-only project without Cargo.toml
+  ---
+  duration_ms: 4.97787
+  type: 'test'
+  ...
+1..398
+# tests 398
+# suites 0
+# pass 398
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6059.004696
+
+
+Native Linux tests
+eatures v0.3.1
+  Downloaded field-offset v0.3.6
+  Downloaded fnv v1.0.7
+  Downloaded crypto-common v0.2.2
+  Downloaded chrono v0.4.45
+  Downloaded brotli-decompressor v6.0.1
+  Downloaded bitflags v1.3.2
+  Downloaded futures-macro v0.3.34
+  Downloaded flate2 v1.1.10
+  Downloaded equivalent v1.0.2
+  Downloaded derive_more v2.1.1
+  Downloaded darling_core v0.24.1
+  Downloaded concurrent-queue v2.5.0
+  Downloaded cairo-rs v0.22.11
+  Downloaded fs2 v0.4.3
+  Downloaded digest v0.11.3
+  Downloaded bs58 v0.5.1
+  Downloaded dpi v0.1.2
+  Downloaded defmt-macros v1.1.1
+  Downloaded defmt v1.1.1
+  Downloaded cssparser-macros v0.7.1
+  Downloaded crypto-common v0.1.7
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded crossbeam-channel v0.5.17
+  Downloaded cpufeatures v0.2.17
+  Downloaded cargo-platform v0.3.3
+  Downloaded cairo-sys-rs v0.22.9
+  Downloaded bitflags v2.13.2
+  Downloaded bit-vec v0.10.2
+  Downloaded errno v0.3.14
+  Downloaded downcast-rs v1.2.1
+  Downloaded defmt-parser v1.0.0
+  Downloaded cssparser v0.38.0
+  Downloaded crc32fast v1.5.2
+  Downloaded cookie v0.18.3
+  Downloaded cfg-if v1.0.5
+  Downloaded byteorder v1.5.0
+  Downloaded block-buffer v0.12.1
+  Downloaded gdkwayland-sys v0.19.0
+  Downloaded deranged v0.5.8
+  Downloaded ctor v1.0.13
+  Downloaded aho-corasick v1.1.5
+  Downloaded cc v1.6.0
+  Downloaded arraydeque v0.5.1
+  Downloaded anyhow v1.0.104
+  Downloaded futures-task v0.3.34
+  Downloaded form_urlencoded v1.2.3
+  Downloaded event-listener-strategy v0.5.4
+  Downloaded autocfg v1.5.1
+  Downloaded atk-sys v0.19.0
+  Downloaded async-channel v2.5.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling serde_core v1.0.229
+   Compiling libc v0.2.190
+   Compiling smallvec v1.16.2
+   Compiling winnow v1.0.4
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling pkg-config v0.3.34
+   Compiling heck v0.5.0
+   Compiling target-lexicon v0.13.5
+   Compiling version-compare v0.2.1
+   Compiling system-deps v9.0.1
+   Compiling icu_properties_data v2.3.0
+   Compiling icu_normalizer_data v2.3.0
+   Compiling memchr v2.8.3
+   Compiling cfg-expr v0.20.11
+   Compiling syn v3.0.6
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling syn v2.0.119
+   Compiling siphasher v1.0.4
+   Compiling phf_shared v0.14.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling fastrand v2.5.0
+   Compiling pin-project-lite v0.2.17
+   Compiling phf_generator v0.14.0
+   Compiling autocfg v1.5.1
+   Compiling futures-core v0.3.34
+   Compiling parking_lot_core v0.9.12
+   Compiling thiserror v2.0.21
+   Compiling hashbrown v0.17.1
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling serde_spanned v1.1.1
+   Compiling toml v1.1.6+spec-1.1.0
+   Compiling semver v1.0.28
+   Compiling bitflags v2.13.2
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.14.2
+   Compiling typeid v1.0.3
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling writeable v0.6.4
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling litemap v0.8.3
+   Compiling erased-serde v0.4.10
+   Compiling itoa v1.0.18
+   Compiling utf8_iter v1.0.4
+   Compiling slab v0.4.12
+   Compiling anyhow v1.0.104
+   Compiling new_debug_unreachable v1.0.6
+   Compiling futures-task v0.3.34
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling phf_codegen v0.14.0
+   Compiling string_cache_codegen v0.11.2
+   Compiling log v0.4.34
+   Compiling serde_json v1.0.151
+   Compiling precomputed-hash v0.1.1
+   Compiling parking_lot v0.12.5
+   Compiling futures-channel v0.3.34
+   Compiling web_atoms v0.3.0
+   Compiling string_cache v0.11.0
+   Compiling dtoa v1.0.11
+   Compiling synstructure v0.14.0
+   Compiling glib-sys v0.22.11
+   Compiling gobject-sys v0.22.9
+   Compiling gio-sys v0.22.11
+   Compiling darling_core v0.24.1
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.3
+   Compiling gdk-sys v0.19.0
+   Compiling dtoa-short v0.3.5
+   Compiling uuid v1.27.0
+   Compiling tendril v0.5.1
+   Compiling indexmap v1.9.3
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.11
+   Compiling camino v1.2.6
+   Compiling alloc-no-stdlib v3.0.0
+   Compiling phf_macros v0.14.0
+   Compiling derive_more-impl v2.1.1
+   Compiling alloc-stdlib v0.3.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerovec-derive v0.11.6
+   Compiling displaydoc v0.2.7
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.3
+   Compiling futures-macro v0.3.34
+   Compiling darling_macro v0.24.1
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.8
+   Compiling darling v0.24.1
+   Compiling phf v0.14.0
+   Compiling serde_with_macros v3.24.0
+   Compiling cssparser-macros v0.7.1
+   Compiling futures-util v0.3.34
+   Compiling tinystr v0.8.4
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.3.0
+   Compiling cssparser v0.38.0
+   Compiling icu_locale_core v2.3.0
+   Compiling markup5ever v0.40.0
+   Compiling regex-automata v0.4.18
+   Compiling derive_more v2.1.1
+   Compiling serde_derive_internals v0.29.1
+   Compiling servo_arc v0.5.0
+   Compiling bit-vec v0.10.2
+   Compiling powerfmt v0.2.0
+   Compiling fnv v1.0.7
+   Compiling find-msvc-tools v0.1.14
+   Compiling icu_provider v2.3.1
+   Compiling shlex v2.0.1
+   Compiling icu_normalizer v2.3.0
+   Compiling icu_properties v2.3.0
+   Compiling web-time v1.1.0
+   Compiling rustc-hash v2.1.3
+   Compiling schemars v0.8.22
+   Compiling deranged v0.5.8
+   Compiling hashbrown v0.12.3
+   Compiling schemars_derive v0.8.22
+   Compiling selectors v0.41.0
+   Compiling jsonptr v0.8.2
+   Compiling cfb v0.14.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling regex v1.13.1
+   Compiling time v0.3.55
+   Compiling cc v1.6.0
+   Compiling bit-set v0.11.1
+   Compiling url v2.5.9
+   Compiling html5ever v0.40.1
+   Compiling brotli-decompressor v6.0.1
+   Compiling cargo-platform v0.3.3
+   Compiling quick-xml v0.42.0
+   Compiling bytes v1.12.1
+   Compiling once_cell v1.21.4
+   Compiling dyn-clone v1.0.20
+   Compiling base64 v0.23.1
+   Compiling same-file v1.0.6
+   Compiling foldhash v0.2.0
+   Compiling tauri-utils v2.11.0
+   Compiling dunce v1.0.5
+   Compiling dom_query v0.30.0
+   Compiling walkdir v2.5.0
+   Compiling http v1.5.0
+   Compiling brotli v9.0.0
+   Compiling cargo_metadata v0.23.1
+   Compiling plist v1.10.1
+   Compiling urlpattern v0.6.0
+   Compiling serde-untagged v0.1.9
+   Compiling infer v0.22.0
+   Compiling json-patch v5.0.0
+   Compiling futures-executor v0.3.34
+   Compiling serde_with v3.24.0
+   Compiling glib-macros v0.22.11
+   Compiling gdk-pixbuf-sys v0.22.9
+   Compiling cairo-sys-rs v0.22.9
+   Compiling pango-sys v0.22.11
+   Compiling glob v0.3.4
+   Compiling ctor v1.0.13
+   Compiling atk-sys v0.19.0
+   Compiling rustc_version v0.4.1
+   Compiling version_check v0.9.5
+   Compiling gtk-sys v0.19.0
+   Compiling futures-io v0.3.34
+   Compiling mio v1.2.4
+   Compiling memoffset v0.9.1
+   Compiling glib v0.22.11
+   Compiling field-offset v0.3.6
+   Compiling toml_edit v0.25.15+spec-1.1.0
+   Compiling system-deps v7.0.8
+   Compiling socket2 v0.6.5
+   Compiling soup3-sys v0.9.0
+   Compiling tokio v1.53.2
+   Compiling proc-macro-crate v3.5.0
+   Compiling javascriptcore-rs-sys v2.0.0
+   Compiling gtk v0.19.0
+   Compiling rustix v1.1.5
+   Compiling crossbeam-utils v0.8.23
+   Compiling simd-adler32 v0.3.10
+   Compiling gtk3-macros v0.19.0
+   Compiling webkit2gtk-sys v3.0.0
+   Compiling time-macros v0.2.32
+   Compiling x11 v2.21.0
+   Compiling adler2 v2.0.1
+   Compiling crc32fast v1.5.2
+   Compiling typenum v1.20.1
+   Compiling linux-raw-sys v0.12.1
+   Compiling tauri-plugin v2.8.0
+   Compiling hybrid-array v0.4.15
+   Compiling gio v0.22.11
+   Compiling cairo-rs v0.22.11
+   Compiling atk v0.19.0
+   Compiling gdkx11-sys v0.19.0
+   Compiling tauri v2.13.0
+   Compiling miniz_oxide v0.9.1
+   Compiling cookie v0.18.3
+   Compiling ring v0.17.14
+   Compiling dpi v0.1.2
+   Compiling libdbus-sys v0.2.7
+   Compiling x11-dl v2.21.0
+   Compiling parking v2.2.1
+   Compiling raw-window-handle v0.6.2
+   Compiling event-listener v5.4.2
+   Compiling flate2 v1.1.10
+   Compiling javascriptcore-rs v2.0.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling zeroize v1.9.1
+   Compiling const-oid v0.10.3
+   Compiling option-ext v0.2.0
+   Compiling dirs-sys v0.5.0
+   Compiling digest v0.11.3
+   Compiling rustls-pki-types v1.15.1
+   Compiling pango v0.22.9
+   Compiling gdk-pixbuf v0.22.11
+   Compiling soup3 v0.9.0
+   Compiling png v0.18.1
+   Compiling gdk v0.19.0
+   Compiling event-listener-strategy v0.5.4
+   Compiling crossbeam-channel v0.5.17
+   Compiling concurrent-queue v2.5.0
+   Compiling dlopen2_derive v0.4.3
+   Compiling cpufeatures v0.3.1
+   Compiling getrandom v0.2.17
+   Compiling wry v0.58.2
+   Compiling untrusted v0.9.0
+   Compiling tauri-runtime v2.13.0
+   Compiling byteorder v1.5.0
+   Compiling dlopen2 v0.8.2
+   Compiling sha2 v0.11.2
+   Compiling ico v0.6.0
+   Compiling async-channel v2.5.0
+   Compiling dbus v0.9.12
+   Compiling gdkx11 v0.19.0
+   Compiling dirs v7.0.0
+   Compiling http-body v1.1.0
+   Compiling gdkwayland-sys v0.19.0
+   Compiling generic-array v0.14.7
+   Compiling libloading v0.7.4
+   Compiling wayland-sys v0.31.11
+   Compiling rustls v0.23.46
+   Compiling getrandom v0.3.4
+   Compiling tauri-runtime-wry v2.13.0
+   Compiling muda v0.22.0
+   Compiling httparse v1.10.1
+   Compiling dlib v0.5.3
+   Compiling rustls-webpki v0.103.16
+   Compiling tauri-codegen v2.8.0
+   Compiling wayland-backend v0.3.17
+   Compiling keyboard-types v0.8.3
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling try-lock v0.2.5
+   Compiling subtle v2.6.1
+   Compiling inotify-sys v0.1.8
+   Compiling tower-service v0.3.3
+   Compiling serialize-to-javascript v0.1.2
+   Compiling want v0.3.1
+   Compiling tauri-macros v2.8.0
+   Compiling tauri-plugin-fs v2.7.1
+   Compiling tracing-core v0.1.36
+   Compiling serde_repr v0.1.21
+   Compiling quick-xml v0.41.0
+   Compiling atomic-waker v1.1.2
+   Compiling scoped-tls v1.0.1
+   Compiling downcast-rs v1.2.1
+   Compiling mime v0.3.17
+   Compiling wayland-client v0.31.15
+   Compiling wayland-scanner v0.31.11
+   Compiling hyper v1.11.1
+   Compiling tracing v0.1.44
+   Compiling embed-resource v3.0.11
+   Compiling sync_wrapper v1.0.2
+   Compiling openssl-probe v0.2.1
+   Compiling tower-layer v0.3.3
+   Compiling ipnet v2.12.2
+   Compiling tempfile v3.27.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling rustls-native-certs v0.8.5
+   Compiling tokio-rustls v0.26.6
+   Compiling tauri-winres v0.3.7
+   Compiling inotify v0.11.5
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling tauri-plugin-updater v2.14.1
+   Compiling tauri-plugin-process v2.4.0
+   Compiling tauri-plugin-dialog v2.8.4
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.11
+   Compiling cargo_toml v1.0.1
+   Compiling notify-types v2.1.0
+   Compiling toml_write v0.1.2
+   Compiling rfd v0.17.2
+   Compiling futures-sink v0.3.34
+   Compiling winnow v0.7.15
+   Compiling static_vcruntime v3.0.0
+   Compiling tokio-util v0.7.19
+   Compiling tauri-build v2.8.0
+   Compiling toml_edit v0.22.27
+   Compiling notify v8.2.0
+   Compiling digest v0.10.7
+   Compiling wayland-protocols v0.32.13
+   Compiling hyper-rustls v0.27.10
+   Compiling webkit2gtk v3.0.0
+   Compiling tao v0.38.0
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling tower-http v0.6.11
+   Compiling http-body-util v0.1.5
+   Compiling xattr v1.6.1
+   Compiling hashlink v0.12.2
+   Compiling encoding_rs v0.8.35
+   Compiling filetime v0.2.29
+   Compiling cpufeatures v0.2.17
+   Compiling pollster v0.4.0
+   Compiling arraydeque v0.5.1
+   Compiling sha2 v0.10.9
+   Compiling tar v0.4.46
+   Compiling yaml-rust2 v0.13.0
+   Compiling reqwest v0.13.5
+   Compiling toml v0.8.23
+   Compiling notify-debouncer-mini v0.7.0
+   Compiling lightwell-app v0.1.35 (./crates/lightwell-app)
+   Compiling fs2 v0.4.3
+   Compiling shell-words v1.1.1
+   Compiling minisign-verify v0.3.0
+   Compiling lightwell-core v0.1.35 (./crates/lightwell-core)
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/go_source.rs:453:13
+    |
+453 |         let mut parts = entry.splitn(2, '"').collect::<Vec<_>>();
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/metadata.rs:427:38
+    |
+427 | pub(crate) fn without_console_window(mut command: Command) -> Command {
+    |                                      ----^^^^^^^
+    |                                      |
+    |                                      help: remove this `mut`
+
+warning: `lightwell-core` (lib) generated 2 warnings (run `cargo fix --lib -p lightwell-core` to apply 2 suggestions)
+warning: unused variable: `watchers`
+   --> crates/lightwell-app/src/workspace.rs:203:5
+    |
+203 |     watchers: State<'_, WorkspaceWatchers>,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_watchers`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lightwell-app` (bin "lightwell" test) generated 1 warning (run `cargo fix --bin "lightwell" -p lightwell-app --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 44s
+     Running unittests src/main.rs (target/release/deps/lightwell-796c8f976b38147e)
+
+running 38 tests
+test language_packs::tests::catalog_ids_cannot_escape_the_resource_directory ... ok
+test language_packs::tests::install_source_deserializes_the_catalog_contract ... ok
+test linux_picker::tests::malformed_portal_response_is_not_a_cancellation ... ok
+test language_packs::tests::flat_user_manifest_is_replaced_and_removed_at_its_loaded_path ... ok
+test linux_picker::tests::portal_dismissal_is_an_empty_selection ... ok
+test linux_picker::tests::portal_selection_decodes_a_local_folder_uri ... ok
+test linux_picker::tests::a_present_but_non_executable_picker_is_a_launch_error ... ok
+test linux_picker::tests::missing_both_pickers_reports_the_missing_programs_and_remedy ... ok
+test path_shim::tests::executable_inside_the_app_selects_the_bundled_cli ... ok
+test linux_picker::tests::cancellation_does_not_try_another_picker ... ok
+test path_shim::tests::gui_binary_is_not_used_as_the_path_target ... ok
+test linux_picker::tests::abnormal_exit_is_not_a_cancellation ... ok
+test path_shim::tests::dir_is_writable_rejects_a_read_only_directory ... ok
+test path_shim::tests::missing_cli_binary_does_not_create_a_link ... ok
+test linux_picker::tests::kdialog_can_select_when_zenity_is_missing ... ok
+test language_packs::tests::manifest_copy_requires_replace_and_writes_the_new_contents ... ok
+test path_shim::tests::remove_owned_link_leaves_an_unowned_lightwell_untouched ... ok
+test path_shim::tests::cleanup_does_not_remove_an_unowned_local_lightwell ... ok
+test path_shim::tests::earlier_lightwell_on_path_is_left_in_place_and_warned ... ok
+test path_shim::tests::shell_proof_installs_resolvable_link ... ignored, invoked by scripts/ci/test-macos-cli-path.sh
+test path_shim::tests::remove_owned_link_removes_only_the_owned_link_and_keeps_the_cli ... ok
+test path_shim::tests::repeated_launch_keeps_the_existing_owned_link ... ok
+test path_shim::tests::missing_system_bin_uses_local_and_does_not_create_system ... ok
+test path_shim::tests::remove_owned_link_preserves_a_link_retargeted_after_install ... ok
+test workspace::tests::editor_settings_default_and_round_trip_in_user_config_json ... ok
+test workspace::tests::editor_settings_trim_empty_templates_and_reject_invalid_input ... ok
+test path_shim::tests::installing_in_system_bin_removes_the_older_owned_local_link ... ok
+test workspace::tests::node_project_folder_is_a_workspace_without_cargo_toml ... ok
+test path_shim::tests::system_bin_file_is_preserved_and_local_bin_is_used ... ok
+test workspace::tests::non_rust_folder_has_an_actionable_error ... ok
+test path_shim::tests::owned_link_follows_a_moved_app ... ok
+test workspace::tests::recent_workspaces_round_trip_through_user_config_json ... ok
+test path_shim::tests::writable_system_bin_gets_the_link ... ok
+test path_shim::tests::unwritable_system_bin_falls_back_to_local_bin ... ok
+test workspace::tests::watched_nextjs_module_resolves_without_cargo_toml ... ok
+test path_shim::tests::warns_when_the_fallback_bin_dir_is_not_on_path ... ok
+test path_shim::tests::unwritable_system_bin_does_not_remove_its_existing_owned_link ... ok
+test workspace::tests::forwarded_changes_update_the_cache_and_carry_the_workspace_id ... ok
+
+test result: ok. 37 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.05s

@@ -1,0 +1,141 @@
+[WebServer] (node:35111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin rolldown:vite-resolve] Module "node:child_process" has been externalized for browser compatibility, imported by "./src/extract/cargo.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/cargo.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/cargo.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/cargo.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/rust-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/rust-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/cpp-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/cpp-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/cpp-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/web-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/web-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/web-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/swift-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/swift-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/swift-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/go-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/go-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/go-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/php-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/php-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/php-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/python-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/python-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/python-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/config-infra.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/config-infra.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/config-infra.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/ruby-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/ruby-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/ruby-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/jvm-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/jvm-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/jvm-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "./src/extract/dotnet-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "./src/extract/dotnet-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "./src/extract/dotnet-modules.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[WebServer] [MISSING_NAME_OPTION_FOR_IIFE_EXPORT] If you do not supply "output.name", you may not be able to access the exports of an IIFE bundle.
+[WebServer]
+[WebServer] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/@xyflow/react/dist/esm/index.js" may not be preserved when bundling.
+[WebServer]    ╭─[ node_modules/@xyflow/react/dist/esm/index.js:1:1 ]
+[WebServer]    │
+[WebServer]  1 │ "use client"
+[WebServer]    │ ──────┬─────
+[WebServer]    │       ╰─────── module level directive may not be preserved
+[WebServer]    │
+[WebServer]    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[WebServer] ───╯
+[WebServer]
+[WebServer] [plugin builtin:vite-reporter]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+[WebServer]    ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+[WebServer]    │
+[WebServer]  2 │ "use client";
+[WebServer]    │ ──────┬──────
+[WebServer]    │       ╰──────── module level directive may not be preserved
+[WebServer]    │
+[WebServer]    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[WebServer] ───╯
+[WebServer]
+[WebServer] [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+[WebServer]    ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+[WebServer]    │
+[WebServer]  2 │ "use client";
+[WebServer]    │ ──────┬──────
+[WebServer]    │       ╰──────── module level directive may not be preserved
+[WebServer]    │
+[WebServer]    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+[WebServer] ───╯
+[WebServer]
+[WebServer] (node:35159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:35183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 e2e/app.spec.ts:74:5 › app shell (ipc) › picker startup failure is visible with no workspace (10.3s)
+(node:35486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 e2e/app.spec.ts:74:5 › app shell (ipc) › picker startup failure is visible with a loaded workspace (10.4s)
+
+
+  1) e2e/app.spec.ts:74:5 › app shell (ipc) › picker startup failure is visible with no workspace ──
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Install zenity or kdialog"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      82 |       }
+      83 |       await page.getByRole("button", { name: /open project folder|choose project folder/i }).first().click();
+    > 84 |       await expect(page.getByRole("alert")).toContainText("Install zenity or kdialog");
+         |                                             ^
+      85 |       if (loaded) await expect(page.getByLabel("Project summary")).toContainText("Scorecard");
+      86 |       await expect(page.getByRole("button", { name: /open project folder|choose project folder/i }).first()).toBeEnabled();
+      87 |     });
+        at ./e2e/app.spec.ts:84:45
+
+    Error Context: test-results/app-app-shell-ipc-picker-s-9fec2-s-visible-with-no-workspace/error-context.md
+
+  2) e2e/app.spec.ts:74:5 › app shell (ipc) › picker startup failure is visible with a loaded workspace
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Install zenity or kdialog"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      82 |       }
+      83 |       await page.getByRole("button", { name: /open project folder|choose project folder/i }).first().click();
+    > 84 |       await expect(page.getByRole("alert")).toContainText("Install zenity or kdialog");
+         |                                             ^
+      85 |       if (loaded) await expect(page.getByLabel("Project summary")).toContainText("Scorecard");
+      86 |       await expect(page.getByRole("button", { name: /open project folder|choose project folder/i }).first()).toBeEnabled();
+      87 |     });
+        at ./e2e/app.spec.ts:84:45
+
+    Error Context: test-results/app-app-shell-ipc-picker-s-49a8d-ble-with-a-loaded-workspace/error-context.md
+
+  2 failed
+    e2e/app.spec.ts:74:5 › app shell (ipc) › picker startup failure is visible with no workspace ───
+    e2e/app.spec.ts:74:5 › app shell (ipc) › picker startup failure is visible with a loaded workspace
