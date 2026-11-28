@@ -1,0 +1,53 @@
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/go_source.rs:453:13
+    |
+453 |         let mut parts = entry.splitn(2, '"').collect::<Vec<_>>();
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/metadata.rs:427:38
+    |
+427 | pub(crate) fn without_console_window(mut command: Command) -> Command {
+    |                                      ----^^^^^^^
+    |                                      |
+    |                                      help: remove this `mut`
+
+warning: `lightwell-core` (lib) generated 2 warnings (run `cargo fix --lib -p lightwell-core` to apply 2 suggestions)
+warning: unused variable: `watchers`
+   --> crates/lightwell-app/src/workspace.rs:203:5
+    |
+203 |     watchers: State<'_, WorkspaceWatchers>,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_watchers`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lightwell-app` (bin "lightwell" test) generated 1 warning (run `cargo fix --bin "lightwell" -p lightwell-app --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running unittests src/main.rs (target/release/deps/lightwell-tests)
+
+running 15 tests
+test linux_picker::tests::a_present_but_non_executable_picker_is_a_launch_error ... ok
+test linux_picker::tests::legacy_portal_close_stays_quiet ... ok
+test linux_picker::tests::malformed_portal_response_is_not_a_cancellation ... ok
+test linux_picker::tests::abnormal_exit_is_not_a_cancellation ... ok
+test linux_picker::tests::portal_cancel_is_an_empty_selection ... ok
+test linux_picker::tests::missing_both_pickers_reports_the_missing_programs_and_remedy ... ok
+test linux_picker::tests::portal_selection_decodes_a_local_folder_uri ... ok
+test linux_picker::tests::startup_exit_one_is_not_a_cancellation ... ok
+test linux_picker::tests::cancellation_does_not_try_another_picker ... ok
+test linux_picker::tests::kdialog_can_select_when_zenity_is_missing ... ok
+test linux_picker::portal_tests::disconnecting_the_session_bus_interrupts_the_pending_picker ... ok
+test linux_picker::portal_tests::releasing_the_portal_name_interrupts_the_pending_picker ... ok
+test linux_picker::portal_tests::exiting_the_portal_process_interrupts_the_pending_picker ... ok
+(process:21899): lightwell-DEBUG: 19:53:08.200: Desktop portal response 2 has no distinct reason; keeping it quiet for legacy GTK dismissal compatibility.
+test linux_picker::portal_tests::cancellation_responses_are_quiet_while_the_portal_stays_connected ... ok
+Headless Zenity: Could not open a folder picker. Install zenity or kdialog with your package manager, or enable xdg-desktop-portal with the backend for your desktop. zenity failed (exit status: 1): (zenity:21928): Gtk-WARNING **: 19:53:08.211: Failed to open display; kdialog could not start (No such file or directory (os error 2)).
+test linux_picker::tests::real_zenity_without_a_display_is_not_a_cancellation ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.03s
+
+Linux picker backend checks passed.

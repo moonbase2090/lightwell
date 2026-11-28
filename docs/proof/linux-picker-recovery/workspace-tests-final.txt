@@ -1,0 +1,351 @@
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/go_source.rs:453:13
+    |
+453 |         let mut parts = entry.splitn(2, '"').collect::<Vec<_>>();
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/metadata.rs:427:38
+    |
+427 | pub(crate) fn without_console_window(mut command: Command) -> Command {
+    |                                      ----^^^^^^^
+    |                                      |
+    |                                      help: remove this `mut`
+
+warning: `lightwell-core` (lib) generated 2 warnings (run `cargo fix --lib -p lightwell-core` to apply 2 suggestions)
+warning: `lightwell-core` (lib test) generated 2 warnings (2 duplicates)
+   Compiling lightwell-app v0.1.35 (./crates/lightwell-app)
+warning: unused variable: `watchers`
+   --> crates/lightwell-app/src/workspace.rs:203:5
+    |
+203 |     watchers: State<'_, WorkspaceWatchers>,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_watchers`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lightwell-app` (bin "lightwell" test) generated 1 warning (run `cargo fix --bin "lightwell" -p lightwell-app --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.70s
+     Running unittests src/main.rs (proof-work/target/debug/deps/lightwell-tests)
+
+running 36 tests
+test language_packs::tests::catalog_ids_cannot_escape_the_resource_directory ... ok
+test path_shim::tests::executable_inside_the_app_selects_the_bundled_cli ... ok
+test language_packs::tests::install_source_deserializes_the_catalog_contract ... ok
+test path_shim::tests::dir_is_writable_rejects_a_read_only_directory ... ok
+test path_shim::tests::missing_cli_binary_does_not_create_a_link ... ok
+test linux_picker::tests::missing_both_pickers_reports_the_missing_programs_and_remedy ... ok
+test path_shim::tests::shell_proof_installs_resolvable_link ... ignored, invoked by scripts/ci/test-macos-cli-path.sh
+test path_shim::tests::gui_binary_is_not_used_as_the_path_target ... ok
+test linux_picker::tests::a_present_but_non_executable_picker_is_a_launch_error ... ok
+test language_packs::tests::flat_user_manifest_is_replaced_and_removed_at_its_loaded_path ... ok
+test language_packs::tests::manifest_copy_requires_replace_and_writes_the_new_contents ... ok
+test path_shim::tests::remove_owned_link_leaves_an_unowned_lightwell_untouched ... ok
+test path_shim::tests::missing_system_bin_uses_local_and_does_not_create_system ... ok
+test path_shim::tests::remove_owned_link_removes_only_the_owned_link_and_keeps_the_cli ... ok
+test workspace::tests::editor_settings_trim_empty_templates_and_reject_invalid_input ... ok
+test path_shim::tests::repeated_launch_keeps_the_existing_owned_link ... ok
+test workspace::tests::editor_settings_default_and_round_trip_in_user_config_json ... ok
+test path_shim::tests::remove_owned_link_preserves_a_link_retargeted_after_install ... ok
+test workspace::tests::non_rust_folder_has_an_actionable_error ... ok
+test path_shim::tests::earlier_lightwell_on_path_is_left_in_place_and_warned ... ok
+test path_shim::tests::cleanup_does_not_remove_an_unowned_local_lightwell ... ok
+test workspace::tests::recent_workspaces_round_trip_through_user_config_json ... ok
+test workspace::tests::node_project_folder_is_a_workspace_without_cargo_toml ... ok
+test path_shim::tests::installing_in_system_bin_removes_the_older_owned_local_link ... ok
+test path_shim::tests::system_bin_file_is_preserved_and_local_bin_is_used ... ok
+test path_shim::tests::warns_when_the_fallback_bin_dir_is_not_on_path ... ok
+test path_shim::tests::unwritable_system_bin_falls_back_to_local_bin ... ok
+test path_shim::tests::writable_system_bin_gets_the_link ... ok
+test path_shim::tests::owned_link_follows_a_moved_app ... ok
+test path_shim::tests::unwritable_system_bin_does_not_remove_its_existing_owned_link ... ok
+test workspace::tests::watched_nextjs_module_resolves_without_cargo_toml ... ok
+test linux_picker::tests::kdialog_can_select_when_zenity_is_missing ... ok
+test linux_picker::tests::abnormal_exit_is_not_a_cancellation ... ok
+test linux_picker::tests::startup_exit_one_is_not_a_cancellation ... ok
+test linux_picker::tests::cancellation_does_not_try_another_picker ... ok
+test workspace::tests::forwarded_changes_update_the_cache_and_carry_the_workspace_id ... ok
+
+test result: ok. 35 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.21s
+
+     Running unittests src/main.rs (proof-work/target/debug/deps/lightwell-tests)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blocks_contract.rs (proof-work/target/debug/deps/blocks_contract-761cdab7fff56033)
+
+running 9 tests
+test blocks_outside_a_project_fails_without_stdout ... ok
+test notes_set_file_ambiguous_match_saves_nothing ... ok
+test file_and_blocks_usage_errors_exit_two ... ok
+test notes_set_file_without_match_suggests_paths ... ok
+test blocks_lists_actual_ids_in_map_order ... ok
+test unknown_block_ids_get_did_you_mean_suggestions ... ok
+test blocks_file_filter_is_exact ... ok
+test file_paths_with_parent_components_resolve_like_their_canonical_form ... ok
+test notes_set_file_unique_match_saves ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/notes_contract.rs (proof-work/target/debug/deps/notes_contract-cc21126dfc688042)
+
+running 17 tests
+test hidden_merge_file_requires_exactly_three_paths ... ok
+test legacy_note_without_updated_at_lists_unknown_timestamp ... ok
+test missing_saved_note_and_current_block_have_distinct_exits ... ok
+test corrupt_storage_reports_errors_on_stderr_without_success_json ... ok
+test option_terminator_preserves_literal_flag_text_and_invalid_usage_does_not_write ... ok
+test human_success_output_remains_unchanged ... ok
+test orphaned_saved_notes_are_stale_but_can_still_be_removed ... ok
+test replacing_a_note_requires_an_explicit_flag_and_is_noninteractive ... ok
+test check_reports_changed_source_without_mutating_or_suppressing_notes ... ok
+test json_notes_roundtrip_reports_persisted_text_and_removal ... ok
+test for_file_returns_only_notes_for_matching_source_and_marks_stale_notes ... ok
+test repo_flag_targets_another_workspace_from_a_foreign_cwd ... ok
+test review_re_fingerprints_a_stale_note_and_rm_stale_requires_yes ... ok
+test notes_set_leaves_notes_unstaged_so_documented_git_add_is_required ... ok
+test git_merges_notes_added_for_different_blocks ... ok
+test git_falls_back_to_its_text_driver_when_lightwell_is_not_on_path ... ok
+test git_conflict_preserves_both_same_note_edits_and_unrelated_changes ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running tests/notes_map_reuse.rs (proof-work/target/debug/deps/notes_map_reuse-8a46cc0565305a0d)
+
+running 7 tests
+test help_lists_the_map_option ... ok
+test map_option_rejects_repeat_removal_and_a_missing_path ... ok
+test separate_notes_list_processes_each_extract_once ... ok
+test file_set_and_unknown_id_extract_once ... ok
+test invalid_map_file_fails_without_writing_notes ... ok
+test remove_does_not_extract ... ok
+test reused_map_skips_extract_and_stale_checks_follow_that_map ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running unittests src/lib.rs (proof-work/target/debug/deps/lightwell_core-5b406d66123bbbbe)
+
+running 171 tests
+test cpp_source::tests::cmake_missing_returns_empty ... ok
+test cpp_source::tests::cpp_id_encode_is_injective_for_case_and_punctuation ... ok
+test cpp_source::tests::parse_include_and_class ... ok
+test definitions::tests::reuses_the_builtin_code_language_parsers ... ok
+test cpp_source::tests::fixture_lists_targets_files_includes_and_symbols ... ok
+test definitions::tests::rust_columns_use_the_identifier_span_and_monaco_utf16_units ... ok
+test config_infra_source::tests::discovers_terraform_resources_and_docker_stages ... ok
+test definitions::tests::rust_uses_syntax_instead_of_comment_or_string_matches ... ok
+test diff::tests::connection_diff_reports_added_and_removed_edges ... ok
+test diff::tests::each_overload_keeps_its_own_span ... ok
+test config_infra_source::tests::discovers_yaml_services_resources_and_workflow_wiring ... ok
+test diff::tests::hunk_headers_default_counts_to_one ... ok
+test diff::tests::numstat_reads_renames_and_binary_files ... ok
+test config_infra_source::tests::omits_yaml_files_without_config_infra_entities ... ok
+test diff::tests::symbol_spans_run_to_the_next_top_level_symbol ... ok
+test dotnet_source::tests::allman_brace_namespace_leaves_the_following_sibling_outside ... ok
+test dotnet_source::tests::csharp_file_scoped_namespace_survives_crlf ... ok
+test dotnet_source::tests::csharp_skips_comments_strings_and_reads_partial_types ... ok
+test config_infra_source::tests::ignores_generated_directories_and_finds_dockerfile_variants ... ok
+test dotnet_source::tests::solution_lists_both_projects ... ok
+test dotnet_source::tests::type_names_keep_non_ascii_characters ... ok
+test cpp_source::tests::cpp_modules_merge_into_workspace_maps ... ok
+test dotnet_source::tests::vb_is_case_insensitive_and_skips_comments ... ok
+test editor::tests::custom_template_failure_falls_back_to_visual_then_editor ... ok
+test editor::tests::missing_custom_editor_falls_back_to_the_system_handler ... ok
+test editor::tests::os_handler_precedes_visual_then_editor ... ok
+test editor::tests::template_expansion_keeps_paths_with_spaces_in_one_argument ... ok
+test editor::tests::verbatim_windows_prefixes_are_removed_for_editors ... ok
+test editor::tests::visual_is_skipped_when_it_is_empty_and_other_platforms_use_editor ... ok
+test editor::tests::windows_opens_with_cmd_start_before_visual_and_editor ... ok
+test config_infra_source::tests::config_infra_facts_join_the_workspace_map_without_cargo ... ok
+test editor::tests::windows_start_quotes_a_metacharacter_path_without_spaces ... ok
+test editor::tests::windows_program_lookup_finds_cmd_shims_through_pathext ... ok
+test go_source::tests::block_comment_preserves_line_numbers_for_symbols ... ok
+test go_source::tests::fixture_lists_packages_files_imports_and_symbols ... ok
+test extract::tests::a_react_typescript_project_extracts_without_cargo_toml ... ok
+test go_source::tests::go_modules_merge_into_workspace_maps ... ok
+test go_source::tests::parse_skips_comments_and_finds_methods ... ok
+test go_source::tests::parse_imports_survives_non_ascii_bytes_before_imports ... ok
+test dotnet_source::tests::fixture_maps_projects_partials_and_skips_build_output ... ok
+test jvm_source::tests::jvm_case_distinct_modules_keep_distinct_block_ids ... ok
+test editor::tests::resolver_opens_web_blocks_and_symbols_without_cargo_toml ... ok
+test jvm_source::tests::jvm_id_encode_preserves_ascii_case ... ok
+test jvm_source::tests::jvm_invalid_utf8_is_unreadable_and_still_listed ... ok
+test jvm_source::tests::jvm_fixture_lists_modules_packages_imports_and_symbols ... ok
+test jvm_source::tests::jvm_missing_build_files_yield_an_empty_workspace ... ok
+test jvm_source::tests::jvm_groovy_include_line_discovers_a_module ... ok
+test jvm_source::tests::jvm_parse_imports_and_symbols ... ok
+test jvm_source::tests::jvm_depends_on_uses_longest_package_prefix ... ok
+test jvm_source::tests::jvm_single_root_maven_uses_project_artifact_id ... ok
+test jvm_source::tests::jvm_single_root_gradle_reads_kotlin_script ... ok
+test language_pack::tests::built_in_toml_manifest_uses_v1_schema ... ok
+test definitions::tests::indexes_real_files_once_and_returns_declaration_positions ... ok
+test language_pack::tests::external_id_conflict_is_reported_without_replacing_builtin ... ok
+test language_pack::tests::invalid_extension_is_a_validation_error ... ok
+test language_pack::tests::external_extension_conflict_is_reported_without_replacing_builtin ... ok
+test language_pack::tests::nullable_manifest_fields_are_required_in_json ... ok
+test language_pack::tests::unicode_basename_case_variants_conflict ... ok
+test definitions::tests::refuses_a_mapped_file_that_now_resolves_outside_the_workspace ... ok
+test language_pack::tests::whitespace_only_strings_are_validation_errors ... ok
+test language_pack::tests::sample_workspace_pack_loads_end_to_end ... ok
+test jvm_source::tests::jvm_modules_merge_into_workspace_maps ... ok
+test jvm_source::tests::jvm_skips_generated_directories ... ok
+test diff::tests::a_repo_without_commits_reports_an_invalid_commit_not_a_map_error ... ok
+test metadata::tests::cargo_exit_127_uses_the_manifest ... ok
+Preparing worktree (detached HEAD 9cc7bf6)
+HEAD is now at 9cc7bf6 Initial
+test metadata::tests::cargo_exit_1_stays_a_discovery_failure ... ok
+test editor::tests::resolver_returns_module_declaration_and_external_file_positions ... ok
+Preparing worktree (detached HEAD a054792)
+HEAD is now at a054792 Initial
+Preparing worktree (detached HEAD 89925a4)
+HEAD is now at 89925a4 Initial
+Preparing worktree (detached HEAD a054792)
+HEAD is now at a054792 Initial
+test diff::tests::extract_map_at_commit_clears_locked_temp_worktree_from_linked_root ... ok
+test diff::ranges::tests::root_missing_tags_empty_release_and_invalid_ranges_are_explicit ... ok
+test diff::tests::failed_worktree_remove_from_linked_root_clears_only_owned_registration ... ok
+test diff::tests::concurrent_commit_maps_keep_repository_contents_and_clean_up_their_worktrees ... ok
+test diff::ranges::tests::presets_count_actual_range_and_keep_the_base_excluded ... ok
+test diff::tests::commit_diff_treats_a_commit_before_the_project_existed_as_empty ... ok
+test diff::ranges::tests::unreachable_release_is_ignored_and_merge_ranges_are_not_miscounted ... ok
+test notes::git::tests::symlinked_storage_is_rejected_before_lock_creation ... ok
+test notes::git::tests::conflicted_notes_are_not_committed_or_rewritten ... ok
+test notes::git::tests::pending_merge_is_rejected_without_consuming_incoming_changes ... ok
+test notes::tests::author_is_unknown_outside_a_git_repo_or_without_user_config ... ok
+test notes::tests::concurrent_saves_keep_both_notes ... ok
+test notes::tests::concurrent_compare_and_swap_updates_of_different_notes_both_persist ... ok
+test notes::tests::empty_note_text_is_rejected_without_creating_the_file ... ok
+test notes::git::tests::status_is_read_only_and_explains_non_git_missing_and_ignored ... ok
+test notes::tests::file_merge_treats_an_empty_base_as_absent_and_never_overwrites_on_parse_error ... ok
+test notes::tests::format_unix_secs_rfc3339_matches_known_instants ... ok
+test notes::tests::compare_and_swap_writes_only_the_expected_note ... ok
+test notes::tests::legacy_notes_json_without_author_or_updated_at_deserializes_defaults ... ok
+test notes::tests::first_save_creates_notes_and_changed_fingerprints_mark_without_deleting ... ok
+test diff::tests::commit_diff_maps_a_nested_crate_in_a_repo_without_a_root_manifest ... ok
+test notes::tests::note_revision_is_a_stable_hash_of_text_and_fingerprint ... ok
+test notes::tests::conflict_markers_and_malformed_json_fail_closed_with_the_notes_path ... ok
+test notes::tests::mark_reviewed_re_fingerprints_a_stale_note_without_changing_text ... ok
+test notes::tests::mark_reviewed_refuses_orphaned_notes_and_missing_notes ... ok
+test notes::tests::orphaned_note_text_can_be_edited_without_clearing_its_stale_fingerprint ... ok
+test notes::tests::notes_can_be_added_and_removed_for_javascript_blocks_without_cargo_toml ... ok
+test notes::tests::removing_a_note_is_explicit_and_does_not_remove_other_notes ... ok
+test notes::tests::remove_stale_deletes_only_stale_notes_and_keeps_current ... ok
+test notes::tests::three_way_note_merge_resolves_unchanged_sides_and_rejects_divergence ... ok
+test notes::git::tests::git_paths_keep_spaces_and_native_components ... ok
+test php_source::tests::composer_json_alone_extracts_php_blocks_and_use_edges ... ok
+test php_source::tests::fixture_lists_namespaces_symbols_and_skips_vendor ... ok
+test notes::tests::removing_with_a_stale_revision_is_refused_and_keeps_the_note ... ok
+test php_source::tests::language_id_encode_keeps_case_and_separators_distinct ... ok
+test php_source::tests::parse_keeps_symbols_after_comments_and_ignores_methods ... ok
+test php_source::tests::parse_use_groups_aliases_and_survives_non_ascii ... ok
+test notes::tests::new_note_records_git_author_when_user_is_configured ... ok
+test php_source::tests::laravel_signals_map_models_and_controllers_without_psr4 ... ok
+test python_source::tests::a_leading_bom_keeps_the_first_function ... ok
+test php_source::tests::plain_composer_does_not_invent_laravel_namespaces ... ok
+test python_source::tests::assignments_are_not_definitions ... ok
+test python_source::tests::a_symlink_outside_the_root_is_not_a_module ... ok
+test php_source::tests::skipped_directories_are_not_discovered ... ok
+test python_source::tests::fixture_lists_packages_modules_imports_and_top_level_symbols ... ok
+test python_source::tests::fixture_project_lists_entry_points_and_import_edges ... ok
+test python_source::tests::metadata_review_cases_match_expected ... ok
+test python_source::tests::poetry_setup_cfg_and_setup_py_metadata_are_discovered ... ok
+test python_source::tests::strings_and_nested_defs_are_not_top_level_symbols ... ok
+test ruby_source::tests::fixture_maps_rails_units_and_skips_vendor_tmp_and_log ... ok
+test ruby_source::tests::for_do_does_not_drop_later_top_level_defs ... ok
+test ruby_source::tests::gemfile_alone_extracts_ruby_blocks_and_require_edges ... ok
+test ruby_source::tests::language_id_encode_keeps_case_and_separators_distinct ... ok
+test notes::tests::setting_an_existing_note_requires_explicit_replacement ... ok
+test ruby_source::tests::parse_require_keeps_paths_after_non_ascii_comments ... ok
+test ruby_source::tests::parse_skips_block_comments_and_methods_inside_classes ... ok
+test python_source::tests::extract_includes_python_modules_by_default ... ok
+test swift_source::tests::block_comment_preserves_line_numbers_for_symbols ... ok
+test swift_source::tests::fixture_lists_targets_files_imports_and_symbols ... ok
+test swift_source::tests::no_markers_returns_empty ... ok
+test python_source::tests::invalid_utf8_is_an_unresolved_python_module_and_the_map_continues ... ok
+test swift_source::tests::parse_import_struct_records_module_name ... ok
+test swift_source::tests::parse_skips_comments_and_finds_types ... ok
+test swift_source::tests::xcodeproj_without_package_swift_discovers_targets_and_files ... ok
+test ruby_source::tests::rails_gem_maps_models_and_plain_gemfile_keeps_directories ... ok
+test typescript_source::tests::a_leading_bom_keeps_the_first_export ... ok
+test typescript_source::tests::comparison_and_shift_operators_do_not_block_later_exports ... ok
+test swift_source::tests::swift_modules_merge_into_workspace_maps ... ok
+test typescript_source::tests::fixture_lists_modules_imports_and_top_level_symbols ... ok
+test typescript_source::tests::generic_and_arrow_jsx_exports_still_parse ... ok
+test typescript_source::tests::jsx_body_does_not_create_extra_top_level_exports ... ok
+test typescript_source::tests::multiline_import_is_kept_together ... ok
+test typescript_source::tests::nested_generics_and_unspaced_comparisons_parse ... ok
+test typescript_source::tests::invalid_utf8_is_an_unresolved_typescript_module ... ok
+test ruby_source::tests::skipped_ruby_directories_are_not_discovered ... ok
+test typescript_source::tests::package_json_bom_parses_framework_hints ... ok
+test typescript_source::tests::strings_do_not_create_top_level_symbols ... ok
+test typescript_source::tests::typescript_source_read_error_message_is_specific ... ok
+test notes::git::tests::nested_project_uses_its_own_authoritative_notes_path ... ok
+test typescript_source::tests::skipped_paths_and_declaration_files_are_ignored ... ok
+test typescript_source::tests::web_fixture_lists_peers_framework_configs_and_routes ... ok
+test typescript_source::tests::next_route_hints_follow_router_roots ... ok
+test watch::tests::monorepo_dependency_directories_are_not_registered_for_watching ... ok
+test typescript_source::tests::extract_includes_typescript_modules_by_default ... ok
+test watch::tests::generated_and_outside_paths_are_not_relevant ... ok
+test watch::tests::manifests_and_mapped_sources_are_relevant ... ok
+test watch::tests::watcher_still_rejects_folders_with_no_project_manifest ... ok
+test watch::tests::fingerprint_comparison_notices_source_edits ... ok
+test notes::git::tests::busy_index_is_retained_and_retry_succeeds ... ok
+test notes::git::tests::linked_worktree_uses_its_own_index_and_head ... ok
+test notes::git::tests::effective_hook_paths_with_spaces_are_checked_in_linked_worktrees ... ok
+test notes::tests::update_text_refreshes_updated_at_and_author ... ok
+test notes::git::tests::unborn_repository_commits_only_selected_note ... ok
+test notes::git::tests::unrelated_unmerged_index_is_rejected_even_without_operation_marker ... ok
+test notes::tests::saves_ignore_lock_and_temp_files_without_hiding_or_staging_notes ... ok
+test diff::tests::a_commit_lights_only_the_symbols_and_files_it_changed ... ok
+test notes::git::tests::stale_and_failed_actions_leave_saved_notes_and_index_intact ... ok
+test notes::git::tests::selected_note_commit_preserves_other_notes_and_unrelated_staging ... ok
+test diff::tests::replaced_symbols_keep_their_own_added_and_removed_lines ... ok
+test notes::git::tests::configured_commit_hooks_fail_closed_without_execution_or_file_changes ... ok
+test watch::tests::notes_json_changes_reload_notes_without_replacing_the_map ... ok
+test watch::tests::watcher_refreshes_projects_without_a_root_cargo_manifest ... ok
+test notes::git::tests::sequencer_and_rebase_states_are_rejected_without_changes ... ok
+test watch::tests::watcher_returns_edited_maps_and_recovers_from_extraction_errors ... ok
+
+test result: ok. 171 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.50s
+
+     Running tests/nextjs_project_open.rs (proof-work/target/debug/deps/nextjs_project_open-a2723e8f93aebf04)
+
+running 1 test
+test nextjs_project_opens_without_cargo_toml ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/path_confinement_lw1.rs (proof-work/target/debug/deps/path_confinement_lw1-e41bdc537c61f0de)
+
+running 4 tests
+test manifest_discovery_rejects_absolute_workspace_members_outside_opened_folder ... ok
+test manifest_discovery_inherits_workspace_metadata_for_opened_member ... ok
+test manifest_discovery_stays_within_opened_folder_without_cargo ... ok
+test manifest_discovery_inherits_workspace_dependencies_for_opened_member ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/path_confinement_lw2.rs (proof-work/target/debug/deps/path_confinement_lw2-3bf6fd3b27e6f933)
+
+running 1 test
+test extraction_does_not_read_rust_sources_outside_opened_folder ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/path_confinement_lw3.rs (proof-work/target/debug/deps/path_confinement_lw3-a6b021f6fc0368ac)
+
+running 1 test
+test cargo_discovery_scopes_to_opened_workspace_member ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests lightwell_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

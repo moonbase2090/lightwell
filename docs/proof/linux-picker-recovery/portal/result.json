@@ -1,0 +1,8 @@
+{
+  "case": "portal",
+  "backend": "/usr/libexec/xdg-desktop-portal-gtk",
+  "opened_expected_workspace": true,
+  "source_marker_visible": true,
+  "cancel_quiet_and_source_preserved": true,
+  "escape_quiet_and_source_preserved": true
+}

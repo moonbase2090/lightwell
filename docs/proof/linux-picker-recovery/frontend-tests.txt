@@ -1,0 +1,160 @@
+  ...
+# Subtest: a commit's changed blocks stay lit and carry their counts while the rest dims
+ok 380 - a commit's changed blocks stay lit and carry their counts while the rest dims
+  ---
+  duration_ms: 0.251399
+  type: 'test'
+  ...
+# Subtest: atlas layout is deterministic, bounded, and preserves every outline node
+ok 381 - atlas layout is deterministic, bounded, and preserves every outline node
+  ---
+  duration_ms: 12.076137
+  type: 'test'
+  ...
+# Subtest: atlas layout retains deeply grouped nodes after their regions become too small to label
+ok 382 - atlas layout retains deeply grouped nodes after their regions become too small to label
+  ---
+  duration_ms: 3.875361
+  type: 'test'
+  ...
+# Subtest: atlas layout leaves positive drawable space through deep folder nesting
+ok 383 - atlas layout leaves positive drawable space through deep folder nesting
+  ---
+  duration_ms: 0.798738
+  type: 'test'
+  ...
+# Subtest: focused lens counts containment and depends-on, and draws only depends-on curves
+ok 384 - focused lens counts containment and depends-on, and draws only depends-on curves
+  ---
+  duration_ms: 0.495598
+  type: 'test'
+  ...
+# Subtest: a module with no depends-on link still reports its parent contains edge
+ok 385 - a module with no depends-on link still reports its parent contains edge
+  ---
+  duration_ms: 0.223416
+  type: 'test'
+  ...
+# Subtest: selection dims unrelated leaves and leaves ancestor folders at full strength
+ok 386 - selection dims unrelated leaves and leaves ancestor folders at full strength
+  ---
+  duration_ms: 0.361961
+  type: 'test'
+  ...
+# Subtest: labels ellipsize to the cell width and a short name is kept
+ok 387 - labels ellipsize to the cell width and a short name is kept
+  ---
+  duration_ms: 0.214935
+  type: 'test'
+  ...
+# Subtest: framing a tiny cell keeps it inside the atlas and larger than the cell
+ok 388 - framing a tiny cell keeps it inside the atlas and larger than the cell
+  ---
+  duration_ms: 0.402045
+  type: 'test'
+  ...
+# Subtest: a release folder of many files stays within the leaf weight cap of a single crate file
+ok 389 - a release folder of many files stays within the leaf weight cap of a single crate file
+  ---
+  duration_ms: 1.211615
+  type: 'test'
+  ...
+# Subtest: atlas outline respects expansion and keeps ancestors of search matches
+ok 390 - atlas outline respects expansion and keeps ancestors of search matches
+  ---
+  duration_ms: 1.07745
+  type: 'test'
+  ...
+# Subtest: atlas outline keeps only changed branches without losing their ancestors
+ok 391 - atlas outline keeps only changed branches without losing their ancestors
+  ---
+  duration_ms: 0.241075
+  type: 'test'
+  ...
+# Subtest: atlas fit shows top-level groups and keeps file and nested labels hidden
+ok 392 - atlas fit shows top-level groups and keeps file and nested labels hidden
+  ---
+  duration_ms: 0.197106
+  type: 'test'
+  ...
+# Subtest: atlas label detail follows on-screen dimensions and configured text size
+ok 393 - atlas label detail follows on-screen dimensions and configured text size
+  ---
+  duration_ms: 0.144578
+  type: 'test'
+  ...
+# Subtest: a layer wider than the row cap wraps into rows no wider than the cap
+ok 394 - a layer wider than the row cap wraps into rows no wider than the cap
+  ---
+  duration_ms: 1.344693
+  type: 'test'
+  ...
+# Subtest: wrapped nodes never overlap
+ok 395 - wrapped nodes never overlap
+  ---
+  duration_ms: 0.577274
+  type: 'test'
+  ...
+# Subtest: a layer at or under the cap keeps its ELK positions
+ok 396 - a layer at or under the cap keeps its ELK positions
+  ---
+  duration_ms: 0.995673
+  type: 'test'
+  ...
+# Subtest: layers below a wrapped layer move down by the extra rows
+ok 397 - layers below a wrapped layer move down by the extra rows
+  ---
+  duration_ms: 0.2378
+  type: 'test'
+  ...
+# Subtest: the Modules layout keeps a 212-child root within the row cap
+ok 398 - the Modules layout keeps a 212-child root within the row cap
+  ---
+  duration_ms: 375.548297
+  type: 'test'
+  ...
+# Subtest: a wrapped layer stays centred under its parent
+ok 399 - a wrapped layer stays centred under its parent
+  ---
+  duration_ms: 178.804942
+  type: 'test'
+  ...
+# Subtest: web pack maps Monaco ids per extension
+ok 400 - web pack maps Monaco ids per extension
+  ---
+  duration_ms: 7.052854
+  type: 'test'
+  ...
+# Subtest: web fixture lists peers, configs, and routes
+ok 401 - web fixture lists peers, configs, and routes
+  ---
+  duration_ms: 8.280251
+  type: 'test'
+  ...
+# Subtest: comparison and shift operators do not block later exports
+ok 402 - comparison and shift operators do not block later exports
+  ---
+  duration_ms: 0.272434
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes web modules by default
+ok 403 - cargo extraction includes web modules by default
+  ---
+  duration_ms: 31.547165
+  type: 'test'
+  ...
+# Subtest: extraction opens a JavaScript-only project without Cargo.toml
+ok 404 - extraction opens a JavaScript-only project without Cargo.toml
+  ---
+  duration_ms: 4.784313
+  type: 'test'
+  ...
+1..404
+# tests 404
+# suites 0
+# pass 404
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6324.033476

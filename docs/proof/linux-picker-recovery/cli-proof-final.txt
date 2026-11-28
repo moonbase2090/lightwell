@@ -1,0 +1,16 @@
+Usage:
+  lightwell extract <repository> -o <facts.json> [--name <label>]
+  lightwell blocks [--json] [--file <path>]
+  lightwell notes list [-C|--repo <path>] [--json] [--check] [--map <facts.json>]
+  lightwell notes for-file [-C|--repo <path>] <path> [--json]
+  lightwell notes set [-C|--repo <path>] [--replace] [--json] [--map <facts.json>] <block-id> <text...>
+  lightwell notes set [-C|--repo <path>] --file <path> [--replace] [--json] [--map <facts.json>] <text...>
+  lightwell notes review [-C|--repo <path>] [--json] <block-id>
+  lightwell notes rm-stale [-C|--repo <path>] --yes [--json]
+  lightwell notes rm [-C|--repo <path>] [--json] <block-id>
+  lightwell open <block-id>
+  lightwell watch <repository> [--name <label>]
+  lightwell --version
+  lightwell help
+Wrote 961 blocks and 1006 connections to proof-work/cli-extract-final.json
+CLI smoke passed: schema v1 with 961 blocks.

@@ -1,0 +1,2450 @@
+
+> lightwell@0.1.35 test
+> tsx --test src/*.test.ts src/viewer/*.test.ts
+
+TAP version 13
+# Subtest: update checks default on and only an explicit off is restored
+ok 1 - update checks default on and only an explicit off is restored
+  ---
+  duration_ms: 0.642166
+  type: 'test'
+  ...
+# Subtest: deb, rpm, and tarball installs link to the release instead of installing
+ok 2 - deb, rpm, and tarball installs link to the release instead of installing
+  ---
+  duration_ms: 0.07225
+  type: 'test'
+  ...
+# Subtest: the update prompt shows notes before install and a download link for manual packages
+ok 3 - the update prompt shows notes before install and a download link for manual packages
+  ---
+  duration_ms: 5.394875
+  type: 'test'
+  ...
+# Subtest: map node shows kind, status, shortened path, child count, and a changed annotation
+ok 4 - map node shows kind, status, shortened path, child count, and a changed annotation
+  ---
+  duration_ms: 8.16925
+  type: 'test'
+  ...
+# Subtest: map node names an unresolved source and hides child and change chrome
+ok 5 - map node names an unresolved source and hides child and change chrome
+  ---
+  duration_ms: 1.061458
+  type: 'test'
+  ...
+# Subtest: a file-tree folder names itself as a folder
+ok 6 - a file-tree folder names itself as a folder
+  ---
+  duration_ms: 1.148333
+  type: 'test'
+  ...
+# Subtest: map node marks a block that has a project note and advertises its context menu
+ok 7 - map node marks a block that has a project note and advertises its context menu
+  ---
+  duration_ms: 3.021292
+  type: 'test'
+  ...
+# Subtest: note previews keep short notes and truncate long ones
+ok 8 - note previews keep short notes and truncate long ones
+  ---
+  duration_ms: 0.096916
+  type: 'test'
+  ...
+# Subtest: a block with no written description shows no tooltip on the map
+ok 9 - a block with no written description shows no tooltip on the map
+  ---
+  duration_ms: 1.394542
+  type: 'test'
+  ...
+# Subtest: a block with a written description still shows it as the map tooltip
+ok 10 - a block with a written description still shows it as the map tooltip
+  ---
+  duration_ms: 1.303833
+  type: 'test'
+  ...
+# Subtest: hovering the workspace root neither focuses it nor shows a tooltip
+ok 11 - hovering the workspace root neither focuses it nor shows a tooltip
+  ---
+  duration_ms: 0.622334
+  type: 'test'
+  ...
+# Subtest: hovering a child group still focuses it and shows its description
+ok 12 - hovering a child group still focuses it and shows its description
+  ---
+  duration_ms: 0.246958
+  type: 'test'
+  ...
+# Subtest: lists a block's mapped descendant files once, primary first and siblings excluded
+ok 13 - lists a block's mapped descendant files once, primary first and siblings excluded
+  ---
+  duration_ms: 6.354375
+  type: 'test'
+  ...
+# Subtest: resolves module declaration fallbacks and terminates cyclic containment
+ok 14 - resolves module declaration fallbacks and terminates cyclic containment
+  ---
+  duration_ms: 0.192167
+  type: 'test'
+  ...
+# check-release-text: unsupported artifact format: /var/folders/3l/fq9mq98n54b_0pddlpg0hwsr0000gn/T/lightwell-release-gz-SXW1bA/bundle.bin
+# [/var/folders/3l/fq9mq98n54b_0pddlpg0hwsr0000gn/T/lightwell-release-gz-SXW1bA/broken.zip]
+#   End-of-central-directory signature not found.  Either this file is not
+#   a zipfile, or it constitutes one disk of a multi-part archive.  In the
+#   latter case the central directory and zipfile comment will be found on
+#   the last disk(s) of this archive.
+# unzip:  cannot find zipfile directory in one of /var/folders/3l/fq9mq98n54b_0pddlpg0hwsr0000gn/T/lightwell-release-gz-SXW1bA/broken.zip or
+#         /var/folders/3l/fq9mq98n54b_0pddlpg0hwsr0000gn/T/lightwell-release-gz-SXW1bA/broken.zip.zip, and cannot find /var/folders/3l/fq9mq98n54b_0pddlpg0hwsr0000gn/T/lightwell-release-gz-SXW1bA/broken.zip.ZIP, period.
+# check-release-text: could not unpack zip: /var/folders/3l/fq9mq98n54b_0pddlpg0hwsr0000gn/T/lightwell-release-gz-SXW1bA/broken.zip
+# Subtest: a denylisted string inside a compressed zip member fails the scan
+ok 15 - a denylisted string inside a compressed zip member fails the scan
+  ---
+  duration_ms: 1017.182458
+  type: 'test'
+  ...
+# Subtest: SHA256SUMS is scanned as text
+ok 16 - SHA256SUMS is scanned as text
+  ---
+  duration_ms: 353.124042
+  type: 'test'
+  ...
+# Subtest: compressed and unsupported artifacts are unpacked or fail closed
+ok 17 - compressed and unsupported artifacts are unpacked or fail closed
+  ---
+  duration_ms: 533.742209
+  type: 'test'
+  ...
+# Subtest: a zip renamed to another extension is still unpacked and scanned
+ok 18 - a zip renamed to another extension is still unpacked and scanned
+  ---
+  duration_ms: 242.743375
+  type: 'test'
+  ...
+# Subtest: a denylisted string in deb control metadata fails the scan
+ok 19 - a denylisted string in deb control metadata fails the scan
+  ---
+  duration_ms: 1412.331458
+  type: 'test'
+  ...
+# Subtest: denylisted text in zip entry names and comments fails the scan
+ok 20 - denylisted text in zip entry names and comments fails the scan
+  ---
+  duration_ms: 985.762625
+  type: 'test'
+  ...
+# Subtest: denylisted text in an archived symlink target fails the scan
+ok 21 - denylisted text in an archived symlink target fails the scan
+  ---
+  duration_ms: 675.447625
+  type: 'test'
+  ...
+# Subtest: a dmg release artifact is scanned without treating the extension as unsupported
+ok 22 - a dmg release artifact is scanned without treating the extension as unsupported
+  ---
+  duration_ms: 259.0855
+  type: 'test'
+  ...
+# Subtest: host name patterns ignore icon names and XDG paths but catch real hosts
+ok 23 - host name patterns ignore icon names and XDG paths but catch real hosts
+  ---
+  duration_ms: 669.5975
+  type: 'test'
+  ...
+# Subtest: the default scan checks asset names and text, not compressed members
+ok 24 - the default scan checks asset names and text, not compressed members
+  ---
+  duration_ms: 498.9165
+  type: 'test'
+  ...
+# Subtest: the CLI is smoke-tested on Amazon Linux 2023
+ok 25 - the CLI is smoke-tested on Amazon Linux 2023
+  ---
+  duration_ms: 0.685834
+  type: 'test'
+  ...
+# Subtest: the packaged desktop binary gets a GUI smoke, not an Amazon Linux run
+ok 26 - the packaged desktop binary gets a GUI smoke, not an Amazon Linux run
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: windows runs the npm suite and the cargo tests
+ok 27 - windows runs the npm suite and the cargo tests
+  ---
+  duration_ms: 0.139625
+  type: 'test'
+  ...
+# Subtest: the signed macOS job skips Dependabot without disabling configured signing
+ok 28 - the signed macOS job skips Dependabot without disabling configured signing
+  ---
+  duration_ms: 0.053084
+  type: 'test'
+  ...
+# Subtest: CI upload-artifact steps are pinned to a full commit SHA
+ok 29 - CI upload-artifact steps are pinned to a full commit SHA
+  ---
+  duration_ms: 0.180459
+  type: 'test'
+  ...
+# Subtest: commitDiffEntries lists direct blocks then unmapped files
+ok 30 - commitDiffEntries lists direct blocks then unmapped files
+  ---
+  duration_ms: 8.827208
+  type: 'test'
+  ...
+# Subtest: wrapCommitDiffIndex cycles within list length
+ok 31 - wrapCommitDiffIndex cycles within list length
+  ---
+  duration_ms: 0.08125
+  type: 'test'
+  ...
+# Subtest: deleted blocks retain their name, path and state without a current map entry
+ok 32 - deleted blocks retain their name, path and state without a current map entry
+  ---
+  duration_ms: 0.143083
+  type: 'test'
+  ...
+# Subtest: ancestors light up with the counts of the blocks inside them
+ok 33 - ancestors light up with the counts of the blocks inside them
+  ---
+  duration_ms: 3.993083
+  type: 'test'
+  ...
+# Subtest: a module and its symbols sharing one file are counted once above the module
+ok 34 - a module and its symbols sharing one file are counted once above the module
+  ---
+  duration_ms: 0.153875
+  type: 'test'
+  ...
+# Subtest: connection changes are keyed by edge id for the graph
+ok 35 - connection changes are keyed by edge id for the graph
+  ---
+  duration_ms: 0.06875
+  type: 'test'
+  ...
+# Subtest: changed files without a block are reported
+ok 36 - changed files without a block are reported
+  ---
+  duration_ms: 0.111166
+  type: 'test'
+  ...
+# Subtest: commit changes from the desktop app are validated
+ok 37 - commit changes from the desktop app are validated
+  ---
+  duration_ms: 0.301375
+  type: 'test'
+  ...
+# Subtest: block diffs from the desktop app are validated
+ok 38 - block diffs from the desktop app are validated
+  ---
+  duration_ms: 0.206334
+  type: 'test'
+  ...
+# Subtest: a deleted symbol rolls up through its historical parent without a live block
+ok 39 - a deleted symbol rolls up through its historical parent without a live block
+  ---
+  duration_ms: 0.15575
+  type: 'test'
+  ...
+# Subtest: the Show changes row carries the map view toolbar at its right end
+ok 40 - the Show changes row carries the map view toolbar at its right end
+  ---
+  duration_ms: 7.831084
+  type: 'test'
+  ...
+# Subtest: the Show changes row has no trailing slot when it is given no toolbar
+ok 41 - the Show changes row has no trailing slot when it is given no toolbar
+  ---
+  duration_ms: 0.585083
+  type: 'test'
+  ...
+# Subtest: compound layout input contains only visible dependency facts
+ok 42 - compound layout input contains only visible dependency facts
+  ---
+  duration_ms: 1.244791
+  type: 'test'
+  ...
+# Subtest: compound graph keeps nested coordinates relative and worker routes absolute
+ok 43 - compound graph keeps nested coordinates relative and worker routes absolute
+  ---
+  duration_ms: 0.47975
+  type: 'test'
+  ...
+# Subtest: orthogonal edge geometry omits a label when no horizontal segment fits
+ok 44 - orthogonal edge geometry omits a label when no horizontal segment fits
+  ---
+  duration_ms: 0.066583
+  type: 'test'
+  ...
+# (node:81023) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a timeout replaces the worker and retries with reduced limits
+ok 45 - a timeout replaces the worker and retries with reduced limits
+  ---
+  duration_ms: 47.590916
+  type: 'test'
+  ...
+# Subtest: repeated timeouts step down to a layout without dependency edges and still resolve
+ok 46 - repeated timeouts step down to a layout without dependency edges and still resolve
+  ---
+  duration_ms: 0.3
+  type: 'test'
+  ...
+# Subtest: fallback limits never exceed the limits the caller asked for
+ok 47 - fallback limits never exceed the limits the caller asked for
+  ---
+  duration_ms: 0.307791
+  type: 'test'
+  ...
+# Subtest: a timeout of the final edge-free layout rejects instead of retrying forever
+ok 48 - a timeout of the final edge-free layout rejects instead of retrying forever
+  ---
+  duration_ms: 0.425292
+  type: 'test'
+  ...
+# Subtest: a newer request rejects the older request and replaces its worker
+ok 49 - a newer request rejects the older request and replaces its worker
+  ---
+  duration_ms: 0.316375
+  type: 'test'
+  ...
+# Subtest: a stale generation cannot settle the current request
+ok 50 - a stale generation cannot settle the current request
+  ---
+  duration_ms: 0.140583
+  type: 'test'
+  ...
+# Subtest: a worker error replaces the failed worker and rejects the request
+ok 51 - a worker error replaces the failed worker and rejects the request
+  ---
+  duration_ms: 0.142625
+  type: 'test'
+  ...
+# Subtest: dispose rejects pending work and prevents later worker creation
+ok 52 - dispose rejects pending work and prevents later worker creation
+  ---
+  duration_ms: 0.159042
+  type: 'test'
+  ...
+# Subtest: a completed layout is reused after visiting another scope
+ok 53 - a completed layout is reused after visiting another scope
+  ---
+  duration_ms: 0.390708
+  type: 'test'
+  ...
+# Subtest: a fallback result is cached under the original request limits
+ok 54 - a fallback result is cached under the original request limits
+  ---
+  duration_ms: 0.407625
+  type: 'test'
+  ...
+# Subtest: a cache hit supersedes pending work, including a queued timeout retry
+ok 55 - a cache hit supersedes pending work, including a queued timeout retry
+  ---
+  duration_ms: 0.224209
+  type: 'test'
+  ...
+# Subtest: a cached breadcrumb return cancels an in-flight scope layout
+ok 56 - a cached breadcrumb return cancels an in-flight scope layout
+  ---
+  duration_ms: 0.138625
+  type: 'test'
+  ...
+# Subtest: changed graph content and limits do not reuse a stale layout
+ok 57 - changed graph content and limits do not reuse a stale layout
+  ---
+  duration_ms: 0.137333
+  type: 'test'
+  ...
+# Subtest: completed layouts are bounded and revisiting a layout refreshes its retention
+ok 58 - completed layouts are bounded and revisiting a layout refreshes its retention
+  ---
+  duration_ms: 0.161042
+  type: 'test'
+  ...
+# Subtest: compound layout nests children without overlap and keeps nearby siblings compact
+ok 59 - compound layout nests children without overlap and keeps nearby siblings compact
+  ---
+  duration_ms: 107.768958
+  type: 'test'
+  ...
+# Subtest: dependencies aggregate at their lowest common group and retain source facts
+ok 60 - dependencies aggregate at their lowest common group and retain source facts
+  ---
+  duration_ms: 27.818833
+  type: 'test'
+  ...
+# Subtest: dependency routes are orthogonal and avoid unrelated sibling interiors
+ok 61 - dependency routes are orthogonal and avoid unrelated sibling interiors
+  ---
+  duration_ms: 58.010625
+  type: 'test'
+  ...
+# Subtest: a small dependency chain does not spread unrelated siblings across its rank
+ok 62 - a small dependency chain does not spread unrelated siblings across its rank
+  ---
+  duration_ms: 16.936291
+  type: 'test'
+  ...
+# Subtest: the engine reuses unchanged group layouts and invalidates their changed ancestor
+ok 63 - the engine reuses unchanged group layouts and invalidates their changed ancestor
+  ---
+  duration_ms: 36.716958
+  type: 'test'
+  ...
+# Subtest: the engine bounds cached group layouts across distinct workspaces
+ok 64 - the engine bounds cached group layouts across distinct workspaces
+  ---
+  duration_ms: 3.560083
+  type: 'test'
+  ...
+# Subtest: a 5,000-block workspace stays inside the block budget and finishes within five seconds
+ok 65 - a 5,000-block workspace stays inside the block budget and finishes within five seconds
+  ---
+  duration_ms: 49.117833
+  type: 'test'
+  ...
+# Subtest: the edge budget limits routed dependencies
+ok 66 - the edge budget limits routed dependencies
+  ---
+  duration_ms: 7.348541
+  type: 'test'
+  ...
+# Subtest: the final fallback tier lays out a dependency-heavy workspace with blocks only, well inside the client budget
+ok 67 - the final fallback tier lays out a dependency-heavy workspace with blocks only, well inside the client budget
+  ---
+  duration_ms: 20.14925
+  type: 'test'
+  ...
+# Subtest: a collapsed summary keeps dependencies from omitted children
+ok 68 - a collapsed summary keeps dependencies from omitted children
+  ---
+  duration_ms: 11.783542
+  type: 'test'
+  ...
+# Subtest: the opted-out feature does not construct a browser worker
+ok 69 - the opted-out feature does not construct a browser worker
+  ---
+  duration_ms: 0.239
+  type: 'test'
+  ...
+# Subtest: config/infra highlighters register YAML, Terraform and Dockerfile grammars once
+ok 70 - config/infra highlighters register YAML, Terraform and Dockerfile grammars once
+  ---
+  duration_ms: 1.427834
+  type: 'test'
+  ...
+# Subtest: config/infra discovery extracts services, resources, jobs, Terraform and Docker stages
+ok 71 - config/infra discovery extracts services, resources, jobs, Terraform and Docker stages
+  ---
+  duration_ms: 8.573958
+  type: 'test'
+  ...
+# Subtest: config/infra map connects service dependencies, build files, workflow needs, and Terraform modules
+ok 72 - config/infra map connects service dependencies, build files, workflow needs, and Terraform modules
+  ---
+  duration_ms: 11.554959
+  type: 'test'
+  ...
+# Subtest: config/infra is available without Cargo and routes source highlighting by file name
+ok 73 - config/infra is available without Cargo and routes source highlighting by file name
+  ---
+  duration_ms: 5.078166
+  type: 'test'
+  ...
+# Subtest: discovery omits YAML files without config/infra entities
+ok 74 - discovery omits YAML files without config/infra entities
+  ---
+  duration_ms: 3.023959
+  type: 'test'
+  ...
+# Subtest: cpp highlighter registers language and Monarch once when missing
+ok 75 - cpp highlighter registers language and Monarch once when missing
+  ---
+  duration_ms: 0.812625
+  type: 'test'
+  ...
+# Subtest: cpp highlighter skips register when already registered
+ok 76 - cpp highlighter skips register when already registered
+  ---
+  duration_ms: 0.169958
+  type: 'test'
+  ...
+# Subtest: cppIdEncode keeps Foo and foo distinct and encodes punctuation
+ok 77 - cppIdEncode keeps Foo and foo distinct and encodes punctuation
+  ---
+  duration_ms: 0.751042
+  type: 'test'
+  ...
+# Subtest: parseCppSource lists includes and top-level class/struct/function symbols
+ok 78 - parseCppSource lists includes and top-level class/struct/function symbols
+  ---
+  duration_ms: 0.536875
+  type: 'test'
+  ...
+# Subtest: cpp fixture lists targets, files, includes, and symbols
+ok 79 - cpp fixture lists targets, files, includes, and symbols
+  ---
+  duration_ms: 7.609958
+  type: 'test'
+  ...
+# Subtest: cpp fixture extracts targets, files, and quoted-include depends_on edges
+ok 80 - cpp fixture extracts targets, files, and quoted-include depends_on edges
+  ---
+  duration_ms: 1.471458
+  type: 'test'
+  ...
+# Subtest: CMakeLists alone opens a workspace map
+ok 81 - CMakeLists alone opens a workspace map
+  ---
+  duration_ms: 4.386666
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes cpp modules when CMakeLists.txt is present
+ok 82 - cargo extraction includes cpp modules when CMakeLists.txt is present
+  ---
+  duration_ms: 60.683791
+  type: 'test'
+  ...
+# Subtest: cmake missing returns empty targets
+ok 83 - cmake missing returns empty targets
+  ---
+  duration_ms: 1.296583
+  type: 'test'
+  ...
+# unsupported architecture: riscv64
+# Subtest: an arm64 binary on an x86_64 host asks Docker for linux/arm64
+ok 84 - an arm64 binary on an x86_64 host asks Docker for linux/arm64
+  ---
+  duration_ms: 30.526
+  type: 'test'
+  ...
+# Subtest: a matching host does not set a Docker platform
+ok 85 - a matching host does not set a Docker platform
+  ---
+  duration_ms: 28.64975
+  type: 'test'
+  ...
+# Subtest: an x86_64 binary on an arm64 host asks Docker for linux/amd64
+ok 86 - an x86_64 binary on an arm64 host asks Docker for linux/amd64
+  ---
+  duration_ms: 26.910292
+  type: 'test'
+  ...
+# Subtest: readelf machine lines choose the container platform
+ok 87 - readelf machine lines choose the container platform
+  ---
+  duration_ms: 191.752209
+  type: 'test'
+  ...
+# Subtest: objdump architecture lines are parsed before the platform decision
+ok 88 - objdump architecture lines are parsed before the platform decision
+  ---
+  duration_ms: 210.060042
+  type: 'test'
+  ...
+# Subtest: an unknown architecture is refused
+ok 89 - an unknown architecture is refused
+  ---
+  duration_ms: 20.424584
+  type: 'test'
+  ...
+# Subtest: the Amazon Linux smoke runs a foreign binary with the selected platform
+ok 90 - the Amazon Linux smoke runs a foreign binary with the selected platform
+  ---
+  duration_ms: 0.371958
+  type: 'test'
+  ...
+# Subtest: C\# and VB.NET sources use their highlighters
+ok 91 - C\# and VB.NET sources use their highlighters
+  ---
+  duration_ms: 0.906458
+  type: 'test'
+  ...
+# Subtest: C\# skips comments, strings, and reads partial types
+ok 92 - C\# skips comments, strings, and reads partial types
+  ---
+  duration_ms: 3.454709
+  type: 'test'
+  ...
+# Subtest: an Allman-brace namespace leaves the following sibling outside
+ok 93 - an Allman-brace namespace leaves the following sibling outside
+  ---
+  duration_ms: 0.614708
+  type: 'test'
+  ...
+# Subtest: type names keep non-ASCII characters
+ok 94 - type names keep non-ASCII characters
+  ---
+  duration_ms: 1.433875
+  type: 'test'
+  ...
+# Subtest: each method overload is its own block
+ok 95 - each method overload is its own block
+  ---
+  duration_ms: 18.376625
+  type: 'test'
+  ...
+# Subtest: a file-scoped C\# namespace survives CRLF
+ok 96 - a file-scoped C\# namespace survives CRLF
+  ---
+  duration_ms: 0.233875
+  type: 'test'
+  ...
+# Subtest: VB is case-insensitive and skips comments
+ok 97 - VB is case-insensitive and skips comments
+  ---
+  duration_ms: 0.104125
+  type: 'test'
+  ...
+# Subtest: a solution lists both projects
+ok 98 - a solution lists both projects
+  ---
+  duration_ms: 0.165875
+  type: 'test'
+  ...
+# Subtest: the sample solution maps projects, partials, and skips build output
+ok 99 - the sample solution maps projects, partials, and skips build output
+  ---
+  duration_ms: 6.494666
+  type: 'test'
+  ...
+# Subtest: invalid UTF-8 is an unresolved file and discovery continues
+ok 100 - invalid UTF-8 is an unresolved file and discovery continues
+  ---
+  duration_ms: 4.407709
+  type: 'test'
+  ...
+# Subtest: a symlink outside the project is not extracted
+ok 101 - a symlink outside the project is not extracted
+  ---
+  duration_ms: 7.702
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes C\# types without a flag
+ok 102 - cargo extraction includes C\# types without a flag
+  ---
+  duration_ms: 87.560375
+  type: 'test'
+  ...
+# Subtest: settings panel shows blueprint without a contrast disclaimer and locks editor fields while they load
+ok 103 - settings panel shows blueprint without a contrast disclaimer and locks editor fields while they load
+  ---
+  duration_ms: 8.340125
+  type: 'test'
+  ...
+# Subtest: settings panel shows the three text sizes and disables reset at the defaults
+ok 104 - settings panel shows the three text sizes and disables reset at the defaults
+  ---
+  duration_ms: 2.287917
+  type: 'test'
+  ...
+# Subtest: settings panel shows a saved text size and disables the control at its bound
+ok 105 - settings panel shows a saved text size and disables the control at its bound
+  ---
+  duration_ms: 2.148916
+  type: 'test'
+  ...
+# Subtest: settings panel hides the blueprint warning for the dark theme
+ok 106 - settings panel hides the blueprint warning for the dark theme
+  ---
+  duration_ms: 1.689083
+  type: 'test'
+  ...
+# Subtest: saving an editor preference returns the stored settings and a Saved status
+ok 107 - saving an editor preference returns the stored settings and a Saved status
+  ---
+  duration_ms: 0.796708
+  type: 'test'
+  ...
+# Subtest: a blank template is saved as null so the OS default app is used
+ok 108 - a blank template is saved as null so the OS default app is used
+  ---
+  duration_ms: 0.077208
+  type: 'test'
+  ...
+# Subtest: a failed save reports the backend error message
+ok 109 - a failed save reports the backend error message
+  ---
+  duration_ms: 0.188292
+  type: 'test'
+  ...
+# Subtest: a failed save without a message falls back to a save-specific error
+ok 110 - a failed save without a message falls back to a save-specific error
+  ---
+  duration_ms: 0.066042
+  type: 'test'
+  ...
+# Subtest: Saved status renders a polite live region with a check and no alert
+ok 111 - Saved status renders a polite live region with a check and no alert
+  ---
+  duration_ms: 0.833041
+  type: 'test'
+  ...
+# Subtest: save errors render a visible alert and leave the live region empty
+ok 112 - save errors render a visible alert and leave the live region empty
+  ---
+  duration_ms: 0.767584
+  type: 'test'
+  ...
+# Subtest: while saving the button is disabled, busy, and shows a spinner
+ok 113 - while saving the button is disabled, busy, and shows a spinner
+  ---
+  duration_ms: 0.421875
+  type: 'test'
+  ...
+# Subtest: idle state shows neither Saved nor an error
+ok 114 - idle state shows neither Saved nor an error
+  ---
+  duration_ms: 0.289833
+  type: 'test'
+  ...
+# Subtest: settings show the configured word wrap shortcut
+ok 115 - settings show the configured word wrap shortcut
+  ---
+  duration_ms: 2.561708
+  type: 'test'
+  ...
+# Subtest: desktop settings offer an automatic update check and install notes
+ok 116 - desktop settings offer an automatic update check and install notes
+  ---
+  duration_ms: 2.087959
+  type: 'test'
+  ...
+# Subtest: a manual package links to the release instead of installing
+ok 117 - a manual package links to the release instead of installing
+  ---
+  duration_ms: 1.868209
+  type: 'test'
+  ...
+# Subtest: file tree selection setting shows the stored choice
+ok 118 - file tree selection setting shows the stored choice
+  ---
+  duration_ms: 3.43375
+  type: 'test'
+  ...
+# Subtest: the browser preview saves the update choice and does not check
+ok 119 - the browser preview saves the update choice and does not check
+  ---
+  duration_ms: 1.743417
+  type: 'test'
+  ...
+# Subtest: compound layout is on when the build sets no flag
+ok 120 - compound layout is on when the build sets no flag
+  ---
+  duration_ms: 0.61025
+  type: 'test'
+  ...
+# Subtest: compound layout can be turned off with VITE_ENABLE_COMPOUND_LAYOUT=false
+ok 121 - compound layout can be turned off with VITE_ENABLE_COMPOUND_LAYOUT=false
+  ---
+  duration_ms: 0.079542
+  type: 'test'
+  ...
+# Subtest: the app starts the compound layout worker only behind a flag other than the exact false
+ok 122 - the app starts the compound layout worker only behind a flag other than the exact false
+  ---
+  duration_ms: 0.318917
+  type: 'test'
+  ...
+# Subtest: state charts are on when the build sets no flag
+ok 123 - state charts are on when the build sets no flag
+  ---
+  duration_ms: 0.039542
+  type: 'test'
+  ...
+# Subtest: state charts can be turned off with VITE_ENABLE_STATE_CHART=false
+ok 124 - state charts can be turned off with VITE_ENABLE_STATE_CHART=false
+  ---
+  duration_ms: 0.071542
+  type: 'test'
+  ...
+# Subtest: the app loads state charts statically and hides them only for the exact false flag
+ok 125 - the app loads state charts statically and hides them only for the exact false flag
+  ---
+  duration_ms: 0.288125
+  type: 'test'
+  ...
+# Subtest: state charts add no runtime package or module loader
+ok 126 - state charts add no runtime package or module loader
+  ---
+  duration_ms: 0.183542
+  type: 'test'
+  ...
+# Subtest: project notes are on when the build sets no flag
+ok 127 - project notes are on when the build sets no flag
+  ---
+  duration_ms: 0.032541
+  type: 'test'
+  ...
+# Subtest: project notes can be turned off with VITE_ENABLE_PROJECT_NOTES=false
+ok 128 - project notes can be turned off with VITE_ENABLE_PROJECT_NOTES=false
+  ---
+  duration_ms: 0.185625
+  type: 'test'
+  ...
+# Subtest: notes call sites compare the env string so the bundler can drop the branch
+ok 129 - notes call sites compare the env string so the bundler can drop the branch
+  ---
+  duration_ms: 0.300041
+  type: 'test'
+  ...
+# Subtest: map pop-out is on when the build sets no flag
+ok 130 - map pop-out is on when the build sets no flag
+  ---
+  duration_ms: 0.076
+  type: 'test'
+  ...
+# Subtest: map pop-out can be turned off with VITE_ENABLE_MAP_POPOUT=false
+ok 131 - map pop-out can be turned off with VITE_ENABLE_MAP_POPOUT=false
+  ---
+  duration_ms: 0.026375
+  type: 'test'
+  ...
+# Subtest: notes stale actions are on when the build sets no flag
+ok 132 - notes stale actions are on when the build sets no flag
+  ---
+  duration_ms: 0.023125
+  type: 'test'
+  ...
+# Subtest: notes stale actions can be turned off with VITE_ENABLE_NOTES_STALE_ACTIONS=false
+ok 133 - notes stale actions can be turned off with VITE_ENABLE_NOTES_STALE_ACTIONS=false
+  ---
+  duration_ms: 0.025
+  type: 'test'
+  ...
+# Subtest: stale-action call sites compare the env string so the bundler can drop the branch
+ok 134 - stale-action call sites compare the env string so the bundler can drop the branch
+  ---
+  duration_ms: 0.088791
+  type: 'test'
+  ...
+# Subtest: commit diff is on when the build sets no flag
+ok 135 - commit diff is on when the build sets no flag
+  ---
+  duration_ms: 0.0215
+  type: 'test'
+  ...
+# Subtest: commit diff can be turned off with VITE_ENABLE_COMMIT_DIFF=false
+ok 136 - commit diff can be turned off with VITE_ENABLE_COMMIT_DIFF=false
+  ---
+  duration_ms: 0.503042
+  type: 'test'
+  ...
+# Subtest: history call sites compare the env string so the bundler can drop the branch
+ok 137 - history call sites compare the env string so the bundler can drop the branch
+  ---
+  duration_ms: 0.214458
+  type: 'test'
+  ...
+# Subtest: notes compare-and-swap is on when the build sets no flag
+ok 138 - notes compare-and-swap is on when the build sets no flag
+  ---
+  duration_ms: 0.122458
+  type: 'test'
+  ...
+# Subtest: notes compare-and-swap can be turned off with VITE_ENABLE_NOTES_CAS=false
+ok 139 - notes compare-and-swap can be turned off with VITE_ENABLE_NOTES_CAS=false
+  ---
+  duration_ms: 0.067875
+  type: 'test'
+  ...
+# Subtest: notes compare-and-swap call sites compare the env string so the bundler can drop the branch
+ok 140 - notes compare-and-swap call sites compare the env string so the bundler can drop the branch
+  ---
+  duration_ms: 0.535792
+  type: 'test'
+  ...
+# Subtest: explorer path tails keep the last two path segments
+ok 141 - explorer path tails keep the last two path segments
+  ---
+  duration_ms: 0.764333
+  type: 'test'
+  ...
+# Subtest: zoom buttons apply each click to the latest scale
+ok 142 - zoom buttons apply each click to the latest scale
+  ---
+  duration_ms: 0.413333
+  type: 'test'
+  ...
+# Subtest: file tree rows keep the path beside the name
+ok 143 - file tree rows keep the path beside the name
+  ---
+  duration_ms: 0.358291
+  type: 'test'
+  ...
+# Subtest: file tree zoom defaults to 1, steps by a tenth, and is stored per workspace
+ok 144 - file tree zoom defaults to 1, steps by a tenth, and is stored per workspace
+  ---
+  duration_ms: 0.9385
+  type: 'test'
+  ...
+# Subtest: the map view defaults to atlas and is stored per workspace
+ok 145 - the map view defaults to atlas and is stored per workspace
+  ---
+  duration_ms: 0.280583
+  type: 'test'
+  ...
+# Subtest: tree orientation defaults to vertical and is stored per workspace
+ok 146 - tree orientation defaults to vertical and is stored per workspace
+  ---
+  duration_ms: 0.130333
+  type: 'test'
+  ...
+# Subtest: a vertical file tree starts collapsed past the chosen depth
+ok 147 - a vertical file tree starts collapsed past the chosen depth
+  ---
+  duration_ms: 0.94225
+  type: 'test'
+  ...
+# Subtest: explorer badges use the outline kind when a symbol has one
+ok 148 - explorer badges use the outline kind when a symbol has one
+  ---
+  duration_ms: 0.146958
+  type: 'test'
+  ...
+# Subtest: a storage failure keeps the atlas view
+ok 149 - a storage failure keeps the atlas view
+  ---
+  duration_ms: 0.184208
+  type: 'test'
+  ...
+# Subtest: Rust, TypeScript, and Python blocks group into folders
+ok 150 - Rust, TypeScript, and Python blocks group into folders
+  ---
+  duration_ms: 0.52625
+  type: 'test'
+  ...
+# Subtest: a file-tree folder rolls up a commit diff from the file inside it
+ok 151 - a file-tree folder rolls up a commit diff from the file inside it
+  ---
+  duration_ms: 0.153042
+  type: 'test'
+  ...
+# Subtest: gitignore and build directories are left out of a fixture repo
+ok 152 - gitignore and build directories are left out of a fixture repo
+  ---
+  duration_ms: 6.75075
+  type: 'test'
+  ...
+# Subtest: go highlighter registers once
+ok 153 - go highlighter registers once
+  ---
+  duration_ms: 0.6645
+  type: 'test'
+  ...
+# Subtest: parseGoSource survives non-ASCII before imports and keeps symbol lines after block comments
+ok 154 - parseGoSource survives non-ASCII before imports and keeps symbol lines after block comments
+  ---
+  duration_ms: 1.044292
+  type: 'test'
+  ...
+# Subtest: go fixture lists packages, imports, and top-level symbols
+ok 155 - go fixture lists packages, imports, and top-level symbols
+  ---
+  duration_ms: 8.898209
+  type: 'test'
+  ...
+# Subtest: go fixture extracts packages, files, and import edges
+ok 156 - go fixture extracts packages, files, and import edges
+  ---
+  duration_ms: 1.504583
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes go modules when go.mod is present
+ok 157 - cargo extraction includes go modules when go.mod is present
+  ---
+  duration_ms: 116.993167
+  type: 'test'
+  ...
+# Subtest: jvm highlighter registers java and kotlin monarch grammars once
+ok 158 - jvm highlighter registers java and kotlin monarch grammars once
+  ---
+  duration_ms: 1.472125
+  type: 'test'
+  ...
+# Subtest: parseJvmSource keeps imports after non-ASCII comments and skips commented declarations
+ok 159 - parseJvmSource keeps imports after non-ASCII comments and skips commented declarations
+  ---
+  duration_ms: 2.48
+  type: 'test'
+  ...
+# Subtest: jvmIdEncode preserves ASCII case so Foo and foo stay distinct
+ok 160 - jvmIdEncode preserves ASCII case so Foo and foo stay distinct
+  ---
+  duration_ms: 0.519166
+  type: 'test'
+  ...
+# Subtest: jvm case-distinct modules keep distinct block ids when the filesystem allows
+ok 161 - jvm case-distinct modules keep distinct block ids when the filesystem allows
+  ---
+  duration_ms: 0.823292
+  type: 'test'
+  ...
+# Subtest: jvm fixture lists modules, packages, imports, and symbols
+ok 162 - jvm fixture lists modules, packages, imports, and symbols
+  ---
+  duration_ms: 12.135041
+  type: 'test'
+  ...
+# Subtest: jvm fixture extracts modules, files, symbols, and import edges
+ok 163 - jvm fixture extracts modules, files, symbols, and import edges
+  ---
+  duration_ms: 42.686166
+  type: 'test'
+  ...
+# Subtest: discoverJvm returns an empty workspace when no Maven or Gradle file exists
+ok 164 - discoverJvm returns an empty workspace when no Maven or Gradle file exists
+  ---
+  duration_ms: 1.625834
+  type: 'test'
+  ...
+# Subtest: jvm import edges use the longest package prefix
+ok 165 - jvm import edges use the longest package prefix
+  ---
+  duration_ms: 5.490334
+  type: 'test'
+  ...
+# Subtest: single-root Maven and Gradle names ignore commented build metadata
+ok 166 - single-root Maven and Gradle names ignore commented build metadata
+  ---
+  duration_ms: 6.998458
+  type: 'test'
+  ...
+# Subtest: jvm discovery skips generated directories and keeps invalid UTF-8 files
+ok 167 - jvm discovery skips generated directories and keeps invalid UTF-8 files
+  ---
+  duration_ms: 16.149208
+  type: 'test'
+  ...
+# Subtest: groovy include lines discover a Gradle module
+ok 168 - groovy include lines discover a Gradle module
+  ---
+  duration_ms: 2.908208
+  type: 'test'
+  ...
+# Subtest: repository catalog parses its installable demo pack
+ok 169 - repository catalog parses its installable demo pack
+  ---
+  duration_ms: 1.167041
+  type: 'test'
+  ...
+# Subtest: catalog parser rejects duplicate ids
+ok 170 - catalog parser rejects duplicate ids
+  ---
+  duration_ms: 0.255666
+  type: 'test'
+  ...
+# Subtest: catalog parser rejects invalid pack ids
+ok 171 - catalog parser rejects invalid pack ids
+  ---
+  duration_ms: 0.077584
+  type: 'test'
+  ...
+# Subtest: install flow installs a missing pack without replacing files
+ok 172 - install flow installs a missing pack without replacing files
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: install flow updates an older user pack with replacement enabled
+ok 173 - install flow updates an older user pack with replacement enabled
+  ---
+  duration_ms: 0.126042
+  type: 'test'
+  ...
+# Subtest: install flow does not overwrite built-in or workspace packs
+ok 174 - install flow does not overwrite built-in or workspace packs
+  ---
+  duration_ms: 0.097167
+  type: 'test'
+  ...
+# Subtest: version comparison uses numeric semantic-version components
+ok 175 - version comparison uses numeric semantic-version components
+  ---
+  duration_ms: 0.091375
+  type: 'test'
+  ...
+# Subtest: manifest validation rejects an extension without a leading dot
+ok 176 - manifest validation rejects an extension without a leading dot
+  ---
+  duration_ms: 0.913334
+  type: 'test'
+  ...
+# Subtest: manifest validation requires every nullable field
+ok 177 - manifest validation requires every nullable field
+  ---
+  duration_ms: 0.280583
+  type: 'test'
+  ...
+# Subtest: loader treats Unicode basename case variants as a conflict
+ok 178 - loader treats Unicode basename case variants as a conflict
+  ---
+  duration_ms: 10.238917
+  type: 'test'
+  ...
+# Subtest: basename Monaco maps retain an own __proto__ rule
+ok 179 - basename Monaco maps retain an own __proto__ rule
+  ---
+  duration_ms: 0.304667
+  type: 'test'
+  ...
+# Subtest: loader reports an extension conflict and keeps the built-in owner
+ok 180 - loader reports an extension conflict and keeps the built-in owner
+  ---
+  duration_ms: 3.622833
+  type: 'test'
+  ...
+# Subtest: loader reports an id conflict instead of letting a user pack shadow a built-in
+ok 181 - loader reports an id conflict instead of letting a user pack shadow a built-in
+  ---
+  duration_ms: 2.033084
+  type: 'test'
+  ...
+# Subtest: loader discovers a valid user pack
+ok 182 - loader discovers a valid user pack
+  ---
+  duration_ms: 1.953416
+  type: 'test'
+  ...
+# Subtest: authoring guide example validates and routes ledger paths
+ok 183 - authoring guide example validates and routes ledger paths
+  ---
+  duration_ms: 0.63275
+  type: 'test'
+  ...
+# Subtest: sample workspace pack loads end to end and routes its source
+ok 184 - sample workspace pack loads end to end and routes its source
+  ---
+  duration_ms: 0.911334
+  type: 'test'
+  ...
+# Subtest: language pack settings list loaded packs, extensions, status, errors, and updates
+ok 185 - language pack settings list loaded packs, extensions, status, errors, and updates
+  ---
+  duration_ms: 8.758041
+  type: 'test'
+  ...
+# Subtest: clearing an invalid-pack error hides only that error
+ok 186 - clearing an invalid-pack error hides only that error
+  ---
+  duration_ms: 1.419667
+  type: 'test'
+  ...
+# Subtest: catalog activation hot-reloads installed selectors and removes them without restart
+ok 187 - catalog activation hot-reloads installed selectors and removes them without restart
+  ---
+  duration_ms: 0.348166
+  type: 'test'
+  ...
+# Subtest: catalog activation ignores an older revision delivered after a newer catalog
+ok 188 - catalog activation ignores an older revision delivered after a newer catalog
+  ---
+  duration_ms: 0.098834
+  type: 'test'
+  ...
+# Subtest: catalog activation rejects an installed pack that repeats a built-in id
+ok 189 - catalog activation rejects an installed pack that repeats a built-in id
+  ---
+  duration_ms: 0.297416
+  type: 'test'
+  ...
+# Subtest: registry maps Rust and manifest paths
+ok 190 - registry maps Rust and manifest paths
+  ---
+  duration_ms: 0.92925
+  type: 'test'
+  ...
+# Subtest: registry matches basenames in Windows paths
+ok 191 - registry matches basenames in Windows paths
+  ---
+  duration_ms: 0.138958
+  type: 'test'
+  ...
+# Subtest: the viewer's language registry does not import Node built-ins
+ok 192 - the viewer's language registry does not import Node built-ins
+  ---
+  duration_ms: 0.214
+  type: 'test'
+  ...
+# Subtest: registry maps Python sources
+ok 193 - registry maps Python sources
+  ---
+  duration_ms: 0.072
+  type: 'test'
+  ...
+# Subtest: registry maps Go sources
+ok 194 - registry maps Go sources
+  ---
+  duration_ms: 0.101042
+  type: 'test'
+  ...
+# Subtest: registry maps PHP and Ruby sources
+ok 195 - registry maps PHP and Ruby sources
+  ---
+  duration_ms: 0.058542
+  type: 'test'
+  ...
+# Subtest: registry maps C/C++ sources
+ok 196 - registry maps C/C++ sources
+  ---
+  duration_ms: 0.11625
+  type: 'test'
+  ...
+# Subtest: registry maps Java and Kotlin sources
+ok 197 - registry maps Java and Kotlin sources
+  ---
+  duration_ms: 0.06675
+  type: 'test'
+  ...
+# Subtest: registry maps YAML, Terraform and Dockerfile paths
+ok 198 - registry maps YAML, Terraform and Dockerfile paths
+  ---
+  duration_ms: 0.256542
+  type: 'test'
+  ...
+# Subtest: registry maps Swift sources
+ok 199 - registry maps Swift sources
+  ---
+  duration_ms: 2.723833
+  type: 'test'
+  ...
+# Subtest: registry maps web extensions without .ts swallowing .tsx
+ok 200 - registry maps web extensions without .ts swallowing .tsx
+  ---
+  duration_ms: 0.19975
+  type: 'test'
+  ...
+# Subtest: unknown paths keep Rust highlighting for Monaco
+ok 201 - unknown paths keep Rust highlighting for Monaco
+  ---
+  duration_ms: 0.05175
+  type: 'test'
+  ...
+# Subtest: registry entries have unique longest extensions
+ok 202 - registry entries have unique longest extensions
+  ---
+  duration_ms: 0.04325
+  type: 'test'
+  ...
+# Subtest: built-in packs expose extractor and fixture seams
+ok 203 - built-in packs expose extractor and fixture seams
+  ---
+  duration_ms: 3.330625
+  type: 'test'
+  ...
+# Subtest: extractWorkspaceMap uses rust pack workspace extractor on fixture workspace
+ok 204 - extractWorkspaceMap uses rust pack workspace extractor on fixture workspace
+  ---
+  duration_ms: 59.1595
+  type: 'test'
+  ...
+# Subtest: the default depth is two levels
+ok 205 - the default depth is two levels
+  ---
+  duration_ms: 1.391166
+  type: 'test'
+  ...
+# Subtest: depth one shows only the current block
+ok 206 - depth one shows only the current block
+  ---
+  duration_ms: 0.069167
+  type: 'test'
+  ...
+# Subtest: a deeper limit includes descendants and skips a missing child
+ok 207 - a deeper limit includes descendants and skips a missing child
+  ---
+  duration_ms: 0.046334
+  type: 'test'
+  ...
+# Subtest: all includes every reachable block once
+ok 208 - all includes every reachable block once
+  ---
+  duration_ms: 0.054917
+  type: 'test'
+  ...
+# Subtest: an unusable stored depth falls back to the default
+ok 209 - an unusable stored depth falls back to the default
+  ---
+  duration_ms: 0.045541
+  type: 'test'
+  ...
+# Subtest: depth is remembered separately for each workspace
+ok 210 - depth is remembered separately for each workspace
+  ---
+  duration_ms: 0.10175
+  type: 'test'
+  ...
+# Subtest: a storage failure keeps the default
+ok 211 - a storage failure keeps the default
+  ---
+  duration_ms: 0.0435
+  type: 'test'
+  ...
+# Subtest: the control lists each level through the tree and All
+ok 212 - the control lists each level through the tree and All
+  ---
+  duration_ms: 0.088875
+  type: 'test'
+  ...
+# Subtest: parseMapPopoutSync accepts a complete sync payload
+ok 213 - parseMapPopoutSync accepts a complete sync payload
+  ---
+  duration_ms: 1.202417
+  type: 'test'
+  ...
+# Subtest: parseMapPopoutSync rejects malformed payloads
+ok 214 - parseMapPopoutSync rejects malformed payloads
+  ---
+  duration_ms: 0.384
+  type: 'test'
+  ...
+# Subtest: map pop-out search reads map-popout=1 and the workspace id
+ok 215 - map pop-out search reads map-popout=1 and the workspace id
+  ---
+  duration_ms: 0.235083
+  type: 'test'
+  ...
+# Subtest: map pop-out shortcut is Ctrl or Cmd with Shift and M
+ok 216 - map pop-out shortcut is Ctrl or Cmd with Shift and M
+  ---
+  duration_ms: 0.104125
+  type: 'test'
+  ...
+# Subtest: fixture map source loads the checked-in Prismattyc and Scorecard maps
+ok 217 - fixture map source loads the checked-in Prismattyc and Scorecard maps
+  ---
+  duration_ms: 3.447
+  type: 'test'
+  ...
+# Subtest: fixture map source rejects an unknown map id
+ok 218 - fixture map source rejects an unknown map id
+  ---
+  duration_ms: 0.299125
+  type: 'test'
+  ...
+# Subtest: a word naming exactly one module resolves to that module
+ok 219 - a word naming exactly one module resolves to that module
+  ---
+  duration_ms: 1.607625
+  type: 'test'
+  ...
+# Subtest: a word naming several modules is ambiguous
+ok 220 - a word naming several modules is ambiguous
+  ---
+  duration_ms: 0.091084
+  type: 'test'
+  ...
+# Subtest: the inspected module is not its own definition
+ok 221 - the inspected module is not its own definition
+  ---
+  duration_ms: 0.050125
+  type: 'test'
+  ...
+# Subtest: crates and unknown words do not resolve
+ok 222 - crates and unknown words do not resolve
+  ---
+  duration_ms: 0.040458
+  type: 'test'
+  ...
+# Subtest: a symbol resolves inside the current file and overrides its own outline entry
+ok 223 - a symbol resolves inside the current file and overrides its own outline entry
+  ---
+  duration_ms: 0.108542
+  type: 'test'
+  ...
+# Subtest: duplicate symbols, overloads, and a module in another file stay ambiguous
+ok 224 - duplicate symbols, overloads, and a module in another file stay ambiguous
+  ---
+  duration_ms: 0.130959
+  type: 'test'
+  ...
+# Subtest: scripts and workflows acquire npm packages only through npm ci
+ok 225 - scripts and workflows acquire npm packages only through npm ci
+  ---
+  duration_ms: 22.707375
+  type: 'test'
+  ...
+# Subtest: the guard flags direct and spawned package acquisition
+ok 226 - the guard flags direct and spawned package acquisition
+  ---
+  duration_ms: 0.104417
+  type: 'test'
+  ...
+# Subtest: the guard allows lockfile installs and local package commands
+ok 227 - the guard allows lockfile installs and local package commands
+  ---
+  duration_ms: 0.043417
+  type: 'test'
+  ...
+# Subtest: block menu offers Add note when the block has no note
+ok 228 - block menu offers Add note when the block has no note
+  ---
+  duration_ms: 1.176791
+  type: 'test'
+  ...
+# Subtest: block menu offers Edit and Delete instead of Add when a note exists
+ok 229 - block menu offers Edit and Delete instead of Add when a note exists
+  ---
+  duration_ms: 0.057291
+  type: 'test'
+  ...
+# Subtest: block menu hides note actions when notes cannot be saved and Copy path without a path
+ok 230 - block menu hides note actions when notes cannot be saved and Copy path without a path
+  ---
+  duration_ms: 0.037375
+  type: 'test'
+  ...
+# Subtest: Shift+F10 and the ContextMenu key open the menu; plain F10 does not
+ok 231 - Shift+F10 and the ContextMenu key open the menu; plain F10 does not
+  ---
+  duration_ms: 0.091917
+  type: 'test'
+  ...
+# Subtest: N adds a note unless typing in a field or combined with a modifier
+ok 232 - N adds a note unless typing in a field or combined with a modifier
+  ---
+  duration_ms: 0.060083
+  type: 'test'
+  ...
+# Subtest: context menu renders an accessible menu with a menuitem per action and the shortcut hint
+ok 233 - context menu renders an accessible menu with a menuitem per action and the shortcut hint
+  ---
+  duration_ms: 7.459166
+  type: 'test'
+  ...
+# Subtest: preview notes source adds, edits, and removes notes per workspace
+ok 234 - preview notes source adds, edits, and removes notes per workspace
+  ---
+  duration_ms: 0.431209
+  type: 'test'
+  ...
+# Subtest: the word wrap toggle appears only for source lines and names the next state
+ok 235 - the word wrap toggle appears only for source lines and names the next state
+  ---
+  duration_ms: 0.081459
+  type: 'test'
+  ...
+# Subtest: the word wrap item shows the configured shortcut, or none when turned off
+ok 236 - the word wrap item shows the configured shortcut, or none when turned off
+  ---
+  duration_ms: 0.229042
+  type: 'test'
+  ...
+# Subtest: note revision matches the stored SHA-256 of text, NUL, and fingerprint
+ok 237 - note revision matches the stored SHA-256 of text, NUL, and fingerprint
+  ---
+  duration_ms: 5.905334
+  type: 'test'
+  ...
+# Subtest: a clean editor adopts a changed note and a removed selection becomes a new note
+ok 238 - a clean editor adopts a changed note and a removed selection becomes a new note
+  ---
+  duration_ms: 0.26275
+  type: 'test'
+  ...
+# Subtest: a dirty editor keeps its buffer when notes change and ignores its own save echo
+ok 239 - a dirty editor keeps its buffer when notes change and ignores its own save echo
+  ---
+  duration_ms: 0.095875
+  type: 'test'
+  ...
+# Subtest: a clean empty new note adopts a note that appeared for that block
+ok 240 - a clean empty new note adopts a note that appeared for that block
+  ---
+  duration_ms: 0.123375
+  type: 'test'
+  ...
+# Subtest: revision conflicts keep the disk note and reject a stale or missing revision
+ok 241 - revision conflicts keep the disk note and reject a stale or missing revision
+  ---
+  duration_ms: 2.739666
+  type: 'test'
+  ...
+# Subtest: revision conflict payloads round-trip and malformed payloads do not
+ok 242 - revision conflict payloads round-trip and malformed payloads do not
+  ---
+  duration_ms: 0.201583
+  type: 'test'
+  ...
+# Subtest: php highlighter registers Monarch provider on first call
+ok 243 - php highlighter registers Monarch provider on first call
+  ---
+  duration_ms: 1.295167
+  type: 'test'
+  ...
+# Subtest: php highlighter skips register when php is already present
+ok 244 - php highlighter skips register when php is already present
+  ---
+  duration_ms: 0.107708
+  type: 'test'
+  ...
+# Subtest: parsePhpSource keeps symbols after comments and ignores methods
+ok 245 - parsePhpSource keeps symbols after comments and ignores methods
+  ---
+  duration_ms: 2.016334
+  type: 'test'
+  ...
+# Subtest: parsePhpSource reads grouped use aliases after non-ASCII comments
+ok 246 - parsePhpSource reads grouped use aliases after non-ASCII comments
+  ---
+  duration_ms: 0.418084
+  type: 'test'
+  ...
+# Subtest: php fixture lists namespaces, symbols, and skips vendor
+ok 247 - php fixture lists namespaces, symbols, and skips vendor
+  ---
+  duration_ms: 8.11325
+  type: 'test'
+  ...
+# Subtest: php fixture extracts use edges between controllers and models
+ok 248 - php fixture extracts use edges between controllers and models
+  ---
+  duration_ms: 2.643291
+  type: 'test'
+  ...
+# Subtest: laravel signals map models and controllers without psr-4
+ok 249 - laravel signals map models and controllers without psr-4
+  ---
+  duration_ms: 2.866291
+  type: 'test'
+  ...
+# Subtest: plain composer does not invent Laravel namespaces
+ok 250 - plain composer does not invent Laravel namespaces
+  ---
+  duration_ms: 1.549709
+  type: 'test'
+  ...
+# Subtest: composer.json alone opens a workspace and records php fingerprints
+ok 251 - composer.json alone opens a workspace and records php fingerprints
+  ---
+  duration_ms: 38.466958
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes php modules when composer.json is present
+ok 252 - cargo extraction includes php modules when composer.json is present
+  ---
+  duration_ms: 89.510791
+  type: 'test'
+  ...
+# Subtest: languageIdEncode keeps case and separators distinct for php block ids
+ok 253 - languageIdEncode keeps case and separators distinct for php block ids
+  ---
+  duration_ms: 4.537958
+  type: 'test'
+  ...
+# Subtest: project notes lists current notes before stale ones and names their state
+ok 254 - project notes lists current notes before stale ones and names their state
+  ---
+  duration_ms: 13.891625
+  type: 'test'
+  ...
+# Subtest: project notes offers Mark reviewed for a stale note whose block still exists
+ok 255 - project notes offers Mark reviewed for a stale note whose block still exists
+  ---
+  duration_ms: 2.214417
+  type: 'test'
+  ...
+# Subtest: Delete stale keeps a new-note draft and only resets a removed saved note
+ok 256 - Delete stale keeps a new-note draft and only resets a removed saved note
+  ---
+  duration_ms: 0.075458
+  type: 'test'
+  ...
+# Subtest: project notes hides stale actions when the source omits them
+ok 257 - project notes hides stale actions when the source omits them
+  ---
+  duration_ms: 1.647125
+  type: 'test'
+  ...
+# Subtest: project notes does not offer Mark reviewed for an orphaned stale note
+ok 258 - project notes does not offer Mark reviewed for an orphaned stale note
+  ---
+  duration_ms: 2.470459
+  type: 'test'
+  ...
+# Subtest: project notes opens a blank editor for the selected block
+ok 259 - project notes opens a blank editor for the selected block
+  ---
+  duration_ms: 1.868459
+  type: 'test'
+  ...
+# Subtest: project notes refuses a blank or whitespace-only saved note
+ok 260 - project notes refuses a blank or whitespace-only saved note
+  ---
+  duration_ms: 1.608083
+  type: 'test'
+  ...
+# Subtest: project notes explains an unreadable workspace and disables editing
+ok 261 - project notes explains an unreadable workspace and disables editing
+  ---
+  duration_ms: 1.183875
+  type: 'test'
+  ...
+# Subtest: project notes empty state offers Add note for the chosen block
+ok 262 - project notes empty state offers Add note for the chosen block
+  ---
+  duration_ms: 1.39325
+  type: 'test'
+  ...
+# Subtest: project notes empty state without a chosen block tells the user how to add one
+ok 263 - project notes empty state without a chosen block tells the user how to add one
+  ---
+  duration_ms: 1.936917
+  type: 'test'
+  ...
+# Subtest: project notes starts a new note with the line reference passed from the source inspector
+ok 264 - project notes starts a new note with the line reference passed from the source inspector
+  ---
+  duration_ms: 1.52375
+  type: 'test'
+  ...
+# Subtest: python sources use the python highlighter
+ok 265 - python sources use the python highlighter
+  ---
+  duration_ms: 0.792167
+  type: 'test'
+  ...
+# Subtest: python fixture lists packages, imports, and top-level symbols
+ok 266 - python fixture lists packages, imports, and top-level symbols
+  ---
+  duration_ms: 3.367292
+  type: 'test'
+  ...
+# Subtest: a leading BOM keeps the first function
+ok 267 - a leading BOM keeps the first function
+  ---
+  duration_ms: 0.137291
+  type: 'test'
+  ...
+# Subtest: invalid UTF-8 is an unresolved Python module and discovery continues
+ok 268 - invalid UTF-8 is an unresolved Python module and discovery continues
+  ---
+  duration_ms: 1.284625
+  type: 'test'
+  ...
+# Subtest: strings, nested defs, and assignments are not top-level symbols
+ok 269 - strings, nested defs, and assignments are not top-level symbols
+  ---
+  duration_ms: 0.136875
+  type: 'test'
+  ...
+# Subtest: a symlink outside the opened root is not a python module
+ok 270 - a symlink outside the opened root is not a python module
+  ---
+  duration_ms: 1.34125
+  type: 'test'
+  ...
+# Subtest: python fixture project lists entry points and import edges
+ok 271 - python fixture project lists entry points and import edges
+  ---
+  duration_ms: 57.079
+  type: 'test'
+  ...
+# Subtest: python project discovery supports Poetry, setup.cfg, and setup.py entry points
+ok 272 - python project discovery supports Poetry, setup.cfg, and setup.py entry points
+  ---
+  duration_ms: 44.433084
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes python modules without a flag
+ok 273 - cargo extraction includes python modules without a flag
+  ---
+  duration_ms: 52.268
+  type: 'test'
+  ...
+# Subtest: python metadata regression: malformed-pyproject
+ok 274 - python metadata regression: malformed-pyproject
+  ---
+  duration_ms: 2.24475
+  type: 'test'
+  ...
+# Subtest: python metadata regression: malformed-after-name
+ok 275 - python metadata regression: malformed-after-name
+  ---
+  duration_ms: 2.254542
+  type: 'test'
+  ...
+# Subtest: python metadata regression: toml-key-forms
+ok 276 - python metadata regression: toml-key-forms
+  ---
+  duration_ms: 1.698584
+  type: 'test'
+  ...
+# Subtest: python metadata regression: duplicate-entry-names
+ok 277 - python metadata regression: duplicate-entry-names
+  ---
+  duration_ms: 1.45225
+  type: 'test'
+  ...
+# Subtest: python metadata regression: cfg-colon-and-order
+ok 278 - python metadata regression: cfg-colon-and-order
+  ---
+  duration_ms: 1.401667
+  type: 'test'
+  ...
+# Subtest: python metadata regression: setup-code-only
+ok 279 - python metadata regression: setup-code-only
+  ---
+  duration_ms: 1.382792
+  type: 'test'
+  ...
+# Subtest: python metadata regression: setup-no-assignment
+ok 280 - python metadata regression: setup-no-assignment
+  ---
+  duration_ms: 2.558042
+  type: 'test'
+  ...
+# Subtest: python metadata regression: src-layout-imports
+ok 281 - python metadata regression: src-layout-imports
+  ---
+  duration_ms: 4.001875
+  type: 'test'
+  ...
+# Subtest: python metadata regression: setup-nonliteral-groups
+ok 282 - python metadata regression: setup-nonliteral-groups
+  ---
+  duration_ms: 1.411958
+  type: 'test'
+  ...
+# Subtest: release download links match the package version and published asset names
+ok 283 - release download links match the package version and published asset names
+  ---
+  duration_ms: 1.701792
+  type: 'test'
+  ...
+# Subtest: release packaging versions match the package version
+ok 284 - release packaging versions match the package version
+  ---
+  duration_ms: 1.713916
+  type: 'test'
+  ...
+# Subtest: linux jobs run on native runners and call the existing scripts
+ok 285 - linux jobs run on native runners and call the existing scripts
+  ---
+  duration_ms: 0.786542
+  type: 'test'
+  ...
+# Subtest: the companion keeps macOS jobs and floating actions out
+ok 286 - the companion keeps macOS jobs and floating actions out
+  ---
+  duration_ms: 0.232667
+  type: 'test'
+  ...
+# Subtest: ruby highlighter registers Monarch provider on first call
+ok 287 - ruby highlighter registers Monarch provider on first call
+  ---
+  duration_ms: 1.944
+  type: 'test'
+  ...
+# Subtest: ruby highlighter skips register when ruby is already present
+ok 288 - ruby highlighter skips register when ruby is already present
+  ---
+  duration_ms: 0.13575
+  type: 'test'
+  ...
+# Subtest: parseRubySource skips block comments and methods inside classes
+ok 289 - parseRubySource skips block comments and methods inside classes
+  ---
+  duration_ms: 1.155958
+  type: 'test'
+  ...
+# Subtest: parseRubySource keeps require paths after non-ASCII comments
+ok 290 - parseRubySource keeps require paths after non-ASCII comments
+  ---
+  duration_ms: 0.205792
+  type: 'test'
+  ...
+# Subtest: ruby fixture maps Rails units and skips vendor, tmp, and log
+ok 291 - ruby fixture maps Rails units and skips vendor, tmp, and log
+  ---
+  duration_ms: 8.062542
+  type: 'test'
+  ...
+# Subtest: ruby fixture extracts require edges from controllers to models
+ok 292 - ruby fixture extracts require edges from controllers to models
+  ---
+  duration_ms: 2.583584
+  type: 'test'
+  ...
+# Subtest: rails gem maps models and a plain Gemfile keeps directories
+ok 293 - rails gem maps models and a plain Gemfile keeps directories
+  ---
+  duration_ms: 3.423042
+  type: 'test'
+  ...
+# Subtest: Gemfile alone opens a workspace and records ruby fingerprints
+ok 294 - Gemfile alone opens a workspace and records ruby fingerprints
+  ---
+  duration_ms: 7.649084
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes ruby modules when a Gemfile is present
+ok 295 - cargo extraction includes ruby modules when a Gemfile is present
+  ---
+  duration_ms: 105.125375
+  type: 'test'
+  ...
+# Subtest: for..do does not drop later top-level defs
+ok 296 - for..do does not drop later top-level defs
+  ---
+  duration_ms: 0.149625
+  type: 'test'
+  ...
+# Subtest: languageIdEncode keeps case and separators distinct for ruby block ids
+ok 297 - languageIdEncode keeps case and separators distinct for ruby block ids
+  ---
+  duration_ms: 5.090375
+  type: 'test'
+  ...
+# Subtest: source inspector stays closed to editing while a file is loading
+ok 298 - source inspector stays closed to editing while a file is loading
+  ---
+  duration_ms: 6.321333
+  type: 'test'
+  ...
+# Subtest: source inspector reports a read failure and keeps the editor closed
+ok 299 - source inspector reports a read failure and keeps the editor closed
+  ---
+  duration_ms: 1.097292
+  type: 'test'
+  ...
+# Subtest: source inspector shows the file position and the editor failure
+ok 300 - source inspector shows the file position and the editor failure
+  ---
+  duration_ms: 12.533875
+  type: 'test'
+  ...
+# Subtest: source inspector disables opening while an editor launch is in progress
+ok 301 - source inspector disables opening while an editor launch is in progress
+  ---
+  duration_ms: 81.626208
+  type: 'test'
+  ...
+# Subtest: source target range selects the declaration from its requested column
+ok 302 - source target range selects the declaration from its requested column
+  ---
+  duration_ms: 1.058333
+  type: 'test'
+  ...
+# Subtest: source target range clamps stale positions to the loaded document
+ok 303 - source target range clamps stale positions to the loaded document
+  ---
+  duration_ms: 0.059833
+  type: 'test'
+  ...
+# Subtest: shortcuts parse case-insensitively and format in a fixed modifier order
+ok 304 - shortcuts parse case-insensitively and format in a fixed modifier order
+  ---
+  duration_ms: 1.09975
+  type: 'test'
+  ...
+# Subtest: shortcuts without a usable modifier or key are rejected
+ok 305 - shortcuts without a usable modifier or key are rejected
+  ---
+  duration_ms: 0.113542
+  type: 'test'
+  ...
+# Subtest: recording uses the physical key and ignores what the modifier types
+ok 306 - recording uses the physical key and ignores what the modifier types
+  ---
+  duration_ms: 0.125625
+  type: 'test'
+  ...
+# Subtest: keeps the default trailing panel size constant as the window changes
+ok 307 - keeps the default trailing panel size constant as the window changes
+  ---
+  duration_ms: 0.6945
+  type: 'test'
+  ...
+# Subtest: clamps a pane between both pane minimums
+ok 308 - clamps a pane between both pane minimums
+  ---
+  duration_ms: 0.06525
+  type: 'test'
+  ...
+# Subtest: scales both minimums when the available space cannot satisfy them
+ok 309 - scales both minimums when the available space cannot satisfy them
+  ---
+  duration_ms: 0.035625
+  type: 'test'
+  ...
+# Subtest: keeps invalid requested sizes inside the legal pane bounds
+ok 310 - keeps invalid requested sizes inside the legal pane bounds
+  ---
+  duration_ms: 0.075375
+  type: 'test'
+  ...
+# Subtest: stores pane sizes independently for each project and splitter
+ok 311 - stores pane sizes independently for each project and splitter
+  ---
+  duration_ms: 0.074958
+  type: 'test'
+  ...
+# Subtest: ignores corrupt, non-positive, and unavailable saved values
+ok 312 - ignores corrupt, non-positive, and unavailable saved values
+  ---
+  duration_ms: 0.039292
+  type: 'test'
+  ...
+# Subtest: treats inaccessible storage as unavailable
+ok 313 - treats inaccessible storage as unavailable
+  ---
+  duration_ms: 0.093375
+  type: 'test'
+  ...
+# Subtest: state chart view explains selection, loading, empty, and error states
+ok 314 - state chart view explains selection, loading, empty, and error states
+  ---
+  duration_ms: 6.265042
+  type: 'test'
+  ...
+# Subtest: state chart view renders regions, orthogonal edges, source lines, and state kinds
+ok 315 - state chart view renders regions, orthogonal edges, source lines, and state kinds
+  ---
+  duration_ms: 2.854625
+  type: 'test'
+  ...
+# Subtest: state chart view reports bounded evidence
+ok 316 - state chart view reports bounded evidence
+  ---
+  duration_ms: 56.737417
+  type: 'test'
+  ...
+# Subtest: state chart loader returns ready and empty results from the editor boundary
+ok 317 - state chart loader returns ready and empty results from the editor boundary
+  ---
+  duration_ms: 1.258208
+  type: 'test'
+  ...
+# Subtest: state chart loader describes Error, string, object, and unknown failures
+ok 318 - state chart loader describes Error, string, object, and unknown failures
+  ---
+  duration_ms: 0.276417
+  type: 'test'
+  ...
+# Subtest: detects Rust enum transitions and the explicit default state
+ok 319 - detects Rust enum transitions and the explicit default state
+  ---
+  duration_ms: 2.304417
+  type: 'test'
+  ...
+# Subtest: detects TypeScript enum switch returns and assignments
+ok 320 - detects TypeScript enum switch returns and assignments
+  ---
+  duration_ms: 0.667625
+  type: 'test'
+  ...
+# Subtest: ignores unsupported files, declarations without evidence, strings, comments, and cross-enum targets
+ok 321 - ignores unsupported files, declarations without evidence, strings, comments, and cross-enum targets
+  ---
+  duration_ms: 0.393708
+  type: 'test'
+  ...
+# Subtest: handles Rust block comments, string escapes, guarded arms, and payload variants
+ok 322 - handles Rust block comments, string escapes, guarded arms, and payload variants
+  ---
+  duration_ms: 0.458917
+  type: 'test'
+  ...
+# Subtest: keeps a Rust lifetime from masking the rest of the file and ignores enum mentions that are not transitions
+ok 323 - keeps a Rust lifetime from masking the rest of the file and ignores enum mentions that are not transitions
+  ---
+  duration_ms: 0.309083
+  type: 'test'
+  ...
+# Subtest: ignores TypeScript enum comparisons inside a switch case
+ok 324 - ignores TypeScript enum comparisons inside a switch case
+  ---
+  duration_ms: 0.163583
+  type: 'test'
+  ...
+# Subtest: detects assignment to the matched Rust state and merges duplicate transitions
+ok 325 - detects assignment to the matched Rust state and merges duplicate transitions
+  ---
+  duration_ms: 0.163334
+  type: 'test'
+  ...
+# Subtest: bounds large charts with explicit summary states and transition counts
+ok 326 - bounds large charts with explicit summary states and transition counts
+  ---
+  duration_ms: 1.762625
+  type: 'test'
+  ...
+# Subtest: caps transition evidence independently of the state cap
+ok 327 - caps transition evidence independently of the state cap
+  ---
+  duration_ms: 5.132542
+  type: 'test'
+  ...
+# Subtest: omitted counts include machines after a budget is exhausted
+ok 328 - omitted counts include machines after a budget is exhausted
+  ---
+  duration_ms: 4.46425
+  type: 'test'
+  ...
+# Subtest: ranks an acyclic chain into rows and a cycle by distance from its entry
+ok 329 - ranks an acyclic chain into rows and a cycle by distance from its entry
+  ---
+  duration_ms: 1.609333
+  type: 'test'
+  ...
+# Subtest: starts a cycle at its initial state, or where an earlier state enters it
+ok 330 - starts a cycle at its initial state, or where an earlier state enters it
+  ---
+  duration_ms: 1.281583
+  type: 'test'
+  ...
+# Subtest: places states downstream of a cycle below its last row
+ok 331 - places states downstream of a cycle below its last row
+  ---
+  duration_ms: 0.36375
+  type: 'test'
+  ...
+# Subtest: routes shortcuts and cycle back-edges around non-endpoint states
+ok 332 - routes shortcuts and cycle back-edges around non-endpoint states
+  ---
+  duration_ms: 0.479625
+  type: 'test'
+  ...
+# Subtest: routes two-way transitions on distinct paths
+ok 333 - routes two-way transitions on distinct paths
+  ---
+  duration_ms: 0.176041
+  type: 'test'
+  ...
+# Subtest: routes a self-loop outside its state card
+ok 334 - routes a self-loop outside its state card
+  ---
+  duration_ms: 0.13525
+  type: 'test'
+  ...
+# Subtest: keeps a self-loop separate from an incoming transition
+ok 335 - keeps a self-loop separate from an incoming transition
+  ---
+  duration_ms: 0.065125
+  type: 'test'
+  ...
+# Subtest: contains multiple self-loops without crossing a neighboring state
+ok 336 - contains multiple self-loops without crossing a neighboring state
+  ---
+  duration_ms: 0.126083
+  type: 'test'
+  ...
+# Subtest: lays out cycles and disconnected states deterministically without overlaps
+ok 337 - lays out cycles and disconnected states deterministically without overlaps
+  ---
+  duration_ms: 0.243958
+  type: 'test'
+  ...
+# Subtest: returns an empty bounded layout when no state machine is detected
+ok 338 - returns an empty bounded layout when no state machine is detected
+  ---
+  duration_ms: 0.037875
+  type: 'test'
+  ...
+# Subtest: labels TypeScript transitions with the if guard that wraps them
+ok 339 - labels TypeScript transitions with the if guard that wraps them
+  ---
+  duration_ms: 0.165542
+  type: 'test'
+  ...
+# Subtest: labels a Rust return with the if that wraps it when the arm has no guard
+ok 340 - labels a Rust return with the if that wraps it when the arm has no guard
+  ---
+  duration_ms: 0.066625
+  type: 'test'
+  ...
+# Subtest: reads guard labels at the right offset after astral characters in comments and strings
+ok 341 - reads guard labels at the right offset after astral characters in comments and strings
+  ---
+  duration_ms: 0.188666
+  type: 'test'
+  ...
+# Subtest: swift highlighter registers Monarch provider on first call
+ok 342 - swift highlighter registers Monarch provider on first call
+  ---
+  duration_ms: 1.741625
+  type: 'test'
+  ...
+# Subtest: swift highlighter skips register when swift is already present
+ok 343 - swift highlighter skips register when swift is already present
+  ---
+  duration_ms: 0.159875
+  type: 'test'
+  ...
+# Subtest: parseSwiftSource records import modules and keeps symbol lines after block comments
+ok 344 - parseSwiftSource records import modules and keeps symbol lines after block comments
+  ---
+  duration_ms: 1.007292
+  type: 'test'
+  ...
+# Subtest: swift fixture lists targets, imports, and top-level symbols
+ok 345 - swift fixture lists targets, imports, and top-level symbols
+  ---
+  duration_ms: 6.96875
+  type: 'test'
+  ...
+# Subtest: swift fixture extracts targets, files, symbols, and import edges
+ok 346 - swift fixture extracts targets, files, symbols, and import edges
+  ---
+  duration_ms: 1.563791
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes swift modules when Package.swift is present
+ok 347 - cargo extraction includes swift modules when Package.swift is present
+  ---
+  duration_ms: 62.8855
+  type: 'test'
+  ...
+# Subtest: Package.swift alone opens a workspace without Cargo.toml
+ok 348 - Package.swift alone opens a workspace without Cargo.toml
+  ---
+  duration_ms: 3.094959
+  type: 'test'
+  ...
+# Subtest: swift workspace fingerprint matches Rust swift:target:basename:hash format
+ok 349 - swift workspace fingerprint matches Rust swift:target:basename:hash format
+  ---
+  duration_ms: 4.215
+  type: 'test'
+  ...
+# Subtest: xcodeproj without Package.swift discovers targets and files
+ok 350 - xcodeproj without Package.swift discovers targets and files
+  ---
+  duration_ms: 3.278292
+  type: 'test'
+  ...
+# Subtest: definition IPC validates names, block IDs and one-based positions
+ok 351 - definition IPC validates names, block IDs and one-based positions
+  ---
+  duration_ms: 1.816417
+  type: 'test'
+  ...
+# Subtest: Tauri map, project notes, and editor IPC responses pass boundary checks
+ok 352 - Tauri map, project notes, and editor IPC responses pass boundary checks
+  ---
+  duration_ms: 0.587334
+  type: 'test'
+  ...
+# Subtest: language pack IPC parses loaded and invalid entries
+ok 353 - language pack IPC parses loaded and invalid entries
+  ---
+  duration_ms: 0.6545
+  type: 'test'
+  ...
+# Subtest: notes Git IPC validates states and commit receipts
+ok 354 - notes Git IPC validates states and commit receipts
+  ---
+  duration_ms: 0.31025
+  type: 'test'
+  ...
+# Subtest: range IPC preserves exact count and endpoints and rejects impossible empty ranges
+ok 355 - range IPC preserves exact count and endpoints and rejects impossible empty ranges
+  ---
+  duration_ms: 0.161792
+  type: 'test'
+  ...
+# Subtest: remove sends the loaded revision when the notes CAS flag is on
+ok 356 - remove sends the loaded revision when the notes CAS flag is on
+  ---
+  duration_ms: 1.108791
+  type: 'test'
+  ...
+# Subtest: remove sends no revision when the notes CAS flag is off
+ok 357 - remove sends no revision when the notes CAS flag is off
+  ---
+  duration_ms: 0.062125
+  type: 'test'
+  ...
+# Subtest: remove sends a null revision for a note that was not loaded
+ok 358 - remove sends a null revision for a note that was not loaded
+  ---
+  duration_ms: 0.044083
+  type: 'test'
+  ...
+# Subtest: theme preference accepts only the four saved choices
+ok 359 - theme preference accepts only the four saved choices
+  ---
+  duration_ms: 0.701417
+  type: 'test'
+  ...
+# Subtest: stored theme falls back to the Blueprint default when the value is missing or invalid
+ok 360 - stored theme falls back to the Blueprint default when the value is missing or invalid
+  ---
+  duration_ms: 0.597291
+  type: 'test'
+  ...
+# Subtest: theme storage failures leave the session on the Blueprint default
+ok 361 - theme storage failures leave the session on the Blueprint default
+  ---
+  duration_ms: 0.185834
+  type: 'test'
+  ...
+# Subtest: saving a theme writes the preference and resolution follows system only for that choice
+ok 362 - saving a theme writes the preference and resolution follows system only for that choice
+  ---
+  duration_ms: 0.254833
+  type: 'test'
+  ...
+# Subtest: tree selection opens source by default and only stored show-details changes that
+ok 363 - tree selection opens source by default and only stored show-details changes that
+  ---
+  duration_ms: 0.517875
+  type: 'test'
+  ...
+# Subtest: tree selection choice survives unreadable storage by keeping the default
+ok 364 - tree selection choice survives unreadable storage by keeping the default
+  ---
+  duration_ms: 0.062708
+  type: 'test'
+  ...
+# Subtest: text size clamps scales to a tenth and code size to a pixel
+ok 365 - text size clamps scales to a tenth and code size to a pixel
+  ---
+  duration_ms: 0.801833
+  type: 'test'
+  ...
+# Subtest: text size steps stop at the bounds
+ok 366 - text size steps stop at the bounds
+  ---
+  duration_ms: 0.201458
+  type: 'test'
+  ...
+# Subtest: text size parsing fills and rejects bad stored values
+ok 367 - text size parsing fills and rejects bad stored values
+  ---
+  duration_ms: 0.815666
+  type: 'test'
+  ...
+# Subtest: text size storage returns the defaults when it throws
+ok 368 - text size storage returns the defaults when it throws
+  ---
+  duration_ms: 0.234208
+  type: 'test'
+  ...
+# Subtest: text size formatting and code or edge pixels are fixed numbers
+ok 369 - text size formatting and code or edge pixels are fixed numbers
+  ---
+  duration_ms: 0.080917
+  type: 'test'
+  ...
+# Subtest: stylesheet raises the small defaults and scales ui text separately from labels
+ok 370 - stylesheet raises the small defaults and scales ui text separately from labels
+  ---
+  duration_ms: 0.857125
+  type: 'test'
+  ...
+# Subtest: the app applies the stored sizes to the shell, the map labels, and the source view
+ok 371 - the app applies the stored sizes to the shell, the map labels, and the source view
+  ---
+  duration_ms: 0.6665
+  type: 'test'
+  ...
+# Subtest: preview upload-artifact steps are pinned to a full commit SHA
+ok 372 - preview upload-artifact steps are pinned to a full commit SHA
+  ---
+  duration_ms: 0.62825
+  type: 'test'
+  ...
+# Subtest: layout drops connections whose ends are not on the map and styles the rest
+ok 373 - layout drops connections whose ends are not on the map and styles the rest
+  ---
+  duration_ms: 39.947959
+  type: 'test'
+  ...
+# Subtest: layout keeps an isolated block and returns nothing for an empty map
+ok 374 - layout keeps an isolated block and returns nothing for an empty map
+  ---
+  duration_ms: 7.757584
+  type: 'test'
+  ...
+# Subtest: emphasis highlights a block and its direct neighbors and fades the rest
+ok 375 - emphasis highlights a block and its direct neighbors and fades the rest
+  ---
+  duration_ms: 0.349375
+  type: 'test'
+  ...
+# Subtest: emphasis uses the feature membership and paints crate-to-crate edges teal
+ok 376 - emphasis uses the feature membership and paints crate-to-crate edges teal
+  ---
+  duration_ms: 0.113916
+  type: 'test'
+  ...
+# Subtest: emphasis leaves every block readable when nothing is selected
+ok 377 - emphasis leaves every block readable when nothing is selected
+  ---
+  duration_ms: 0.138667
+  type: 'test'
+  ...
+# Subtest: noted cards carry their note text and open callback; other cards do not
+ok 378 - noted cards carry their note text and open callback; other cards do not
+  ---
+  duration_ms: 0.26675
+  type: 'test'
+  ...
+# Subtest: a commit's added connection is highlighted on the graph
+ok 379 - a commit's added connection is highlighted on the graph
+  ---
+  duration_ms: 0.108708
+  type: 'test'
+  ...
+# Subtest: a commit's changed blocks stay lit and carry their counts while the rest dims
+ok 380 - a commit's changed blocks stay lit and carry their counts while the rest dims
+  ---
+  duration_ms: 0.08575
+  type: 'test'
+  ...
+# Subtest: atlas layout is deterministic, bounded, and preserves every outline node
+ok 381 - atlas layout is deterministic, bounded, and preserves every outline node
+  ---
+  duration_ms: 7.150625
+  type: 'test'
+  ...
+# Subtest: atlas layout retains deeply grouped nodes after their regions become too small to label
+ok 382 - atlas layout retains deeply grouped nodes after their regions become too small to label
+  ---
+  duration_ms: 1.582
+  type: 'test'
+  ...
+# Subtest: atlas layout leaves positive drawable space through deep folder nesting
+ok 383 - atlas layout leaves positive drawable space through deep folder nesting
+  ---
+  duration_ms: 0.303833
+  type: 'test'
+  ...
+# Subtest: focused lens counts containment and depends-on, and draws only depends-on curves
+ok 384 - focused lens counts containment and depends-on, and draws only depends-on curves
+  ---
+  duration_ms: 0.165666
+  type: 'test'
+  ...
+# Subtest: a module with no depends-on link still reports its parent contains edge
+ok 385 - a module with no depends-on link still reports its parent contains edge
+  ---
+  duration_ms: 0.056083
+  type: 'test'
+  ...
+# Subtest: selection dims unrelated leaves and leaves ancestor folders at full strength
+ok 386 - selection dims unrelated leaves and leaves ancestor folders at full strength
+  ---
+  duration_ms: 0.07
+  type: 'test'
+  ...
+# Subtest: labels ellipsize to the cell width and a short name is kept
+ok 387 - labels ellipsize to the cell width and a short name is kept
+  ---
+  duration_ms: 0.091084
+  type: 'test'
+  ...
+# Subtest: framing a tiny cell keeps it inside the atlas and larger than the cell
+ok 388 - framing a tiny cell keeps it inside the atlas and larger than the cell
+  ---
+  duration_ms: 0.128875
+  type: 'test'
+  ...
+# Subtest: a release folder of many files stays within the leaf weight cap of a single crate file
+ok 389 - a release folder of many files stays within the leaf weight cap of a single crate file
+  ---
+  duration_ms: 0.5995
+  type: 'test'
+  ...
+# Subtest: atlas outline respects expansion and keeps ancestors of search matches
+ok 390 - atlas outline respects expansion and keeps ancestors of search matches
+  ---
+  duration_ms: 0.426625
+  type: 'test'
+  ...
+# Subtest: atlas outline keeps only changed branches without losing their ancestors
+ok 391 - atlas outline keeps only changed branches without losing their ancestors
+  ---
+  duration_ms: 0.101
+  type: 'test'
+  ...
+# Subtest: atlas fit shows top-level groups and keeps file and nested labels hidden
+ok 392 - atlas fit shows top-level groups and keeps file and nested labels hidden
+  ---
+  duration_ms: 0.061333
+  type: 'test'
+  ...
+# Subtest: atlas label detail follows on-screen dimensions and configured text size
+ok 393 - atlas label detail follows on-screen dimensions and configured text size
+  ---
+  duration_ms: 0.037666
+  type: 'test'
+  ...
+# Subtest: a layer wider than the row cap wraps into rows no wider than the cap
+ok 394 - a layer wider than the row cap wraps into rows no wider than the cap
+  ---
+  duration_ms: 0.685833
+  type: 'test'
+  ...
+# Subtest: wrapped nodes never overlap
+ok 395 - wrapped nodes never overlap
+  ---
+  duration_ms: 0.169666
+  type: 'test'
+  ...
+# Subtest: a layer at or under the cap keeps its ELK positions
+ok 396 - a layer at or under the cap keeps its ELK positions
+  ---
+  duration_ms: 0.674875
+  type: 'test'
+  ...
+# Subtest: layers below a wrapped layer move down by the extra rows
+ok 397 - layers below a wrapped layer move down by the extra rows
+  ---
+  duration_ms: 0.079292
+  type: 'test'
+  ...
+# Subtest: the Modules layout keeps a 212-child root within the row cap
+ok 398 - the Modules layout keeps a 212-child root within the row cap
+  ---
+  duration_ms: 136.428833
+  type: 'test'
+  ...
+# Subtest: a wrapped layer stays centred under its parent
+ok 399 - a wrapped layer stays centred under its parent
+  ---
+  duration_ms: 65.132584
+  type: 'test'
+  ...
+# Subtest: web pack maps Monaco ids per extension
+ok 400 - web pack maps Monaco ids per extension
+  ---
+  duration_ms: 1.044166
+  type: 'test'
+  ...
+# Subtest: web fixture lists peers, configs, and routes
+ok 401 - web fixture lists peers, configs, and routes
+  ---
+  duration_ms: 4.614959
+  type: 'test'
+  ...
+# Subtest: comparison and shift operators do not block later exports
+ok 402 - comparison and shift operators do not block later exports
+  ---
+  duration_ms: 0.103084
+  type: 'test'
+  ...
+# Subtest: cargo extraction includes web modules by default
+ok 403 - cargo extraction includes web modules by default
+  ---
+  duration_ms: 33.14325
+  type: 'test'
+  ...
+# Subtest: extraction opens a JavaScript-only project without Cargo.toml
+ok 404 - extraction opens a JavaScript-only project without Cargo.toml
+  ---
+  duration_ms: 7.219084
+  type: 'test'
+  ...
+1..404
+# tests 404
+# suites 0
+# pass 404
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6791.2495

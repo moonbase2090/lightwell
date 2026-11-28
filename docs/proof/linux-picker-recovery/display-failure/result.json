@@ -1,0 +1,11 @@
+{
+  "case": "display-failure",
+  "backend": "/usr/bin/zenity",
+  "opened_expected_workspace": true,
+  "source_marker_visible": true,
+  "empty_display_failure_visible_and_recovered": true,
+  "real_display_failure_visible_and_source_preserved": true,
+  "retry_succeeded_and_error_cleared": true,
+  "cancel_quiet_and_source_preserved": true,
+  "escape_quiet_and_source_preserved": true
+}

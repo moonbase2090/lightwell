@@ -1,0 +1,67 @@
+{
+  "source_head": "896af6eacdeb024f0dd9864d877ee7aa838c5038",
+  "source_tree": "b8a5c8b0b1e9cb624f0f3c031ea90c395a4b7a23",
+  "tracked_source_diff": "empty",
+  "backend_versions_from_install_log": {
+    "zenity": "4.0.1-1build3",
+    "kdialog": "4:23.08.5-0ubuntu4",
+    "xdg-desktop-portal": "1.18.4-1ubuntu2.24.04.3",
+    "xdg-desktop-portal-gtk": "1.15.1-1build2"
+  },
+  "cases": {
+    "portal": {
+      "case": "portal",
+      "backend": "/usr/libexec/xdg-desktop-portal-gtk",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_quiet_and_source_preserved": true,
+      "escape_quiet_and_source_preserved": true
+    },
+    "zenity": {
+      "case": "zenity",
+      "backend": "/usr/bin/zenity",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_quiet_and_source_preserved": true,
+      "escape_quiet_and_source_preserved": true
+    },
+    "kdialog": {
+      "case": "kdialog",
+      "backend": "/usr/bin/kdialog",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "cancel_quiet_and_source_preserved": true,
+      "escape_quiet_and_source_preserved": true
+    },
+    "display-failure": {
+      "case": "display-failure",
+      "backend": "/usr/bin/zenity",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "empty_display_failure_visible_and_recovered": true,
+      "real_display_failure_visible_and_source_preserved": true,
+      "retry_succeeded_and_error_cleared": true,
+      "cancel_quiet_and_source_preserved": true,
+      "escape_quiet_and_source_preserved": true
+    },
+    "portal-loss": {
+      "case": "portal-loss",
+      "backend": "/usr/libexec/xdg-desktop-portal-gtk",
+      "opened_expected_workspace": true,
+      "source_marker_visible": true,
+      "orphaned_backend_windows_dismissed": 1,
+      "portal_disappearance_reported": true,
+      "source_preserved_after_portal_loss": true,
+      "no_automatic_fallback_picker": true,
+      "error_capture_seconds": 2.262,
+      "retry_succeeded_and_error_cleared": true,
+      "cancel_quiet_and_source_preserved": true,
+      "escape_quiet_and_source_preserved": true
+    }
+  },
+  "vm_cleanup": "build and runtime VMs verified terminated",
+  "runtime_binary_sha256_matches_build": true,
+  "portal_response_policy": "Responses 1 and 2 stay quiet. Legacy GTK Escape and generic failure share code 2 with no distinct reason payload. A debug diagnostic records response 2. Observable service loss and helper failures report actionable errors.",
+  "screenshots": "Original window captures; no edits. Separate OCR inputs omitted.",
+  "filename_labels": "Generated package filenames and test-binary hash suffixes use stable labels in text excerpts."
+}

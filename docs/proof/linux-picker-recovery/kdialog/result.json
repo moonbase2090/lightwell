@@ -1,0 +1,8 @@
+{
+  "case": "kdialog",
+  "backend": "/usr/bin/kdialog",
+  "opened_expected_workspace": true,
+  "source_marker_visible": true,
+  "cancel_quiet_and_source_preserved": true,
+  "escape_quiet_and_source_preserved": true
+}

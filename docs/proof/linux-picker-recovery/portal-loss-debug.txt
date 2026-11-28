@@ -1,0 +1,1 @@
+(lightwell-app:8129): lightwell-DEBUG: 20:19:09.044: Desktop portal response 2 has no distinct reason; keeping it quiet for legacy GTK dismissal compatibility.

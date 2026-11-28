@@ -1,0 +1,62 @@
+glib v0.22.11
+├── atk v0.19.0
+│   └── gtk v0.19.0
+│       ├── muda v0.22.0
+│       │   └── tauri v2.13.0
+│       │       ├── lightwell-app v0.1.35 (./crates/lightwell-app)
+│       │       ├── tauri-plugin-dialog v2.8.4
+│       │       │   └── lightwell-app v0.1.35 (./crates/lightwell-app)
+│       │       ├── tauri-plugin-fs v2.7.1
+│       │       │   └── tauri-plugin-dialog v2.8.4 (*)
+│       │       ├── tauri-plugin-process v2.4.0
+│       │       │   └── lightwell-app v0.1.35 (./crates/lightwell-app)
+│       │       └── tauri-plugin-updater v2.14.1
+│       │           └── lightwell-app v0.1.35 (./crates/lightwell-app)
+│       ├── tao v0.38.0
+│       │   └── tauri-runtime-wry v2.13.0
+│       │       └── tauri v2.13.0 (*)
+│       ├── tauri v2.13.0 (*)
+│       ├── tauri-runtime v2.13.0
+│       │   ├── tauri v2.13.0 (*)
+│       │   └── tauri-runtime-wry v2.13.0 (*)
+│       ├── tauri-runtime-wry v2.13.0 (*)
+│       ├── webkit2gtk v3.0.0
+│       │   ├── tauri v2.13.0 (*)
+│       │   ├── tauri-runtime v2.13.0 (*)
+│       │   ├── tauri-runtime-wry v2.13.0 (*)
+│       │   └── wry v0.58.2
+│       │       └── tauri-runtime-wry v2.13.0 (*)
+│       └── wry v0.58.2 (*)
+├── cairo-rs v0.22.11
+│   ├── gdk v0.19.0
+│   │   ├── gdkx11 v0.19.0
+│   │   │   └── wry v0.58.2 (*)
+│   │   ├── gtk v0.19.0 (*)
+│   │   └── webkit2gtk v3.0.0 (*)
+│   ├── gtk v0.19.0 (*)
+│   └── webkit2gtk v3.0.0 (*)
+├── gdk v0.19.0 (*)
+├── gdk-pixbuf v0.22.11
+│   ├── gdk v0.19.0 (*)
+│   └── gtk v0.19.0 (*)
+├── gdkx11 v0.19.0 (*)
+├── gio v0.22.11
+│   ├── gdk v0.19.0 (*)
+│   ├── gdk-pixbuf v0.22.11 (*)
+│   ├── gdkx11 v0.19.0 (*)
+│   ├── gtk v0.19.0 (*)
+│   ├── pango v0.22.9
+│   │   ├── gdk v0.19.0 (*)
+│   │   └── gtk v0.19.0 (*)
+│   ├── soup3 v0.9.0
+│   │   ├── webkit2gtk v3.0.0 (*)
+│   │   └── wry v0.58.2 (*)
+│   └── webkit2gtk v3.0.0 (*)
+├── gtk v0.19.0 (*)
+├── javascriptcore-rs v2.0.0
+│   ├── webkit2gtk v3.0.0 (*)
+│   └── wry v0.58.2 (*)
+├── lightwell-app v0.1.35 (./crates/lightwell-app)
+├── pango v0.22.9 (*)
+├── soup3 v0.9.0 (*)
+└── webkit2gtk v3.0.0 (*)

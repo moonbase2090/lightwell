@@ -1,0 +1,159 @@
+   Compiling rustls-webpki v0.103.16
+   Compiling tauri-codegen v2.8.0
+   Compiling wayland-backend v0.3.17
+   Compiling keyboard-types v0.8.3
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling inotify-sys v0.1.8
+   Compiling subtle v2.6.1
+   Compiling tower-service v0.3.3
+   Compiling try-lock v0.2.5
+   Compiling want v0.3.1
+   Compiling serialize-to-javascript v0.1.2
+   Compiling tauri-macros v2.8.0
+   Compiling tauri-plugin-fs v2.7.1
+   Compiling tracing-core v0.1.36
+   Compiling serde_repr v0.1.21
+   Compiling quick-xml v0.41.0
+   Compiling scoped-tls v1.0.1
+   Compiling downcast-rs v1.2.1
+   Compiling atomic-waker v1.1.2
+   Compiling wayland-client v0.31.15
+   Compiling mime v0.3.17
+   Compiling hyper v1.11.1
+   Compiling wayland-scanner v0.31.11
+   Compiling tracing v0.1.44
+   Compiling embed-resource v3.0.11
+   Compiling sync_wrapper v1.0.2
+   Compiling openssl-probe v0.2.1
+   Compiling ipnet v2.12.2
+   Compiling tower-layer v0.3.3
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.21
+   Compiling tempfile v3.27.0
+   Compiling rustls-native-certs v0.8.5
+   Compiling tauri-winres v0.3.7
+   Compiling inotify v0.11.5
+   Compiling tokio-rustls v0.26.6
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling tauri-plugin-dialog v2.8.4
+   Compiling tauri-plugin-updater v2.14.1
+   Compiling tauri-plugin-process v2.4.0
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.11
+   Compiling cargo_toml v1.0.1
+   Compiling notify-types v2.1.0
+   Compiling static_vcruntime v3.0.0
+   Compiling futures-sink v0.3.34
+   Compiling toml_write v0.1.2
+   Compiling winnow v0.7.15
+   Compiling rfd v0.17.2
+   Compiling tokio-util v0.7.19
+   Compiling tauri-build v2.8.0
+   Compiling toml_edit v0.22.27
+   Compiling notify v8.2.0
+   Compiling digest v0.10.7
+   Compiling wayland-protocols v0.32.13
+   Compiling hyper-rustls v0.27.10
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling webkit2gtk v3.0.0
+   Compiling tao v0.38.0
+   Compiling tower-http v0.6.11
+   Compiling http-body-util v0.1.5
+   Compiling xattr v1.6.1
+   Compiling hashlink v0.12.2
+   Compiling filetime v0.2.29
+   Compiling encoding_rs v0.8.35
+   Compiling cpufeatures v0.2.17
+   Compiling arraydeque v0.5.1
+   Compiling pollster v0.4.0
+   Compiling sha2 v0.10.9
+   Compiling tar v0.4.46
+   Compiling reqwest v0.13.5
+   Compiling yaml-rust2 v0.13.0
+   Compiling toml v0.8.23
+   Compiling lightwell-app v0.1.35 (./crates/lightwell-app)
+   Compiling notify-debouncer-mini v0.7.0
+   Compiling fs2 v0.4.3
+   Compiling minisign-verify v0.3.0
+   Compiling shell-words v1.1.1
+   Compiling lightwell-core v0.1.35 (./crates/lightwell-core)
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/go_source.rs:453:13
+    |
+453 |         let mut parts = entry.splitn(2, '"').collect::<Vec<_>>();
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/lightwell-core/src/metadata.rs:427:38
+    |
+427 | pub(crate) fn without_console_window(mut command: Command) -> Command {
+    |                                      ----^^^^^^^
+    |                                      |
+    |                                      help: remove this `mut`
+
+warning: `lightwell-core` (lib) generated 2 warnings (run `cargo fix --lib -p lightwell-core` to apply 2 suggestions)
+warning: unused variable: `watchers`
+   --> crates/lightwell-app/src/workspace.rs:203:5
+    |
+203 |     watchers: State<'_, WorkspaceWatchers>,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_watchers`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lightwell-app` (bin "lightwell" test) generated 1 warning (run `cargo fix --bin "lightwell" -p lightwell-app --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 50s
+     Running unittests src/main.rs (target/release/deps/lightwell-tests)
+
+running 45 tests
+test language_packs::tests::catalog_ids_cannot_escape_the_resource_directory ... ok
+test language_packs::tests::install_source_deserializes_the_catalog_contract ... ok
+test language_packs::tests::flat_user_manifest_is_replaced_and_removed_at_its_loaded_path ... ok
+test language_packs::tests::manifest_copy_requires_replace_and_writes_the_new_contents ... ok
+test linux_picker::tests::a_present_but_non_executable_picker_is_a_launch_error ... ok
+test linux_picker::tests::kdialog_can_select_when_zenity_is_missing ... ok
+test linux_picker::tests::legacy_portal_close_stays_quiet ... ok
+test linux_picker::tests::malformed_portal_response_is_not_a_cancellation ... ok
+test linux_picker::tests::abnormal_exit_is_not_a_cancellation ... ok
+test linux_picker::tests::portal_selection_decodes_a_local_folder_uri ... ok
+test linux_picker::tests::portal_cancel_is_an_empty_selection ... ok
+test linux_picker::tests::real_zenity_without_a_display_is_not_a_cancellation ... ignored, requires Zenity; run explicitly in the native Linux verification drive
+test linux_picker::tests::missing_both_pickers_reports_the_missing_programs_and_remedy ... ok
+test path_shim::tests::dir_is_writable_rejects_a_read_only_directory ... ok
+test linux_picker::tests::cancellation_does_not_try_another_picker ... ok
+test path_shim::tests::executable_inside_the_app_selects_the_bundled_cli ... ok
+test linux_picker::tests::startup_exit_one_is_not_a_cancellation ... ok
+test path_shim::tests::gui_binary_is_not_used_as_the_path_target ... ok
+test path_shim::tests::missing_cli_binary_does_not_create_a_link ... ok
+test path_shim::tests::cleanup_does_not_remove_an_unowned_local_lightwell ... ok
+test linux_picker::portal_tests::exiting_the_portal_process_interrupts_the_pending_picker ... ok
+test linux_picker::portal_tests::disconnecting_the_session_bus_interrupts_the_pending_picker ... ok
+test path_shim::tests::earlier_lightwell_on_path_is_left_in_place_and_warned ... ok
+test path_shim::tests::remove_owned_link_leaves_an_unowned_lightwell_untouched ... ok
+test linux_picker::portal_tests::releasing_the_portal_name_interrupts_the_pending_picker ... ok
+test path_shim::tests::shell_proof_installs_resolvable_link ... ignored, invoked by scripts/ci/test-macos-cli-path.sh
+test path_shim::tests::missing_system_bin_uses_local_and_does_not_create_system ... ok
+test linux_picker::portal_tests::cancellation_responses_are_quiet_while_the_portal_stays_connected ... ok
+test path_shim::tests::remove_owned_link_removes_only_the_owned_link_and_keeps_the_cli ... ok
+test path_shim::tests::remove_owned_link_preserves_a_link_retargeted_after_install ... ok
+test path_shim::tests::repeated_launch_keeps_the_existing_owned_link ... ok
+test workspace::tests::editor_settings_default_and_round_trip_in_user_config_json ... ok
+test workspace::tests::editor_settings_trim_empty_templates_and_reject_invalid_input ... ok
+test path_shim::tests::system_bin_file_is_preserved_and_local_bin_is_used ... ok
+test path_shim::tests::installing_in_system_bin_removes_the_older_owned_local_link ... ok
+test workspace::tests::node_project_folder_is_a_workspace_without_cargo_toml ... ok
+test workspace::tests::non_rust_folder_has_an_actionable_error ... ok
+test workspace::tests::recent_workspaces_round_trip_through_user_config_json ... ok
+test path_shim::tests::owned_link_follows_a_moved_app ... ok
+test workspace::tests::watched_nextjs_module_resolves_without_cargo_toml ... ok
+test path_shim::tests::writable_system_bin_gets_the_link ... ok
+test path_shim::tests::warns_when_the_fallback_bin_dir_is_not_on_path ... ok
+test path_shim::tests::unwritable_system_bin_falls_back_to_local_bin ... ok
+test path_shim::tests::unwritable_system_bin_does_not_remove_its_existing_owned_link ... ok
+test workspace::tests::forwarded_changes_update_the_cache_and_carry_the_workspace_id ... ok
+
+test result: ok. 43 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 2.06s

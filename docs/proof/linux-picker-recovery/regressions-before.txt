@@ -1,0 +1,156 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling syn v3.0.10
+   Compiling utf_types v1.0.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling libc v0.2.191
+   Compiling synstructure v0.14.0
+   Compiling smallvec v1.16.6
+   Compiling pkg-config v0.3.34
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling libdbus-sys v0.2.7
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.3
+   Compiling idna v1.1.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling url v2.5.9
+   Compiling dbus v0.9.12
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling tempfile v3.27.0
+   Compiling picker-protocol-check v0.0.0 (/work)
+warning: enum `Backend` is never used
+ --> src/linux_picker.rs:9:6
+  |
+9 | enum Backend {
+  |      ^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `name` and `command` are never used
+  --> src/linux_picker.rs:15:8
+   |
+14 | impl Backend {
+   | ------------ methods in this implementation
+15 |     fn name(self) -> &'static str {
+   |        ^^^^
+...
+22 |     fn command(self, executable: &Path) -> Command {
+   |        ^^^^^^^
+
+warning: function `pick_folder` is never used
+  --> src/linux_picker.rs:46:8
+   |
+46 | pub fn pick_folder() -> Result<Option<PathBuf>, String> {
+   |        ^^^^^^^^^^^
+
+warning: function `fallback_folder` is never used
+  --> src/linux_picker.rs:57:4
+   |
+57 | fn fallback_folder(programs: [(Backend, &Path); 2]) -> Result<Option<PathBuf>, String> {
+   |    ^^^^^^^^^^^^^^^
+
+warning: function `portal_folder` is never used
+  --> src/linux_picker.rs:89:4
+   |
+89 | fn portal_folder() -> Result<Option<PathBuf>, String> {
+   |    ^^^^^^^^^^^^^
+
+warning: function `portal_folder_on` is never used
+  --> src/linux_picker.rs:96:4
+   |
+96 | fn portal_folder_on(connection: dbus::blocking::Connection) -> Result<Option<PathBuf>, String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `portal_selection` is never used
+   --> src/linux_picker.rs:153:4
+    |
+153 | fn portal_selection(code: u32, values: dbus::arg::PropMap) -> Result<Option<PathBuf>, String> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: `picker-protocol-check` (lib) generated 7 warnings
+warning: function `pick_folder` is never used
+  --> src/linux_picker.rs:46:8
+   |
+46 | pub fn pick_folder() -> Result<Option<PathBuf>, String> {
+   |        ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `picker-protocol-check` (lib test) generated 2 warnings (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.75s
+     Running unittests src/lib.rs (/build/debug/deps/picker_protocol_check-826c1fe2f22cfdb9)
+
+running 13 tests
+test linux_picker::portal_tests::disconnecting_the_session_bus_interrupts_the_pending_picker ... ok
+test linux_picker::portal_tests::exiting_the_portal_process_interrupts_the_pending_picker ... FAILED
+test linux_picker::tests::a_present_but_non_executable_picker_is_a_launch_error ... ok
+test linux_picker::portal_tests::releasing_the_portal_name_interrupts_the_pending_picker ... FAILED
+test linux_picker::tests::abnormal_exit_is_not_a_cancellation ... ok
+test linux_picker::tests::cancellation_does_not_try_another_picker ... ok
+test linux_picker::tests::kdialog_can_select_when_zenity_is_missing ... ok
+test linux_picker::tests::malformed_portal_response_is_not_a_cancellation ... ok
+test linux_picker::tests::portal_dismissal_is_an_empty_selection ... ok
+test linux_picker::tests::missing_both_pickers_reports_the_missing_programs_and_remedy ... ok
+test linux_picker::tests::portal_selection_decodes_a_local_folder_uri ... ok
+test linux_picker::tests::startup_exit_one_is_not_a_cancellation ... FAILED
+test linux_picker::tests::real_zenity_without_a_display_is_not_a_cancellation ... FAILED
+
+failures:
+
+---- linux_picker::portal_tests::exiting_the_portal_process_interrupts_the_pending_picker stdout ----
+
+thread 'linux_picker::portal_tests::exiting_the_portal_process_interrupts_the_pending_picker' (719) panicked at src/linux_picker/portal_tests.rs:120:10:
+the picker kept waiting after its portal disappeared: Timeout
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- linux_picker::portal_tests::releasing_the_portal_name_interrupts_the_pending_picker stdout ----
+
+thread 'linux_picker::portal_tests::releasing_the_portal_name_interrupts_the_pending_picker' (726) panicked at src/linux_picker/portal_tests.rs:120:10:
+the picker kept waiting after its portal disappeared: Timeout
+
+---- linux_picker::tests::startup_exit_one_is_not_a_cancellation stdout ----
+
+thread 'linux_picker::tests::startup_exit_one_is_not_a_cancellation' (749) panicked at src/linux_picker.rs:282:10:
+called `Result::unwrap_err()` on an `Ok` value: None
+
+---- linux_picker::tests::real_zenity_without_a_display_is_not_a_cancellation stdout ----
+
+thread 'linux_picker::tests::real_zenity_without_a_display_is_not_a_cancellation' (747) panicked at src/linux_picker.rs:301:10:
+called `Result::unwrap_err()` on an `Ok` value: None
+
+
+failures:
+    linux_picker::portal_tests::exiting_the_portal_process_interrupts_the_pending_picker
+    linux_picker::portal_tests::releasing_the_portal_name_interrupts_the_pending_picker
+    linux_picker::tests::real_zenity_without_a_display_is_not_a_cancellation
+    linux_picker::tests::startup_exit_one_is_not_a_cancellation
+
+test result: FAILED. 9 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.08s
+
+error: test failed, to rerun pass `--lib`

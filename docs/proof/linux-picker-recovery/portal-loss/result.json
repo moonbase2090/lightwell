@@ -1,0 +1,14 @@
+{
+  "case": "portal-loss",
+  "backend": "/usr/libexec/xdg-desktop-portal-gtk",
+  "opened_expected_workspace": true,
+  "source_marker_visible": true,
+  "orphaned_backend_windows_dismissed": 1,
+  "portal_disappearance_reported": true,
+  "source_preserved_after_portal_loss": true,
+  "no_automatic_fallback_picker": true,
+  "error_capture_seconds": 2.262,
+  "retry_succeeded_and_error_cleared": true,
+  "cancel_quiet_and_source_preserved": true,
+  "escape_quiet_and_source_preserved": true
+}

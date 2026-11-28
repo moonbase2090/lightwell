@@ -1,0 +1,110 @@
+{
+  "version": "0.1",
+  "git": {
+    "head": "896af6eacdeb024f0dd9864d877ee7aa838c5038",
+    "dirty": false
+  },
+  "scope": {
+    "mode": "diff",
+    "paths": [
+      "crates/lightwell-app/src/linux_picker.rs",
+      "crates/lightwell-app/src/linux_picker/portal_tests.rs"
+    ],
+    "base": "origin/main",
+    "other_paths": 32
+  },
+  "verdict": "pass",
+  "gates": [
+    {
+      "id": "types",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "tests",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "crap",
+      "pass": false,
+      "enforced": false,
+      "reason": "some functions have no coverage record and were not scored"
+    },
+    {
+      "id": "sca",
+      "pass": true,
+      "enforced": false
+    },
+    {
+      "id": "secrets",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "lint",
+      "pass": true,
+      "enforced": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "coverage:unmatched",
+      "fingerprint": "89349e17a39d4fe725487462e05574f4fa645f76ed93d2131923b57686cb958e",
+      "rule": "coverage.unmatched",
+      "engine": "coverage",
+      "severity": "warning",
+      "file": ".",
+      "span": null,
+      "symbol": null,
+      "message": "coverage was not measured for 8 analyzed function(s) without llvm-cov records",
+      "evidence": {
+        "functions": [
+          {
+            "file": "crates/lightwell-app/src/linux_picker.rs",
+            "line": 67,
+            "symbol": "linux_picker::pick_folder"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker.rs",
+            "line": 113,
+            "symbol": "linux_picker::portal_folder"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker.rs",
+            "line": 120,
+            "symbol": "linux_picker::portal_folder_on"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker.rs",
+            "line": 210,
+            "symbol": "linux_picker::portal_selection"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker/portal_tests.rs",
+            "line": 19,
+            "symbol": "linux_picker::portal_tests::Bus::start"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker/portal_tests.rs",
+            "line": 37,
+            "symbol": "linux_picker::portal_tests::Bus::stop"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker/portal_tests.rs",
+            "line": 44,
+            "symbol": "linux_picker::portal_tests::Bus::drop"
+          },
+          {
+            "file": "crates/lightwell-app/src/linux_picker/portal_tests.rs",
+            "line": 57,
+            "symbol": "linux_picker::portal_tests::portal_case"
+          }
+        ],
+        "unmatched": 8
+      },
+      "suggested_action": "Check that the function is compiled into the test binary",
+      "disposition": "ask"
+    }
+  ]
+}

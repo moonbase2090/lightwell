@@ -1,0 +1,8 @@
+{
+  "case": "zenity",
+  "backend": "/usr/bin/zenity",
+  "opened_expected_workspace": true,
+  "source_marker_visible": true,
+  "cancel_quiet_and_source_preserved": true,
+  "escape_quiet_and_source_preserved": true
+}

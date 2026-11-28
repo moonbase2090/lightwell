@@ -1,0 +1,149 @@
+signal time=1795897045.298592 sender=org.freedesktop.DBus -> destination=:1.0 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.0"
+signal time=1795897045.298627 sender=org.freedesktop.DBus -> destination=:1.0 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.0"
+signal time=1795897045.467842 sender=org.freedesktop.DBus -> destination=(null destination) serial=17 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string "org.freedesktop.portal.Desktop"
+   string ""
+   string ":1.4"
+method call time=1795897050.164222 sender=:1.11 -> destination=org.freedesktop.portal.Desktop serial=4 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.FileChooser; member=OpenFile
+   string ""
+   string "Open a project folder"
+   array [
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+      dict entry(
+         string "directory"
+         variant             boolean true
+      )
+      dict entry(
+         string "handle_token"
+         variant             string "lightwell_0"
+      )
+   ]
+signal time=1795897053.829176 sender=:1.4 -> destination=:1.11 serial=91 path=/org/freedesktop/portal/desktop/request/1_11/lightwell_0; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "choices"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "uris"
+         variant             array [
+               string "file://$HOME/dialog-proof"
+            ]
+      )
+   ]
+method call time=1795897084.012892 sender=:1.12 -> destination=org.freedesktop.portal.Desktop serial=4 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.FileChooser; member=OpenFile
+   string ""
+   string "Open a project folder"
+   array [
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+      dict entry(
+         string "handle_token"
+         variant             string "lightwell_1"
+      )
+      dict entry(
+         string "directory"
+         variant             boolean true
+      )
+   ]
+signal time=1795897085.777994 sender=org.freedesktop.DBus -> destination=(null destination) serial=7 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string "org.freedesktop.portal.Desktop"
+   string ":1.4"
+   string ""
+method call time=1795897100.213185 sender=:1.14 -> destination=org.freedesktop.portal.Desktop serial=4 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.FileChooser; member=OpenFile
+   string ""
+   string "Open a project folder"
+   array [
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+      dict entry(
+         string "directory"
+         variant             boolean true
+      )
+      dict entry(
+         string "handle_token"
+         variant             string "lightwell_2"
+      )
+   ]
+signal time=1795897100.235410 sender=org.freedesktop.DBus -> destination=(null destination) serial=70 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+   string "org.freedesktop.portal.Desktop"
+   string ""
+   string ":1.15"
+signal time=1795897104.016796 sender=:1.15 -> destination=:1.14 serial=90 path=/org/freedesktop/portal/desktop/request/1_14/lightwell_2; interface=org.freedesktop.portal.Request; member=Response
+   uint32 0
+   array [
+      dict entry(
+         string "choices"
+         variant             array [
+            ]
+      )
+      dict entry(
+         string "uris"
+         variant             array [
+               string "file://$HOME/dialog-proof"
+            ]
+      )
+   ]
+method call time=1795897138.857817 sender=:1.16 -> destination=org.freedesktop.portal.Desktop serial=4 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.FileChooser; member=OpenFile
+   string ""
+   string "Open a project folder"
+   array [
+      dict entry(
+         string "directory"
+         variant             boolean true
+      )
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+      dict entry(
+         string "handle_token"
+         variant             string "lightwell_3"
+      )
+   ]
+signal time=1795897140.603384 sender=:1.15 -> destination=:1.16 serial=98 path=/org/freedesktop/portal/desktop/request/1_16/lightwell_3; interface=org.freedesktop.portal.Request; member=Response
+   uint32 1
+   array [
+      dict entry(
+         string "uris"
+         variant             array [
+            ]
+      )
+   ]
+method call time=1795897147.387491 sender=:1.17 -> destination=org.freedesktop.portal.Desktop serial=4 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.portal.FileChooser; member=OpenFile
+   string ""
+   string "Open a project folder"
+   array [
+      dict entry(
+         string "directory"
+         variant             boolean true
+      )
+      dict entry(
+         string "handle_token"
+         variant             string "lightwell_4"
+      )
+      dict entry(
+         string "multiple"
+         variant             boolean false
+      )
+   ]
+signal time=1795897149.044467 sender=:1.15 -> destination=:1.17 serial=106 path=/org/freedesktop/portal/desktop/request/1_17/lightwell_4; interface=org.freedesktop.portal.Request; member=Response
+   uint32 2
+   array [
+      dict entry(
+         string "uris"
+         variant             array [
+            ]
+      )
+   ]
