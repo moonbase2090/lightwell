@@ -60,12 +60,16 @@ export function toolbarCrop(words, width) {
   return { top, height, geometry: `${width}x${height}+0+${top}` };
 }
 
-export function recognize(image, prefix) {
+function scan(image, prefix, threshold) {
   const ocrImage = `${prefix}-ocr.png`;
-  execFileSync("convert", [image, "-colorspace", "Gray", "-threshold", "55%", "-negate", "-resize", `${scale * 100}%`, ocrImage]);
+  execFileSync("convert", [image, "-colorspace", "Gray", "-threshold", threshold, "-negate", "-resize", `${scale * 100}%`, ocrImage]);
   const tsv = execFileSync("tesseract", [ocrImage, "stdout", "--psm", "11", "tsv"], { encoding: "utf8" });
   writeFileSync(`${prefix}.tsv`, tsv);
-  const words = readWords(tsv);
+  return readWords(tsv);
+}
+
+export function recognize(image, prefix) {
+  const words = scan(image, prefix, "55%");
   try { findMapControls(words); return words; } catch { /* Retry the named toolbar as a single OCR line. */ }
   const width = execFileSync("identify", ["-format", "%w", image], { encoding: "utf8" }).trim();
   const crop = toolbarCrop(words, width);
@@ -90,7 +94,10 @@ function main() {
     const target = findMapControls(recognize(image, prefix));
     console.log(`${Math.round(target.x / scale)} ${Math.round(target.y / scale)}`);
   } else if (mode === "map") {
-    console.log(mapCrop(recognize(input, prefix)));
+    const words = recognize(input, prefix);
+    const footerWords = scan(input, `${prefix}-footer`, "25%")
+      .filter((word) => ["feature", "groups", "featuregroups"].includes(word.text));
+    console.log(mapCrop(words.concat(footerWords)));
   } else {
     throw new Error("Usage: capture-map-controls.mjs click <window-id> <artifact-prefix> | map <image> <artifact-prefix>");
   }
