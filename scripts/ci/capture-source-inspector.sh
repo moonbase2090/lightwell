@@ -85,7 +85,8 @@ XDG_CONFIG_HOME="$config_home" EDITOR_LOG_PATH="$editor_log" xvfb-run -a --serve
     settings_x=$((window_width - 68))
     # Atlas search selects in place. This capture needs Modules search, which
     # opens the source inspector for the selected source-backed block.
-    xdotool mousemove --window "$window_id" 800 250 click 1
+    # The Modules toggle is in the Show changes row, right-aligned above the map.
+    xdotool mousemove --window "$window_id" 805 180 click 1
     sleep 2
     xdotool key ctrl+k
     xdotool type --clearmodifiers --delay 45 inspector_target

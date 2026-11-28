@@ -102,7 +102,8 @@ XDG_CONFIG_HOME="$config_home" XDG_DATA_HOME="$data_home" xvfb-run -a --server-a
     fi
 
     # Theme proof checks graph-node fills and outlines at fixed coordinates.
-    xdotool mousemove --window "$window_id" 800 250 click 1
+    # The Modules toggle is in the Show changes row, right-aligned above the map.
+    xdotool mousemove --window "$window_id" 805 180 click 1
     sleep 3
 
     capture_theme() {
