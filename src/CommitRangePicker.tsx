@@ -98,9 +98,9 @@ export default function CommitRangePicker({ history, workspaceId, commits, loadi
       </select>
     </label>
     {choice.kind === "custom" && <CustomRange history={history} workspaceId={workspaceId} commits={commits} choice={choice} onChange={setChoice} />}
+    {trailing !== undefined && trailing !== null && <div className="commit-picker-trailing">{trailing}</div>}
     {(loading || error || commits.length === 0 || notice) && <span className="commit-range-notice" role="status">
       {loading ? "Reading history…" : error ?? (commits.length === 0 ? "No commit history available." : notice)}
     </span>}
-    {trailing !== undefined && trailing !== null && <div className="commit-picker-trailing">{trailing}</div>}
   </div>;
 }

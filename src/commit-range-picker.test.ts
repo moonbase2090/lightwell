@@ -27,8 +27,10 @@ test("the Show changes row carries the map view toolbar at its right end", () =>
   const select = html.indexOf('aria-label="Show changes"');
   const trailing = html.indexOf('class="commit-picker-trailing"');
   const probe = html.indexOf("toolbar-probe");
+  const notice = html.indexOf('class="commit-range-notice"');
   assert.ok(row >= 0 && select > row && trailing > select && probe > trailing);
-  assert.equal(html.endsWith("</div></div>"), true);
+  // The history notice has its own line below, so the toolbar stays on the same line as the picker.
+  assert.ok(notice > probe);
 });
 
 test("the Show changes row has no trailing slot when it is given no toolbar", () => {
