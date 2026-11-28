@@ -1,0 +1,44 @@
+[
+  {
+    "case": "original",
+    "point": [
+      805,
+      179
+    ],
+    "expected_button": [
+      776,
+      172,
+      837,
+      187
+    ],
+    "old_fixed_click_hits": true
+  },
+  {
+    "case": "moved",
+    "point": [
+      965,
+      279
+    ],
+    "expected_button": [
+      936,
+      272,
+      997,
+      287
+    ],
+    "old_fixed_click_hits": false
+  },
+  {
+    "case": "scaled-moved",
+    "point": [
+      1067,
+      364
+    ],
+    "expected_button": [
+      1030,
+      355,
+      1106.25,
+      373.75
+    ],
+    "old_fixed_click_hits": false
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "base_head": "db1d1a79fa1a0984f7d09dc11ad71886a709d80c",
+  "head": "c1070195dbd84c627b9527c4429914148735ec2a",
+  "base_verdict": "fail",
+  "head_verdict": "fail",
+  "new_findings": [],
+  "base_gates": [
+    {
+      "id": "types",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "tests",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "lint",
+      "pass": false,
+      "enforced": false,
+      "reason": "eslint is not configured"
+    },
+    {
+      "id": "a11y",
+      "pass": false,
+      "enforced": false,
+      "reason": "7 accessibility findings (advisory; does not fail the process)"
+    },
+    {
+      "id": "sca",
+      "pass": false,
+      "enforced": false,
+      "reason": "not provided by this pack"
+    },
+    {
+      "id": "crap",
+      "pass": false,
+      "enforced": true,
+      "reason": "53 functions over threshold; 7 functions at or above CC 15 with no coverage; some functions have no coverage record and were not scored"
+    },
+    {
+      "id": "secrets",
+      "pass": true,
+      "enforced": true
+    }
+  ],
+  "head_gates": [
+    {
+      "id": "types",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "tests",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "lint",
+      "pass": false,
+      "enforced": false,
+      "reason": "eslint is not configured"
+    },
+    {
+      "id": "a11y",
+      "pass": false,
+      "enforced": false,
+      "reason": "7 accessibility findings (advisory; does not fail the process)"
+    },
+    {
+      "id": "sca",
+      "pass": false,
+      "enforced": false,
+      "reason": "not provided by this pack"
+    },
+    {
+      "id": "crap",
+      "pass": false,
+      "enforced": true,
+      "reason": "53 functions over threshold; 7 functions at or above CC 15 with no coverage; some functions have no coverage record and were not scored"
+    },
+    {
+      "id": "secrets",
+      "pass": true,
+      "enforced": true
+    }
+  ],
+  "observed_scope": {
+    "mode": "tree",
+    "paths": []
+  },
+  "note": "Node analysis reports full-tree scope despite --diff. Existing complexity/coverage debt fails on base and head. No new finding fingerprints. Compile, tests and secrets pass."
+}

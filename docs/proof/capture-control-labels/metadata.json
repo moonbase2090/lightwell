@@ -1,0 +1,40 @@
+{
+  "script_head": "c1070195dbd84c627b9527c4429914148735ec2a",
+  "tracked_source_diff": "empty",
+  "runtime_environment": [
+    "Ubuntu 24.04.5 LTS",
+    "aarch64",
+    "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "v18.19.1",
+    "tesseract 5.3.4"
+  ],
+  "script_sha256": {
+    "scripts/ci/capture-map-controls.mjs": "839129b9a9bbb77c2ec3b0fa94e3849ef5ab2dcc2eb2187338959f4e59a2b913",
+    "scripts/ci/capture-map-controls.test.mjs": "09e5289c04f1c69ada984810e1b8a33d0050f28824de67f0813f5445bf245190",
+    "scripts/ci/capture-source-inspector.sh": "a3d2d5c91e9f81df9eabdb9c92b7bf1bd515dbf429b8ad0375204506e7065deb",
+    "scripts/ci/capture-theme-picker.sh": "4d503f401a860676072ec1e30e3c474a2a09f4fcd35a9982f864fd1da330d4d0",
+    "scripts/ci/capture-live-refresh.sh": "b8a1b473ec347fd80fa5e4b87b946a6cc65c4c15e4554851322008c186522d9c"
+  },
+  "gui_sha256": "e1753a5063317d909f83ad83bd9e753f37b17ab379471d4b243a7ec4405740bf",
+  "gui_build_commit": "896af6eacdeb024f0dd9864d877ee7aa838c5038",
+  "gui_build_tree": "b8a5c8b0b1e9cb624f0f3c031ea90c395a4b7a23",
+  "base_tree_matches_gui_build": true,
+  "fresh_runtime_vm": "terminated and scratch objects removed",
+  "screenshots": "Native app captures are original. ocr-moved.png and ocr-scaled-moved.png are explicitly transformed OCR test inputs, not app layout changes.",
+  "image_sha256": {
+    "source-inspector.png": "a75f4949fcab79a2d1f78eaccba6720adc26bb3703b4375590f48862f2b0eadc",
+    "editor-settings.png": "cd7d76de36c1bd9f8cf150335e73e548fa5266d9499dc37b76d174e1a25dc079",
+    "live-ready.png": "989fbb895b8ae38964cfdd35a91cf5e61c03840044508caacc6b4ee8e9a7f2e9",
+    "live-before.png": "2213f1b07a8c6049f0d2adb5a946263989b529aff0b75158a42efbf313f693b8",
+    "live-after.png": "8c3f8f21de36528a141020b49ccef7175c7a0ae07d093ffaa2aa49623dd27c14",
+    "theme-system.png": "9b162a78f02b5166867090f15f1e362e5a6009fa8a6b67bf8df51d84cd46530d",
+    "theme-dark.png": "cab362d320dcf3e2c46eeae9a9b77d71eb8a593edbe20429157d230480a9af59",
+    "theme-light.png": "9b162a78f02b5166867090f15f1e362e5a6009fa8a6b67bf8df51d84cd46530d",
+    "theme-blueprint.png": "c1c39c53fa872cbfdfa3da21536a19699bf699203dd24ae0fdc7fcf6283878c8",
+    "source-inspector-controls.png": "3068841e6a32c6cf37aa26e831d4d71149fe3c19a7800afad13952dcb6927583",
+    "theme-picker-controls.png": "be208cbf1762735ea26269789e94a02220cb160dbcb3759ef947242969496126",
+    "live-refresh-controls.png": "f91fbb24a52b1a1eaae0a46a522474292dc172d38c4e6f6b490072efd9a4f64a",
+    "ocr-moved.png": "5d26aedf26499a542b0782a09c863b480c9d8d1d83412691e7b4d5453fce79b6",
+    "ocr-scaled-moved.png": "c147313b5563ab33fcc870bfa09e169bfdebb0be38b0b47d6d29af4a08ee873b"
+  }
+}

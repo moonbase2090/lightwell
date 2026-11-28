@@ -1,0 +1,10 @@
+The built app inspected src/lib.rs at line 43, column 9 and launched the configured editor command.
+The built app applied Follow system, Dark, Light, and Blueprint from Settings.
+The built app showed module before, then module after following a Rust source edit.
+Real-frame OCR passed at original, moved, and scaled/moved positions. The old fixed click misses both moved cases.
+# tests 410
+# pass 410
+# fail 0
+Production frontend build: PASS
+Shell syntax and git diff --check: PASS
+Analysis: existing full-tree failures on base and head; zero new findings.
