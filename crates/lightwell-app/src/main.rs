@@ -1,6 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod language_packs;
+#[cfg(any(target_os = "linux", all(test, unix)))]
+mod linux_picker;
 #[cfg(any(target_os = "macos", all(test, unix)))]
 mod path_shim;
 mod updates;

@@ -42,6 +42,7 @@ export { expect };
 // Web (fixture) navigation
 // ---------------------------------------------------------------------------
 type TestMapView = "atlas" | "modules";
+type PickerOutcome = { readonly kind: "error"; readonly message: string } | { readonly kind: "cancelled" };
 
 async function chooseTestMapView(page: Page, view: TestMapView): Promise<void> {
   if (view === "atlas") return;
@@ -70,6 +71,7 @@ const CAPTURES_JSON = readFileSync(
 );
 
 export async function gotoIpc(page: Page, overrides: {
+  readonly picker?: PickerOutcome;
   readonly workspaces?: readonly { readonly id: string; readonly label: string }[];
   readonly maps?: Readonly<Record<string, unknown>>;
   readonly sources?: Readonly<Record<string, SourceFileDocument>>;
@@ -146,6 +148,7 @@ export async function gotoIpc(page: Page, overrides: {
 
     async function handle(cmd: string, args: Record<string, unknown>): Promise<unknown> {
       const caps = (await loadCaps()) as {
+        picker?: PickerOutcome;
         workspaces: { id: string; label: string }[];
         maps: Record<string, unknown>;
         sources: Record<string, unknown>;
@@ -157,7 +160,6 @@ export async function gotoIpc(page: Page, overrides: {
         changes: unknown;
         diff: unknown;
         presets: unknown[];
-        fixturePath: string;
       };
       switch (cmd) {
         case "recent_workspaces":
@@ -169,6 +171,8 @@ export async function gotoIpc(page: Page, overrides: {
           return doc;
         }
         case "open_workspace":
+          if (caps.picker?.kind === "error") return Promise.reject(caps.picker.message);
+          if (caps.picker?.kind === "cancelled") return null;
           return caps.workspaces[0];
         case "inspect_block": {
           const doc = caps.sources[String(args.blockId)];
@@ -296,8 +300,6 @@ export async function gotoIpc(page: Page, overrides: {
           return caps.diff;
         case "update_delivery":
           return "manual";
-        case "plugin:dialog|open":
-          return caps.fixturePath;
         case "plugin:event|listen": {
           const handler = typeof args.handler === "number" ? callbacks.get(args.handler) : undefined;
           if (handler !== undefined && typeof args.event === "string") eventHandlers.set(args.event, handler);
