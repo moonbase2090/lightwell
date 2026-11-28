@@ -20,7 +20,7 @@ export function readWords(tsv) {
 
 export function findMapControls(words) {
   const matches = [];
-  for (const atlas of words.filter((word) => ["atlas", "alas"].includes(word.text))) {
+  for (const atlas of words.filter((word) => ["atlas", "alas", "atias", "attas"].includes(word.text))) {
     for (const files of words.filter((word) => ["files", "fles"].includes(word.text))) {
       const gap = files.left - atlas.left - atlas.width;
       if (!sameRow(atlas, files) || gap < atlas.height || gap > atlas.height * 20) continue;
@@ -52,12 +52,29 @@ export function mapCrop(words) {
   return `${width}x${bottom - top}+0+${top}`;
 }
 
-function recognize(image, prefix) {
+export function toolbarCrop(words, width) {
+  const show = words.find((word) => word.text === "showchanges" || word.text === "show" && words.some((next) => next.text === "changes" && next.left > word.left && sameRow(word, next)));
+  if (!show) throw new Error("Could not locate the Show changes toolbar label.");
+  const top = Math.max(0, Math.floor((show.top - show.height) / scale));
+  const height = Math.ceil(show.height * 4 / scale);
+  return { top, height, geometry: `${width}x${height}+0+${top}` };
+}
+
+export function recognize(image, prefix) {
   const ocrImage = `${prefix}-ocr.png`;
   execFileSync("convert", [image, "-colorspace", "Gray", "-threshold", "55%", "-negate", "-resize", `${scale * 100}%`, ocrImage]);
   const tsv = execFileSync("tesseract", [ocrImage, "stdout", "--psm", "11", "tsv"], { encoding: "utf8" });
   writeFileSync(`${prefix}.tsv`, tsv);
-  return readWords(tsv);
+  const words = readWords(tsv);
+  try { findMapControls(words); return words; } catch { /* Retry the named toolbar as a single OCR line. */ }
+  const width = execFileSync("identify", ["-format", "%w", image], { encoding: "utf8" }).trim();
+  const crop = toolbarCrop(words, width);
+  const rowImage = `${prefix}-row-ocr.png`;
+  execFileSync("convert", [image, "-crop", crop.geometry, "+repage", "-colorspace", "Gray", "-threshold", "55%", "-negate", "-resize", `${scale * 100}%`, rowImage]);
+  const rowTsv = execFileSync("tesseract", [rowImage, "stdout", "--psm", "6", "tsv"], { encoding: "utf8" });
+  writeFileSync(`${prefix}-row.tsv`, rowTsv);
+  const rowWords = readWords(rowTsv).map((word) => ({ ...word, top: word.top + crop.top * scale }));
+  return words.filter((word) => centerY(word) < crop.top * scale || centerY(word) > (crop.top + crop.height) * scale).concat(rowWords);
 }
 
 function main() {

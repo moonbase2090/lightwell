@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findMapControls, mapCrop, readWords } from "./capture-map-controls.mjs";
+import { findMapControls, mapCrop, readWords, toolbarCrop } from "./capture-map-controls.mjs";
 
 const word = (text, left, top, width = 120, height = 40) => ({ text, left, top, width, height });
 const toolbar = [word("atlas", 2000, 600), word("modules", 2140, 600, 180), word("files", 2340, 600), word("states", 2480, 600)];
@@ -41,4 +41,11 @@ test("TSV parsing accepts word boxes and rejects hierarchy and invalid geometry"
     "5\t1\t1\t1\t1\t3\t2340\t600\t0\t40\t80\tFiles",
   ];
   assert.deepEqual(readWords(rows.join("\n")), [word("atlas", 2000, 600)]);
+});
+
+test("the focused OCR row follows Show changes, including a merged OCR word", () => {
+  const words = [word("show", 135, 699, 122, 38), word("changes", 271, 700, 190, 45)];
+  assert.deepEqual(toolbarCrop(words, 1280), { top: 165, height: 38, geometry: "1280x38+0+165" });
+  assert.equal(toolbarCrop([word("showchanges", 400, 1099, 326, 38)], 1500).geometry, "1500x38+0+265");
+  assert.throws(() => toolbarCrop([word("show", 100, 100), word("changes", 400, 900)], 1280), /Show changes/);
 });
