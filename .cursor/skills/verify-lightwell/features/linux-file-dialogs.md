@@ -49,8 +49,21 @@ env DBUS_SESSION_BUS_ADDRESS="unix:path=$dialog_proof/missing-bus" \
 
 Repeat the open, source-marker and cancel checks. Require a visible fallback picker and a successfully loaded workspace despite the unavailable portal. Retain both screenshots and any error output.
 
+When `kdialog` is installed, repeat with a per-process `PATH` that includes `kdialog` but excludes `zenity`. Keep other required commands, including Cargo, reachable. Require a visible directory picker, the same source marker and quiet cancellation.
+
+## Picker startup failures
+
+Use an isolated command directory for the app's `PATH`, with the required commands linked into it. Exclude both `zenity` and `kdialog` and point the app at a missing session bus. Do not change installed system programs.
+
+1. From the empty app, choose **Choose project folder**. Require a visible error naming `zenity`, `kdialog` and the desktop portal, with instructions to install a picker or enable the portal backend. The button must remain usable.
+2. Add a working picker link, select the fixture and open its source. Remove only the picker links from this isolated command directory. Choose **Open project folder** again. Require the actionable error while the current workspace and source marker remain visible.
+3. Create a non-executable file named `zenity` in the isolated command directory. Retry and require a launch error rather than silent dismissal.
+4. Restore the working picker link and retry. Require successful selection and no remaining error. Dismiss a subsequent picker and require no new error.
+
+Retain the empty-app error, loaded-workspace error and successful-retry captures. A missing executable and a present executable that cannot start must both report failure; user dismissal must remain quiet.
+
 The drive passes only when both picker paths load the expected workspace and cancellation preserves it. A compile-only result, a browser preview or a workspace loaded from preseeded recent history leaves this drive pending.
 
 ## Evidence and cleanup
 
-Keep the revision, Rust version, commands and exit codes, selected glib/GTK versions, portal request evidence, and picker/workspace screenshots for both cases. Scrub private paths before posting proof. Stop only the app, display, bus and VM created for this drive; retain the proof files.
+Keep the revision, Rust version, commands and exit codes, selected glib/GTK versions, portal request evidence, picker/workspace screenshots and startup-failure captures. Scrub private paths before posting proof. Stop only the app, display, bus and VM created for this drive; retain the proof files.

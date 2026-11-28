@@ -1,6 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { open } from "@tauri-apps/plugin-dialog";
 import type { MapHistorySource, MapSource, ProjectNoteInput, ProjectNotesSource } from "../map-source.js";
 import type { LanguagePackSource } from "../language-pack-source.js";
 import {
@@ -218,14 +217,8 @@ export const tauriMapSource: MapSource = {
     return invoke<unknown>("load_workspace_map", { path: id }).then(parseMapSourceDocument);
   },
   async openWorkspace() {
-    const selected = await open({
-      directory: true,
-      multiple: false,
-      title: "Open a project folder",
-    });
-    if (selected === null || Array.isArray(selected)) return null;
-    const result = await invoke<unknown>("open_workspace", { path: selected });
-    return parseMapSourceEntry(result);
+    const result = await invoke<unknown>("open_workspace");
+    return result === null ? null : parseMapSourceEntry(result);
   },
   async watchMap(id, onChange, onError, onNotes) {
     let commandFinished = false;

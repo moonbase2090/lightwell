@@ -1985,6 +1985,7 @@ dependencies = [
 name = "lightwell-app"
 version = "0.1.35"
 dependencies = [
+ "dbus",
  "lightwell-core",
  "serde",
  "serde_json",
@@ -1993,6 +1994,8 @@ dependencies = [
  "tauri-plugin-dialog",
  "tauri-plugin-process",
  "tauri-plugin-updater",
+ "tempfile",
+ "url",
 ]
 
 [[package]]

@@ -37,7 +37,7 @@ Persistence splits two ways in the code. Device settings (theme, text sizes, wor
 | APP-13 | Theme on the shell | Root element in `App` | The resolved theme (dark, light, or blueprint) applies to the whole shell and both code editors. "Follow system" follows the operating system's light or dark setting and updates live when it changes. New installs default to blueprint. See SET-01. | web |
 | APP-14 | Live map refresh | Map loading in `App`, desktop builds only | When files change in the open workspace, the desktop source pushes a fresh map. The viewer swaps it in, keeps the current viewport, and clears any workspace error. A failed push or watcher shows in APP-12 instead. | ipc |
 
-Note on APP-02: the native folder dialog is a real OS dialog. On the `ipc` layer the dialog itself is stubbed at the IPC layer and the `open_workspace` command that follows runs for real; the `app` layer covers the same flow in the built app (open a fixture folder).
+Note on APP-02: folder selection belongs to the native `open_workspace` command. The `ipc` layer simulates that native boundary and runs the real frontend through selection, dismissal and startup failure, including error display with and without a loaded workspace. The native Linux drive exercises the actual portal and fallback pickers.
 
 ## Map canvas and toolbar
 
@@ -198,7 +198,7 @@ No ID is `app` on its own: each `app` flow is also covered on the `ipc` layer, s
 
 ### ipc fixture plan
 
-On the `ipc` layer, `mockIPC` from `@tauri-apps/api/mocks` answers each Tauri command with a real response captured from `lightwell-core` running on the fixture workspaces in `crates/lightwell-core/fixtures`, rather than with hand-written stubs. The captures cover, per workspace: the workspace list and map documents, source inspection reads, editor settings and presets, project-notes snapshots after add, edit, and remove, and commit lists, changes, and diffs where the workspace has history. The commands answered this way are the ones the desktop source invokes: `recent_workspaces`, `load_workspace_map`, `open_workspace`, `watch_workspace`, `inspect_block`, `open_block_in_editor`, `load_editor_settings`, `save_editor_settings`, `editor_template_presets`, `add_workspace_note`, `edit_workspace_note`, `remove_workspace_note`, `recent_workspace_commits`, `workspace_since_commits`, `workspace_commit_changes`, `workspace_block_diff`, `workspace_path_diff`, and `update_delivery`, with the updater check behind SET-07 and SET-12 answered on the same layer. The native folder dialog behind APP-02 is stubbed at the IPC layer (see the note under the App shell table); its `open_workspace` command still runs.
+On the `ipc` layer, `mockIPC` from `@tauri-apps/api/mocks` answers each Tauri command with a real response captured from `lightwell-core` running on the fixture workspaces in `crates/lightwell-core/fixtures`, rather than with hand-written stubs. The captures cover, per workspace: the workspace list and map documents, source inspection reads, editor settings and presets, project-notes snapshots after add, edit, and remove, and commit lists, changes, and diffs where the workspace has history. The commands answered this way are the ones the desktop source invokes: `recent_workspaces`, `load_workspace_map`, `open_workspace`, `watch_workspace`, `inspect_block`, `open_block_in_editor`, `load_editor_settings`, `save_editor_settings`, `editor_template_presets`, `add_workspace_note`, `edit_workspace_note`, `remove_workspace_note`, `recent_workspace_commits`, `workspace_since_commits`, `workspace_commit_changes`, `workspace_block_diff`, `workspace_path_diff`, and `update_delivery`, with the updater check behind SET-07 and SET-12 answered on the same layer. The native `open_workspace` boundary behind APP-02 is simulated on this layer; the native Linux drive exercises the actual picker processes.
 
 Fixture workspaces, all under `crates/lightwell-core/fixtures`:
 
@@ -237,7 +237,7 @@ Playwright test titles mapped to the feature IDs they prove. APP-10 is not cover
 | ID | Covering test | Layer |
 | --- | --- | --- |
 | APP-01 | APP-01: project selector switches the viewer | web |
-| APP-02 | APP-02: open workspace button runs open_workspace via dialog stub; app layer not yet covered (stage 2b, tauri-driver) | ipc, app |
+| APP-02 | APP-02: open workspace button selects through the native workspace command; startup failure and dismissal regressions; native Linux picker drive | ipc, app |
 | APP-03 | APP-03: search input filters blocks | web |
 | APP-04 | APP-04: search results list picks first match on Enter | web |
 | APP-05 | APP-05: Cmd/Ctrl+K focuses search | web |

@@ -220,15 +220,32 @@ pub fn recent_workspaces(app: AppHandle) -> Result<Vec<WorkspaceEntry>, String> 
 // editors use `async` so Tauri runs them off the UI thread; a synchronous
 // command blocks the window until it returns.
 #[tauri::command(async)]
-pub fn open_workspace(path: String) -> Result<WorkspaceEntry, String> {
-    let root = workspace_root(&path)?;
-    Ok(WorkspaceEntry {
+pub fn open_workspace(_window: tauri::Window) -> Result<Option<WorkspaceEntry>, String> {
+    #[cfg(target_os = "linux")]
+    let selected = crate::linux_picker::pick_folder()?;
+    #[cfg(not(target_os = "linux"))]
+    let selected = {
+        use tauri_plugin_dialog::DialogExt;
+        _window
+            .dialog()
+            .file()
+            .set_parent(&_window)
+            .set_title("Open a project folder")
+            .blocking_pick_folder()
+            .map(|path| path.into_path().map_err(|error| error.to_string()))
+            .transpose()?
+    };
+    let Some(selected) = selected else {
+        return Ok(None);
+    };
+    let root = workspace_root(&selected.to_string_lossy())?;
+    Ok(Some(WorkspaceEntry {
         id: root.to_string_lossy().into_owned(),
         label: root
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())
             .unwrap_or_else(|| root.display().to_string()),
-    })
+    }))
 }
 
 #[tauri::command(async)]
