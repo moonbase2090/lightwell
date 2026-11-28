@@ -27,6 +27,7 @@ tauri-plugin-updater.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 dbus = "0.9.12"
+glib = "0.22.11"
 url = "2"
 
 [dev-dependencies]

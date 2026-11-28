@@ -36,6 +36,21 @@ env XDG_CONFIG_HOME="$dialog_proof/config" XDG_DATA_HOME="$dialog_proof/data" \
 3. Choose **Open project folder** in the loaded app and cancel the picker. Require the same workspace and source to remain visible, without a new error.
 4. Retain the folder-picker and loaded-workspace screenshots. Confirm the portal handled the request using the session bus or portal service log; a fallback picker alone does not pass this case.
 
+Record the actual response codes for both Cancel and Escape. Response 1 is cancellation. `xdg-desktop-portal-gtk` 1.15.1 also uses response 2 for Escape/window close, with the same payload as generic failures. Lightwell keeps that ambiguous result quiet to preserve dismissal behavior. Set `G_MESSAGES_DEBUG=lightwell` when launching the app to retain its debug diagnostic for response 2. Retain the trace and state this compatibility limit in the proof; loss of the portal service during a pending request must still report failure.
+
+## Backend failure regressions
+
+On Linux, run `scripts/verify/linux-picker-backends.sh --release --features tauri/custom-protocol`. It exercises the client over private real session buses and runs the real Zenity binary with its display unavailable. Require all checks to pass. The explicit invocation includes the native Zenity test that is ignored by the ordinary workspace test run.
+
+### Portal disappearance
+
+1. In a fresh session bus created for this proof, load the fixture through the portal and inspect its source. Open the picker again.
+2. Query `org.freedesktop.DBus.GetConnectionUnixProcessID` for `org.freedesktop.portal.Desktop` on this session bus. Verify that the returned PID belongs to the portal frontend started for this proof, then kill only that process with `SIGKILL` to reproduce abrupt disappearance before it responds.
+3. Require a visible retry error in the app within five seconds. Require the open-folder button to become usable, the same workspace and source marker to remain visible, and no fallback picker to open automatically.
+4. If the desktop backend leaves its old dialog visible after the frontend dies, record it and dismiss only that proof-owned dialog. Retry through the portal, select the fixture, and require the error to clear. Cancel a subsequent picker and require quiet dismissal with the workspace and source preserved.
+
+Retain the portal request, owner-loss signal, recovery timing and captures. A normal picker may remain open while the user chooses; disappearance of the service that handled its request must end the wait. The backend tests also cover release of the portal name while its process remains connected and loss of the session bus itself.
+
 ## Fallback drive
 
 Close only the app started for this run. Use fresh config/data/cache directories for the next launch. Keep the display available and point this process at a missing session bus:
@@ -59,6 +74,8 @@ Use an isolated command directory for the app's `PATH`, with the required comman
 2. Add a working picker link, select the fixture and open its source. Remove only the picker links from this isolated command directory. Choose **Open project folder** again. Require the actionable error while the current workspace and source marker remain visible.
 3. Create a non-executable file named `zenity` in the isolated command directory. Retry and require a launch error rather than silent dismissal.
 4. Restore the working picker link and retry. Require successful selection and no remaining error. Dismiss a subsequent picker and require no new error.
+
+For a real display failure, keep the app's display available and replace only its isolated `zenity` link with a launcher that unsets `DISPLAY` and `WAYLAND_DISPLAY`, forces `GDK_BACKEND=x11`, and executes the installed Zenity binary. Exclude KDialog from this process's command directory and keep the portal unavailable. Require a visible display error, a usable retry button, and the same workspace and source. Restore the real helper and retry successfully. Exercise both Cancel and Escape; both must remain quiet even if Zenity writes unrelated warnings to stderr.
 
 Retain the empty-app error, loaded-workspace error and successful-retry captures. A missing executable and a present executable that cannot start must both report failure; user dismissal must remain quiet.
 
