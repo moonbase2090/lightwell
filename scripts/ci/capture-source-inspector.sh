@@ -49,7 +49,7 @@ fs.writeFileSync(settingsPath, JSON.stringify({
 }));
 NODE
 
-# The view toolbar needs a valid commit history for Show changes.
+# Keep Show changes out of its Git error state during captures.
 git -C "$workspace" init -q
 git -C "$workspace" add Cargo.toml src
 GIT_AUTHOR_NAME="Moonbase 2090" GIT_AUTHOR_EMAIL="322824348+mb2090@users.noreply.github.com" \

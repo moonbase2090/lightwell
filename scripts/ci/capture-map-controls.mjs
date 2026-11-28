@@ -72,7 +72,7 @@ export function recognize(image, prefix) {
   const rowImage = `${prefix}-row-ocr.png`;
   // Remove long button borders without erasing the smaller text strokes.
   const lineLength = Math.ceil(crop.height * scale / 2.5);
-  execFileSync("convert", [image, "-crop", crop.geometry, "+repage", "-colorspace", "Gray", "-threshold", "55%", "-resize", `${scale * 100}%`,
+  execFileSync("convert", [image, "-crop", crop.geometry, "+repage", "-colorspace", "Gray", "-threshold", "25%", "-resize", `${scale * 100}%`,
     "(", "+clone", "-morphology", "Open", `Rectangle:${lineLength}x1`, ")",
     "(", "-clone", "0", "-morphology", "Open", `Rectangle:1x${lineLength}`, ")",
     "-evaluate-sequence", "Subtract", "-negate", rowImage]);
