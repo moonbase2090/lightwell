@@ -1986,6 +1986,7 @@ name = "lightwell-app"
 version = "0.1.35"
 dependencies = [
  "dbus",
+ "glib",
  "lightwell-core",
  "serde",
  "serde_json",

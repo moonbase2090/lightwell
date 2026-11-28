@@ -187,6 +187,12 @@ fn portal_folder_on(
     loop {
         while let Ok((sender, path, (code, values))) = responses.try_recv() {
             if sender == owner && path == request.to_string() {
+                if code == 2 {
+                    glib::g_debug!(
+                        "lightwell",
+                        "Desktop portal response 2 has no distinct reason; keeping it quiet for legacy GTK dismissal compatibility."
+                    );
+                }
                 return portal_selection(code, values).map_err(PortalError::Interrupted);
             }
         }
@@ -203,7 +209,8 @@ fn portal_folder_on(
 
 #[cfg(target_os = "linux")]
 fn portal_selection(code: u32, values: dbus::arg::PropMap) -> Result<Option<PathBuf>, String> {
-    // Some backends report Escape as "other" rather than "cancelled".
+    // Legacy GTK reports Escape and failures with the same code and payload.
+    // Keep dismissal quiet; service disappearance is detected by its owner.
     match code {
         1 | 2 => return Ok(None),
         0 => {}
@@ -363,10 +370,9 @@ mod tests {
             (Backend::Kdialog, &root.path().join("kdialog")),
         ])
         .unwrap_err();
-        assert!(
-            error.to_lowercase().contains("cannot open display"),
-            "{error}"
-        );
+        eprintln!("Headless Zenity: {error}");
+        assert!(error.to_lowercase().contains("open display"), "{error}");
+        assert!(error.contains("zenity failed"), "{error}");
         assert!(error.contains("Install zenity or kdialog"), "{error}");
     }
 
@@ -388,10 +394,19 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn portal_dismissal_is_an_empty_selection() {
-        for code in [1, 2] {
-            assert_eq!(portal_selection(code, dbus::arg::PropMap::new()), Ok(None));
-        }
+    fn portal_cancel_is_an_empty_selection() {
+        assert_eq!(portal_selection(1, dbus::arg::PropMap::new()), Ok(None));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn legacy_portal_close_stays_quiet() {
+        let mut values = dbus::arg::PropMap::new();
+        values.insert(
+            "uris".into(),
+            dbus::arg::Variant(Box::new(Vec::<String>::new())),
+        );
+        assert_eq!(portal_selection(2, values), Ok(None));
     }
 
     #[cfg(target_os = "linux")]

@@ -8,6 +8,8 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
 
+const REQUEST_PATH: &str = "/org/freedesktop/portal/desktop/request/test";
+
 struct Bus {
     daemon: Child,
     address: String,
@@ -49,9 +51,10 @@ enum ServiceEnd {
     ReleaseName,
     Disconnect,
     BusDisconnect,
+    Respond(u32),
 }
 
-fn interrupted_portal(end: ServiceEnd) {
+fn portal_case(end: ServiceEnd) {
     let mut bus = Bus::start();
     let address = bus.address.clone();
     let (ready, service_ready) = mpsc::channel();
@@ -68,8 +71,7 @@ fn interrupted_portal(end: ServiceEnd) {
                 .with_interface("org.freedesktop.portal.FileChooser")
                 .with_member("OpenFile"),
             Box::new(move |message, connection| {
-                let request =
-                    dbus::Path::new("/org/freedesktop/portal/desktop/request/test").unwrap();
+                let request = dbus::Path::new(REQUEST_PATH).unwrap();
                 connection
                     .send(message.method_return().append1(request))
                     .unwrap();
@@ -98,6 +100,27 @@ fn interrupted_portal(end: ServiceEnd) {
                 seen.send(()).unwrap();
                 let _ = finished.recv_timeout(Duration::from_secs(10));
             }
+            ServiceEnd::Respond(code) => {
+                let mut values = dbus::arg::PropMap::new();
+                values.insert(
+                    "uris".into(),
+                    dbus::arg::Variant(Box::new(Vec::<String>::new())),
+                );
+                connection
+                    .send(
+                        dbus::Message::new_signal(
+                            REQUEST_PATH,
+                            "org.freedesktop.portal.Request",
+                            "Response",
+                        )
+                        .unwrap()
+                        .append2(code, values),
+                    )
+                    .unwrap();
+                connection.channel().flush();
+                seen.send(()).unwrap();
+                let _ = finished.recv_timeout(Duration::from_secs(10));
+            }
         }
     });
     service_ready.recv_timeout(Duration::from_secs(5)).unwrap();
@@ -116,9 +139,12 @@ fn interrupted_portal(end: ServiceEnd) {
     bus.stop();
     service.join().unwrap();
     client.join().unwrap();
-    let error = outcome
-        .expect("the picker kept waiting after its portal disappeared")
-        .unwrap_err();
+    let outcome = outcome.expect("the picker kept waiting after its portal finished");
+    if matches!(end, ServiceEnd::Respond(_)) {
+        assert_eq!(outcome.unwrap(), None);
+        return;
+    }
+    let error = outcome.unwrap_err();
     match (end, error) {
         (ServiceEnd::BusDisconnect, PortalError::Unavailable(detail))
         | (ServiceEnd::BusDisconnect, PortalError::Interrupted(detail)) => {
@@ -133,15 +159,22 @@ fn interrupted_portal(end: ServiceEnd) {
 
 #[test]
 fn releasing_the_portal_name_interrupts_the_pending_picker() {
-    interrupted_portal(ServiceEnd::ReleaseName);
+    portal_case(ServiceEnd::ReleaseName);
 }
 
 #[test]
 fn exiting_the_portal_process_interrupts_the_pending_picker() {
-    interrupted_portal(ServiceEnd::Disconnect);
+    portal_case(ServiceEnd::Disconnect);
 }
 
 #[test]
 fn disconnecting_the_session_bus_interrupts_the_pending_picker() {
-    interrupted_portal(ServiceEnd::BusDisconnect);
+    portal_case(ServiceEnd::BusDisconnect);
+}
+
+#[test]
+fn cancellation_responses_are_quiet_while_the_portal_stays_connected() {
+    for code in [1, 2] {
+        portal_case(ServiceEnd::Respond(code));
+    }
 }

@@ -9,5 +9,5 @@ fi
 command -v dbus-daemon >/dev/null
 command -v zenity >/dev/null
 
-cargo test -p lightwell-app --bin lightwell --locked "$@" linux_picker:: -- --include-ignored
+cargo test -p lightwell-app --bin lightwell --locked "$@" linux_picker:: -- --include-ignored --nocapture
 echo 'Linux picker backend checks passed.'
