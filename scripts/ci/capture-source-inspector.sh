@@ -9,6 +9,12 @@ if [[ ! -x "$app_path" ]]; then
   exit 1
 fi
 
+controls_helper="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/capture-map-controls.mjs"
+if ! command -v tesseract >/dev/null 2>&1; then
+  printf 'Capture requires tesseract-ocr.\n' >&2
+  exit 1
+fi
+
 mkdir -p "$artifact_dir"
 workspace="$(mktemp -d)"
 config_home="$(mktemp -d)"
@@ -45,6 +51,8 @@ NODE
 
 XDG_CONFIG_HOME="$config_home" EDITOR_LOG_PATH="$editor_log" xvfb-run -a --server-args='-screen 0 1440x900x24' \
   bash -e -u -o pipefail -c '
+    controls_helper="$1"
+    shift
     app_path="$1"
     artifact_dir="$2"
     app_log="$3"
@@ -83,10 +91,8 @@ XDG_CONFIG_HOME="$config_home" EDITOR_LOG_PATH="$editor_log" xvfb-run -a --serve
     # Settings is the rightmost top-bar control: a 25px margin, then an 87px button.
     # Its centre is about 68px from the right edge.
     settings_x=$((window_width - 68))
-    # Atlas search selects in place. This capture needs Modules search, which
-    # opens the source inspector for the selected source-backed block.
-    # The Modules toggle is in the Show changes row, right-aligned above the map.
-    xdotool mousemove --window "$window_id" 805 180 click 1
+    read -r modules_x modules_y < <(node "$controls_helper" click "$window_id" "$artifact_dir/controls")
+    xdotool mousemove --window "$window_id" "$modules_x" "$modules_y" click 1
     sleep 2
     xdotool key ctrl+k
     xdotool type --clearmodifiers --delay 45 inspector_target
@@ -132,4 +138,4 @@ XDG_CONFIG_HOME="$config_home" EDITOR_LOG_PATH="$editor_log" xvfb-run -a --serve
       exit 1
     fi
     printf "The built app inspected src/lib.rs at line 43, column 9 and launched the configured editor command.\n"
-  ' lightwell-source-inspector "$app_path" "$artifact_dir" "$app_log"
+  ' lightwell-source-inspector "$controls_helper" "$app_path" "$artifact_dir" "$app_log"
