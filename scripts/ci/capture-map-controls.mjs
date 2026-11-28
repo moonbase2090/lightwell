@@ -20,8 +20,8 @@ export function readWords(tsv) {
 
 export function findMapControls(words) {
   const matches = [];
-  for (const atlas of words.filter((word) => ["atlas", "alas", "atias", "attas"].includes(word.text))) {
-    for (const files of words.filter((word) => ["files", "fles"].includes(word.text))) {
+  for (const atlas of words.filter((word) => ["atlas", "alas"].includes(word.text))) {
+    for (const files of words.filter((word) => ["files", "fles", "file"].includes(word.text))) {
       const gap = files.left - atlas.left - atlas.width;
       if (!sameRow(atlas, files) || gap < atlas.height || gap > atlas.height * 20) continue;
       const modules = words.find((word) => word.text === "modules" && sameRow(atlas, word)
@@ -70,7 +70,12 @@ export function recognize(image, prefix) {
   const width = execFileSync("identify", ["-format", "%w", image], { encoding: "utf8" }).trim();
   const crop = toolbarCrop(words, width);
   const rowImage = `${prefix}-row-ocr.png`;
-  execFileSync("convert", [image, "-crop", crop.geometry, "+repage", "-colorspace", "Gray", "-threshold", "55%", "-negate", "-resize", `${scale * 100}%`, rowImage]);
+  // Remove long button borders without erasing the smaller text strokes.
+  const lineLength = Math.ceil(crop.height * scale / 2.5);
+  execFileSync("convert", [image, "-crop", crop.geometry, "+repage", "-colorspace", "Gray", "-threshold", "55%", "-resize", `${scale * 100}%`,
+    "(", "+clone", "-morphology", "Open", `Rectangle:${lineLength}x1`, ")",
+    "(", "-clone", "0", "-morphology", "Open", `Rectangle:1x${lineLength}`, ")",
+    "-evaluate-sequence", "Subtract", "-negate", rowImage]);
   const rowTsv = execFileSync("tesseract", [rowImage, "stdout", "--psm", "6", "tsv"], { encoding: "utf8" });
   writeFileSync(`${prefix}-row.tsv`, rowTsv);
   const rowWords = readWords(rowTsv).map((word) => ({ ...word, top: word.top + crop.top * scale }));
