@@ -34,6 +34,6 @@ The runner transferred the capture scripts without changing their contents. Each
 
 The [OCR cases](ocr-layout-cases.json) recognize the original native control frame, then translated and translated/scaled copies. The new click stays inside the visible Modules button in all three cases. The old `(805, 180)` click misses both moved cases. `ocr-moved.png` and `ocr-scaled-moved.png` are altered OCR inputs. All other PNGs are original native app captures.
 
-The full Node analysis reports existing complexity and coverage failures on both the clean base and this head. Compile, tests and secrets pass, and there are zero new finding fingerprints. The analysis returns full-tree scope despite `--diff` and `--paths`; no gates were suppressed. [Comparison](analysis-comparison.json) includes both gate results. Lint, dependency and accessibility advisories are also retained there.
+The full Node analysis reports existing complexity and coverage failures on both the clean base and this head. Compile, tests and secrets pass, and there are zero new finding fingerprints. The analysis returns full-tree scope despite `--diff` and `--paths`; no gates were suppressed. [Base report](base-report.json), [head report](head-report.json) and [comparison](analysis-comparison.json) retain the full results with repository-relative paths. Lint, dependency and accessibility advisories are also retained there.
 
 The proof VM was terminated and temporary transfer objects removed after the run.
