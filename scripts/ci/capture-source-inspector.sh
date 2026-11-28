@@ -49,6 +49,13 @@ fs.writeFileSync(settingsPath, JSON.stringify({
 }));
 NODE
 
+# The view toolbar needs a valid commit history for Show changes.
+git -C "$workspace" init -q
+git -C "$workspace" add Cargo.toml src
+GIT_AUTHOR_NAME="Moonbase 2090" GIT_AUTHOR_EMAIL="322824348+mb2090@users.noreply.github.com" \
+GIT_COMMITTER_NAME="Moonbase 2090" GIT_COMMITTER_EMAIL="322824348+mb2090@users.noreply.github.com" \
+  git -C "$workspace" -c commit.gpgsign=false commit -qm "Create capture fixture"
+
 XDG_CONFIG_HOME="$config_home" EDITOR_LOG_PATH="$editor_log" xvfb-run -a --server-args='-screen 0 1440x900x24' \
   bash -e -u -o pipefail -c '
     controls_helper="$1"
