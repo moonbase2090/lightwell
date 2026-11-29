@@ -1,0 +1,18 @@
+{
+  "expected_version": "0.1.36",
+  "changed_files": [
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "README.md",
+    "crates/lightwell-app/tauri.conf.json",
+    "package-lock.json",
+    "package.json",
+    "packaging/arch/PKGBUILD"
+  ],
+  "all_three_workspace_crates_match": true,
+  "npm_private_preserved": true,
+  "third_party_cargo_packages_unchanged": true,
+  "npm_lock_only_root_versions_changed": true,
+  "other_files_only_version_changes": true
+}

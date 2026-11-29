@@ -1,0 +1,87 @@
+{
+  "base_head": "165b59a2065f19290caa9a28b098efefcfeffd7e",
+  "head": "66ea9467839f5c3b2cb1267d5bcbc761f58811d1",
+  "base_gates": [
+    {
+      "id": "types",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "tests",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "lint",
+      "pass": false,
+      "enforced": false,
+      "reason": "eslint is not configured"
+    },
+    {
+      "id": "a11y",
+      "pass": false,
+      "enforced": false,
+      "reason": "7 accessibility findings (advisory; does not fail the process)"
+    },
+    {
+      "id": "sca",
+      "pass": false,
+      "enforced": false,
+      "reason": "not provided by this pack"
+    },
+    {
+      "id": "crap",
+      "pass": false,
+      "enforced": true,
+      "reason": "53 functions over threshold; 7 functions at or above CC 15 with no coverage; some functions have no coverage record and were not scored"
+    },
+    {
+      "id": "secrets",
+      "pass": true,
+      "enforced": true
+    }
+  ],
+  "head_gates": [
+    {
+      "id": "types",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "tests",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "lint",
+      "pass": false,
+      "enforced": false,
+      "reason": "eslint is not configured"
+    },
+    {
+      "id": "a11y",
+      "pass": false,
+      "enforced": false,
+      "reason": "7 accessibility findings (advisory; does not fail the process)"
+    },
+    {
+      "id": "sca",
+      "pass": false,
+      "enforced": false,
+      "reason": "not provided by this pack"
+    },
+    {
+      "id": "crap",
+      "pass": false,
+      "enforced": true,
+      "reason": "53 functions over threshold; 7 functions at or above CC 15 with no coverage; some functions have no coverage record and were not scored"
+    },
+    {
+      "id": "secrets",
+      "pass": true,
+      "enforced": true
+    }
+  ],
+  "new_findings": []
+}

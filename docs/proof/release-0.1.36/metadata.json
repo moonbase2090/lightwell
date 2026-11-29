@@ -1,0 +1,18 @@
+{
+  "head": "66ea9467839f5c3b2cb1267d5bcbc761f58811d1",
+  "tree": "59886feed92ada2c6772e2596b38301e978743bb",
+  "base": "165b59a2065f19290caa9a28b098efefcfeffd7e",
+  "version": "0.1.36",
+  "host_sdk": "macOS26.5",
+  "deployment_target": "11.0",
+  "workspace_versions": {
+    "lightwell-app": "0.1.36",
+    "lightwell-core": "0.1.36",
+    "lightwell-cli": "0.1.36"
+  },
+  "pre_tag_gates": [
+    "Windows native launch/folder-open/update validation pending",
+    "Owner must confirm dependency-alert status; integration read was denied"
+  ],
+  "publication": "No tag or release created."
+}

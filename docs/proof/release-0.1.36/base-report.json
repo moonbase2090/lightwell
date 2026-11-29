@@ -1,0 +1,1772 @@
+{
+  "version": "0.1",
+  "id": "0707ef1c-8fb3-4d19-9fb7-90ae2bc9430a",
+  "repo": ".",
+  "pack": "node",
+  "test_selection": "full-suite",
+  "git": {
+    "head": "165b59a2065f19290caa9a28b098efefcfeffd7e",
+    "dirty": false
+  },
+  "scope": {
+    "mode": "tree",
+    "paths": []
+  },
+  "verdict": "fail",
+  "engines_run": [
+    "compile",
+    "tests",
+    "coverage",
+    "crap",
+    "secrets"
+  ],
+  "engines_skipped": [
+    "complexity",
+    "lint",
+    "mutation",
+    "llm"
+  ],
+  "scores": {
+    "correctness": 0.95,
+    "efficiency": 1.0,
+    "maintainability": 0.0,
+    "security": 0.99,
+    "a11y": 0.6499999999999997
+  },
+  "gates": [
+    {
+      "id": "types",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "tests",
+      "pass": true,
+      "enforced": true
+    },
+    {
+      "id": "lint",
+      "pass": false,
+      "enforced": false,
+      "reason": "eslint is not configured"
+    },
+    {
+      "id": "a11y",
+      "pass": false,
+      "enforced": false,
+      "reason": "7 accessibility findings (advisory; does not fail the process)"
+    },
+    {
+      "id": "sca",
+      "pass": false,
+      "enforced": false,
+      "reason": "not provided by this pack"
+    },
+    {
+      "id": "crap",
+      "pass": false,
+      "enforced": true,
+      "reason": "53 functions over threshold; 7 functions at or above CC 15 with no coverage; some functions have no coverage record and were not scored"
+    },
+    {
+      "id": "secrets",
+      "pass": true,
+      "enforced": true
+    }
+  ],
+  "metrics": {
+    "loc_changed": 0,
+    "files_changed": 0,
+    "coverage_changed": 0.0,
+    "crap_max": 181902.0,
+    "crap_over_threshold": 53,
+    "hallucinated_imports": 0,
+    "undeclared_dependencies": 0
+  },
+  "crap": {
+    "threshold": 30,
+    "worst": [
+      {
+        "symbol": "App",
+        "file": "src/App.tsx",
+        "cc": 426,
+        "coverage": 0.0,
+        "crap": 181902.0
+      },
+      {
+        "symbol": "gotoIpc",
+        "file": "e2e/helpers.ts",
+        "cc": 74,
+        "coverage": 0.0,
+        "crap": 5550.0
+      },
+      {
+        "symbol": "AtlasView",
+        "file": "src/viewer/AtlasView.tsx",
+        "cc": 56,
+        "coverage": 0.0028169014084507044,
+        "crap": 3165.573173308448
+      },
+      {
+        "symbol": "ProjectNotesDialog",
+        "file": "src/ProjectNotesDialog.tsx",
+        "cc": 118,
+        "coverage": 0.436399217221135,
+        "crap": 2610.7503016705086
+      },
+      {
+        "symbol": "DetailsPanel",
+        "file": "src/App.tsx",
+        "cc": 27,
+        "coverage": 0.0,
+        "crap": 756.0
+      },
+      {
+        "symbol": "findDifferences",
+        "file": "scripts/check-rust-map-parity.mjs",
+        "cc": 22,
+        "coverage": 0.0,
+        "crap": 506.0
+      },
+      {
+        "symbol": "FileExplorer",
+        "file": "src/FileExplorer.tsx",
+        "cc": 22,
+        "coverage": 0.0,
+        "crap": 506.0
+      },
+      {
+        "symbol": "maskCsharp",
+        "file": "src/extract/dotnet-modules.ts",
+        "cc": 331,
+        "coverage": 0.8839779005524862,
+        "crap": 502.11108579615893
+      },
+      {
+        "symbol": "captureMap",
+        "file": "scripts/verify/dependency-chart-proof.mjs",
+        "cc": 20,
+        "coverage": 0.0,
+        "crap": 420.0
+      },
+      {
+        "symbol": "LanguagePacksSettings",
+        "file": "src/LanguagePacksSettings.tsx",
+        "cc": 19,
+        "coverage": 0.007692307692307693,
+        "crap": 371.7331492944925
+      }
+    ]
+  },
+  "mutation": {
+    "status": "skipped",
+    "score": null,
+    "killed": 0,
+    "survived": 0,
+    "timeout": 0,
+    "unviable": 0
+  },
+  "findings": [
+    {
+      "id": "coverage:missing",
+      "fingerprint": "7f7dd2b66e8ab81f1be80667399bb3e0f778aabde784b4d6c6792b7bc020c035",
+      "rule": "coverage.missing",
+      "engine": "coverage",
+      "severity": "warning",
+      "file": ".",
+      "span": null,
+      "symbol": null,
+      "message": "coverage was not measured (coverage data is missing for 1 analyzed function(s))",
+      "evidence": {},
+      "suggested_action": "Install c8 (`npm i -D c8`) or nyc (`npm i -D nyc`), then re-run `sc analyze`",
+      "disposition": "ask"
+    },
+    {
+      "id": "lint:unavailable",
+      "fingerprint": "bcac0cb657e29387948cffca60a5cf1a1de561f5db0ea700dbc8448cdabf14fb",
+      "rule": "engine.unavailable",
+      "engine": "lint",
+      "severity": "warning",
+      "file": ".",
+      "span": null,
+      "symbol": null,
+      "message": "eslint is not configured",
+      "evidence": {},
+      "suggested_action": "Install the tool and re-run, or run `sc doctor` to list every missing tool",
+      "disposition": "ask"
+    },
+    {
+      "id": "sca:unavailable",
+      "fingerprint": "45f36ababa7d78231c9c8017583fbca08c46f7b5504e6311c8ec314b54c37864",
+      "rule": "engine.unavailable",
+      "engine": "sca",
+      "severity": "warning",
+      "file": ".",
+      "span": null,
+      "symbol": null,
+      "message": "dependency check is not implemented for this pack",
+      "evidence": {},
+      "suggested_action": "Install the required toolchain and re-run",
+      "disposition": "ask"
+    },
+    {
+      "id": "complexity:e2e/helpers.ts:gotoIpc",
+      "fingerprint": "924b6ef0e09027584261a50e05532c1397e00b54b79537ed8e29d6468fe0eb7f",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "e2e/helpers.ts",
+      "span": {
+        "start_line": 73,
+        "start_col": 1,
+        "end_line": 346,
+        "end_col": 1
+      },
+      "symbol": "gotoIpc",
+      "message": "CC 74 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 74,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:e2e/helpers.ts:gotoIpc",
+      "fingerprint": "312f1904a4e407324317f0ed078e519aa1ce68abfc7c658e7aa451ac9d6e79d6",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "e2e/helpers.ts",
+      "span": {
+        "start_line": 73,
+        "start_col": 1,
+        "end_line": 346,
+        "end_col": 1
+      },
+      "symbol": "gotoIpc",
+      "message": "CRAP 5550 (CC=74, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 74,
+        "coverage": 0.0,
+        "crap": 5550.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "complexity:scripts/check-rust-map-parity.mjs:findDifferences",
+      "fingerprint": "8d2fc7fdd667a59d77ba7ec8b42e8f34118966a6ddcd9aee8e6c854ad7e22705",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "scripts/check-rust-map-parity.mjs",
+      "span": {
+        "start_line": 41,
+        "start_col": 1,
+        "end_line": 86,
+        "end_col": 1
+      },
+      "symbol": "findDifferences",
+      "message": "CC 22 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 22,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:scripts/check-rust-map-parity.mjs:findDifferences",
+      "fingerprint": "aad35b7949c496d0979de02c87f1e8b348d1929cb2bdaba5283f57f5a1263c70",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "scripts/check-rust-map-parity.mjs",
+      "span": {
+        "start_line": 41,
+        "start_col": 1,
+        "end_line": 86,
+        "end_col": 1
+      },
+      "symbol": "findDifferences",
+      "message": "CRAP 506 (CC=22, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 22,
+        "coverage": 0.0,
+        "crap": 506.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:scripts/seed-annotations.mjs:moduleDescription",
+      "fingerprint": "399780606c908f6b23ad707e8ce8388649a5964599f99879320e67492aab83e3",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "scripts/seed-annotations.mjs",
+      "span": {
+        "start_line": 72,
+        "start_col": 1,
+        "end_line": 101,
+        "end_col": 1
+      },
+      "symbol": "moduleDescription",
+      "message": "CRAP 90 (CC=9, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 9,
+        "coverage": 0.0,
+        "crap": 90.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:scripts/seed-annotations.mjs:resolveMember",
+      "fingerprint": "cdfa900d0337b82a99b449e438027b9fb16670ea47e910d11ad5c3a4605ed190",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "scripts/seed-annotations.mjs",
+      "span": {
+        "start_line": 166,
+        "start_col": 1,
+        "end_line": 182,
+        "end_col": 1
+      },
+      "symbol": "resolveMember",
+      "message": "CRAP 132 (CC=11, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 11,
+        "coverage": 0.0,
+        "crap": 132.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:scripts/verify/breadcrumb-layout-proof.mjs:async",
+      "fingerprint": "7acd135937d588aa393fb244e336588e042066030da9402ddf7b0cebb7c4066a",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "scripts/verify/breadcrumb-layout-proof.mjs",
+      "span": {
+        "start_line": 61,
+        "start_col": 1,
+        "end_line": 74,
+        "end_col": 1
+      },
+      "symbol": "async",
+      "message": "CRAP 110 (CC=10, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 10,
+        "coverage": 0.0,
+        "crap": 110.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:scripts/verify/dependency-chart-proof.mjs:rootChildrenForDetail",
+      "fingerprint": "e30789d6a0f0a1dd212a2306c39a5b8e676093e36bfd7b4a042a3836d741194f",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "scripts/verify/dependency-chart-proof.mjs",
+      "span": {
+        "start_line": 118,
+        "start_col": 1,
+        "end_line": 143,
+        "end_col": 1
+      },
+      "symbol": "rootChildrenForDetail",
+      "message": "CRAP 90 (CC=9, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 9,
+        "coverage": 0.0,
+        "crap": 90.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "complexity:scripts/verify/dependency-chart-proof.mjs:captureMap",
+      "fingerprint": "56c0e228e1f0db611acd76464a54eb7c5afc933829b9049381462c9acaf334f3",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "scripts/verify/dependency-chart-proof.mjs",
+      "span": {
+        "start_line": 171,
+        "start_col": 1,
+        "end_line": 260,
+        "end_col": 1
+      },
+      "symbol": "captureMap",
+      "message": "CC 20 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 20,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:scripts/verify/dependency-chart-proof.mjs:captureMap",
+      "fingerprint": "96624ddb9ed37539ec814d42378444f7b80ec77bd757097b7635eb3a8b021929",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "scripts/verify/dependency-chart-proof.mjs",
+      "span": {
+        "start_line": 171,
+        "start_col": 1,
+        "end_line": 260,
+        "end_col": 1
+      },
+      "symbol": "captureMap",
+      "message": "CRAP 420 (CC=20, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 20,
+        "coverage": 0.0,
+        "crap": 420.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:describeError",
+      "fingerprint": "ab875039c94653ea54b3a7bfc2df10cfb92e90050d972d9accb052f0113ac2ce",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 195,
+        "start_col": 1,
+        "end_line": 201,
+        "end_col": 1
+      },
+      "symbol": "describeError",
+      "message": "CRAP 110 (CC=10, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 10,
+        "coverage": 0.0,
+        "crap": 110.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:pathLabel",
+      "fingerprint": "1a0dab25432c465d313eb97c6c711c46ec0f00c767e500e2af64b8e5401081cc",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 203,
+        "start_col": 1,
+        "end_line": 215,
+        "end_col": 1
+      },
+      "symbol": "pathLabel",
+      "message": "CRAP 42 (CC=6, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 6,
+        "coverage": 0.0,
+        "crap": 42.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:kindLabel",
+      "fingerprint": "b96d3fe5fab129f3251a869bcccba39982cca291a848cdceab7581d42dbe1b12",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 217,
+        "start_col": 1,
+        "end_line": 229,
+        "end_col": 1
+      },
+      "symbol": "kindLabel",
+      "message": "CRAP 42 (CC=6, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 6,
+        "coverage": 0.0,
+        "crap": 42.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:MapSourceState",
+      "fingerprint": "cfd47d554f51e548475d9b48dbb78983eb54423aaa6e0c8056e6922a9986e695",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 296,
+        "start_col": 1,
+        "end_line": 339,
+        "end_col": 1
+      },
+      "symbol": "MapSourceState",
+      "message": "CRAP 42 (CC=6, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 6,
+        "coverage": 0.0,
+        "crap": 42.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "complexity:src/App.tsx:DetailsPanel",
+      "fingerprint": "9c6f02cf8fcc17b9bcfa979528a4f1b9c19e8062e04ce0b0757594a6f007b359",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 389,
+        "start_col": 1,
+        "end_line": 524,
+        "end_col": 1
+      },
+      "symbol": "DetailsPanel",
+      "message": "CC 27 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 27,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:DetailsPanel",
+      "fingerprint": "be65ac343377b73ee72d47bae9d0d9ae191a2ada0a64d74709e7eab8589421eb",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 389,
+        "start_col": 1,
+        "end_line": 524,
+        "end_col": 1
+      },
+      "symbol": "DetailsPanel",
+      "message": "CRAP 756 (CC=27, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 27,
+        "coverage": 0.0,
+        "crap": 756.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:FitOnScopeChange",
+      "fingerprint": "d22ec9438f63422f53c461f2e76d5ef61c2ddd805073be4f2096dd181b476b85",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 658,
+        "start_col": 1,
+        "end_line": 732,
+        "end_col": 1
+      },
+      "symbol": "FitOnScopeChange",
+      "message": "CRAP 110 (CC=10, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 10,
+        "coverage": 0.0,
+        "crap": 110.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "complexity:src/App.tsx:App",
+      "fingerprint": "e3c24b676c1893a57d60be9224b94c56ec7021223f9dac51894ff73f42c6f7cb",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 764,
+        "start_col": 1,
+        "end_line": 2777,
+        "end_col": 1
+      },
+      "symbol": "App",
+      "message": "CC 426 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 426,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/App.tsx:App",
+      "fingerprint": "792195bd98d79c56c6fdfa4b5b93e9756469439055b471e08799df843c9a4748",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 764,
+        "start_col": 1,
+        "end_line": 2777,
+        "end_col": 1
+      },
+      "symbol": "App",
+      "message": "CRAP 181902 (CC=426, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 426,
+        "coverage": 0.0,
+        "crap": 181902.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "a11y:src/App.tsx:2651:label",
+      "fingerprint": "4c0c19fbff6a6411648a2f28724968cb083ff49b350d84da36aed0d360fde998",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/App.tsx",
+      "span": {
+        "start_line": 2651,
+        "start_col": 1,
+        "end_line": 2651,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    },
+    {
+      "id": "crap:src/CommitRangePicker.tsx:CustomRange",
+      "fingerprint": "54fdc806e19eba4e78b4c94e8dd27729f2f1b02959a5564a5e4898583415b7a8",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/CommitRangePicker.tsx",
+      "span": {
+        "start_line": 11,
+        "start_col": 1,
+        "end_line": 51,
+        "end_col": 1
+      },
+      "symbol": "CustomRange",
+      "message": "CRAP 90 (CC=9, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 9,
+        "coverage": 0.0,
+        "crap": 90.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/CommitRangePicker.tsx:CommitRangePicker",
+      "fingerprint": "bc1a95ee61aeabc46d5bb00ac3edd8a56c2e51969b8f498ec368cad03af45c81",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/CommitRangePicker.tsx",
+      "span": {
+        "start_line": 53,
+        "start_col": 1,
+        "end_line": 106,
+        "end_col": 1
+      },
+      "symbol": "CommitRangePicker",
+      "message": "CRAP 37.4 (CC=20, cov=65%) exceeds threshold 30",
+      "evidence": {
+        "cc": 20,
+        "coverage": 0.6481481481481481,
+        "crap": 37.4236650917035
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/EditorSettingsPanel.tsx:EditorSettingsPanel",
+      "fingerprint": "b136cb9392eb1a94f15df73595c02d9f141c0240f4fa8a479e23938c9eb7d6be",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/EditorSettingsPanel.tsx",
+      "span": {
+        "start_line": 180,
+        "start_col": 1,
+        "end_line": 477,
+        "end_col": 1
+      },
+      "symbol": "EditorSettingsPanel",
+      "message": "CRAP 57.1 (CC=37, cov=76%) exceeds threshold 30",
+      "evidence": {
+        "cc": 37,
+        "coverage": 0.7550335570469798,
+        "crap": 57.12441368503566
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "a11y:src/EditorSettingsPanel.tsx:321:label",
+      "fingerprint": "0f87aa76f7d1beb20543673bcddf6ae8f8f19460d6f29f4553ccfd640de8a3ad",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/EditorSettingsPanel.tsx",
+      "span": {
+        "start_line": 321,
+        "start_col": 1,
+        "end_line": 321,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    },
+    {
+      "id": "a11y:src/EditorSettingsPanel.tsx:358:label",
+      "fingerprint": "0f87aa76f7d1beb20543673bcddf6ae8f8f19460d6f29f4553ccfd640de8a3ad",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/EditorSettingsPanel.tsx",
+      "span": {
+        "start_line": 358,
+        "start_col": 1,
+        "end_line": 358,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    },
+    {
+      "id": "a11y:src/EditorSettingsPanel.tsx:377:label",
+      "fingerprint": "0f87aa76f7d1beb20543673bcddf6ae8f8f19460d6f29f4553ccfd640de8a3ad",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/EditorSettingsPanel.tsx",
+      "span": {
+        "start_line": 377,
+        "start_col": 1,
+        "end_line": 377,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    },
+    {
+      "id": "a11y:src/EditorSettingsPanel.tsx:410:label",
+      "fingerprint": "0f87aa76f7d1beb20543673bcddf6ae8f8f19460d6f29f4553ccfd640de8a3ad",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/EditorSettingsPanel.tsx",
+      "span": {
+        "start_line": 410,
+        "start_col": 1,
+        "end_line": 410,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    },
+    {
+      "id": "a11y:src/EditorSettingsPanel.tsx:433:label",
+      "fingerprint": "0f87aa76f7d1beb20543673bcddf6ae8f8f19460d6f29f4553ccfd640de8a3ad",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/EditorSettingsPanel.tsx",
+      "span": {
+        "start_line": 433,
+        "start_col": 1,
+        "end_line": 433,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    },
+    {
+      "id": "complexity:src/FileExplorer.tsx:FileExplorer",
+      "fingerprint": "d0aedede52ec8d6fa3d0ae01319fa1042b8fbcc64d0be2777878903281f9117e",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "src/FileExplorer.tsx",
+      "span": {
+        "start_line": 40,
+        "start_col": 1,
+        "end_line": 270,
+        "end_col": 1
+      },
+      "symbol": "FileExplorer",
+      "message": "CC 22 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 22,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/FileExplorer.tsx:FileExplorer",
+      "fingerprint": "2a671931e5e7bc12465506723572834e7605d6ab02bfe038725cc8a9cb9fabe7",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/FileExplorer.tsx",
+      "span": {
+        "start_line": 40,
+        "start_col": 1,
+        "end_line": 270,
+        "end_col": 1
+      },
+      "symbol": "FileExplorer",
+      "message": "CRAP 506 (CC=22, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 22,
+        "coverage": 0.0,
+        "crap": 506.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/LanguagePacksSettings.tsx:LanguagePacksSettings",
+      "fingerprint": "42e7a586431e79ea005f2fe0e0de3f1a099b3a217c0fe902c3238811b24de9dc",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/LanguagePacksSettings.tsx",
+      "span": {
+        "start_line": 134,
+        "start_col": 1,
+        "end_line": 263,
+        "end_col": 1
+      },
+      "symbol": "LanguagePacksSettings",
+      "message": "CRAP 371.7 (CC=19, cov=1%) exceeds threshold 30",
+      "evidence": {
+        "cc": 19,
+        "coverage": 0.007692307692307693,
+        "crap": 371.7331492944925
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/NotesGitPanel.tsx:statusText",
+      "fingerprint": "b2290ae6d598715f122d83efc8d5d0a6eaf86db24e4d0973cc1d8ef7bfddd658",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/NotesGitPanel.tsx",
+      "span": {
+        "start_line": 4,
+        "start_col": 1,
+        "end_line": 13,
+        "end_col": 1
+      },
+      "symbol": "statusText",
+      "message": "CRAP 56 (CC=7, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 7,
+        "coverage": 0.0,
+        "crap": 56.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/NotesGitPanel.tsx:NotesGitPanel",
+      "fingerprint": "e981d9d47f86797a48553f7dfc5b4355f87763008e47d7cdff0373bec0df175c",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/NotesGitPanel.tsx",
+      "span": {
+        "start_line": 21,
+        "start_col": 1,
+        "end_line": 77,
+        "end_col": 1
+      },
+      "symbol": "NotesGitPanel",
+      "message": "CRAP 258.8 (CC=16, cov=2%) exceeds threshold 30",
+      "evidence": {
+        "cc": 16,
+        "coverage": 0.017543859649122806,
+        "crap": 258.7613138725545
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/ProjectNotesDialog.tsx:noteErrorMessage",
+      "fingerprint": "ce7b2d46696dd3168cd1cc2fa1bfd52c496b3fca44a0c4ff13ffd7eabf92d1a1",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/ProjectNotesDialog.tsx",
+      "span": {
+        "start_line": 52,
+        "start_col": 1,
+        "end_line": 58,
+        "end_col": 1
+      },
+      "symbol": "noteErrorMessage",
+      "message": "CRAP 110 (CC=10, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 10,
+        "coverage": 0.0,
+        "crap": 110.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/ProjectNotesDialog.tsx:ProjectNotesDialog",
+      "fingerprint": "63c903bc75707a0b65e3f7d522a006b3a623ed4aefa63afeb27da270e446a3ef",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/ProjectNotesDialog.tsx",
+      "span": {
+        "start_line": 68,
+        "start_col": 1,
+        "end_line": 578,
+        "end_col": 1
+      },
+      "symbol": "ProjectNotesDialog",
+      "message": "CRAP 2610.8 (CC=118, cov=44%) exceeds threshold 30",
+      "evidence": {
+        "cc": 118,
+        "coverage": 0.436399217221135,
+        "crap": 2610.7503016705086
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/SourceCodeEditor.tsx:monacoKeybinding",
+      "fingerprint": "1071357a9c557be1dd88849489c51bd5c344dde32176d11e3d3ff612bd7f3464",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/SourceCodeEditor.tsx",
+      "span": {
+        "start_line": 125,
+        "start_col": 1,
+        "end_line": 138,
+        "end_col": 1
+      },
+      "symbol": "monacoKeybinding",
+      "message": "CRAP 56 (CC=7, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 7,
+        "coverage": 0.0,
+        "crap": 56.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/SourceCodeEditor.tsx:SourceCodeEditor",
+      "fingerprint": "b9aeb22858d3c4e7e93a8f06f7e5460777b4daac18210bc26a47871d4b2691ee",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/SourceCodeEditor.tsx",
+      "span": {
+        "start_line": 140,
+        "start_col": 1,
+        "end_line": 250,
+        "end_col": 1
+      },
+      "symbol": "SourceCodeEditor",
+      "message": "CRAP 110 (CC=10, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 10,
+        "coverage": 0.0,
+        "crap": 110.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/SourceInspectorPanel.tsx:SourceInspectorPanel",
+      "fingerprint": "018deaae40967428364366bdf89bfc7280a8e85e435d7aa3b651f170d15f1d20",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/SourceInspectorPanel.tsx",
+      "span": {
+        "start_line": 22,
+        "start_col": 1,
+        "end_line": 174,
+        "end_col": 1
+      },
+      "symbol": "SourceInspectorPanel",
+      "message": "CRAP 37.4 (CC=29, cov=78%) exceeds threshold 30",
+      "evidence": {
+        "cc": 29,
+        "coverage": 0.7843137254901961,
+        "crap": 37.438466351554084
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/Splitter.tsx:Splitter",
+      "fingerprint": "90ed89e52bded5093ac5ec856ba8af65f49b99d04b9ef5e02a1aa894ebd3fc01",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/Splitter.tsx",
+      "span": {
+        "start_line": 23,
+        "start_col": 1,
+        "end_line": 164,
+        "end_col": 1
+      },
+      "symbol": "Splitter",
+      "message": "CRAP 132 (CC=11, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 11,
+        "coverage": 0.0,
+        "crap": 132.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/cli.ts:run",
+      "fingerprint": "743af0d024308df5374371c3672e23140236227d60167ca8a21ecbc6cba070d7",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/cli.ts",
+      "span": {
+        "start_line": 19,
+        "start_col": 1,
+        "end_line": 36,
+        "end_col": 1
+      },
+      "symbol": "run",
+      "message": "CRAP 72 (CC=8, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 8,
+        "coverage": 0.0,
+        "crap": 72.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/config-infra.ts:moduleSourcePath",
+      "fingerprint": "0ac6bcb98ac61d4e0117c20cb8e8e4748cd6a58404beb7bff4e33bc304fdaeaf",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/config-infra.ts",
+      "span": {
+        "start_line": 279,
+        "start_col": 1,
+        "end_line": 498,
+        "end_col": 1
+      },
+      "symbol": "moduleSourcePath",
+      "message": "CRAP 68.0 (CC=68, cov=99%) exceeds threshold 30",
+      "evidence": {
+        "cc": 68,
+        "coverage": 0.990909090909091,
+        "crap": 68.00347407963937
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/cpp-modules.ts:stripCppComments",
+      "fingerprint": "7615a8465cc93176284e4383688bea1f3d65b9ae990a57c97d86dd615a67a6e9",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/cpp-modules.ts",
+      "span": {
+        "start_line": 516,
+        "start_col": 1,
+        "end_line": 579,
+        "end_col": 1
+      },
+      "symbol": "stripCppComments",
+      "message": "CRAP 83.1 (CC=25, cov=55%) exceeds threshold 30",
+      "evidence": {
+        "cc": 25,
+        "coverage": 0.546875,
+        "crap": 83.14790725708008
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/cpp-modules.ts:parseSymbols",
+      "fingerprint": "217571ca289ffbf2ab85003dfa0f153741dd787d90ff55b405238341dee4e2a6",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/cpp-modules.ts",
+      "span": {
+        "start_line": 612,
+        "start_col": 1,
+        "end_line": 781,
+        "end_col": 1
+      },
+      "symbol": "parseSymbols",
+      "message": "CRAP 47.1 (CC=47, cov=97%) exceeds threshold 30",
+      "evidence": {
+        "cc": 47,
+        "coverage": 0.9705882352941176,
+        "crap": 47.05620293099939
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/dotnet-modules.ts:dotnetFactBlocks",
+      "fingerprint": "2ccafffc49d454a5333397e69e3e34471995dfe862610e81b976e7a53b3fa197",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/dotnet-modules.ts",
+      "span": {
+        "start_line": 146,
+        "start_col": 1,
+        "end_line": 378,
+        "end_col": 1
+      },
+      "symbol": "dotnetFactBlocks",
+      "message": "CRAP 38.0 (CC=38, cov=100%) exceeds threshold 30",
+      "evidence": {
+        "cc": 38,
+        "coverage": 0.9957081545064378,
+        "crap": 38.00011415618068
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/dotnet-modules.ts:maskCsharp",
+      "fingerprint": "e938d58925d41ab7cc9f26d86cff60a31c8f9445c322d328c5b973a52e8b804f",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/dotnet-modules.ts",
+      "span": {
+        "start_line": 513,
+        "start_col": 1,
+        "end_line": 1598,
+        "end_col": 1
+      },
+      "symbol": "maskCsharp",
+      "message": "CRAP 502.1 (CC=331, cov=88%) exceeds threshold 30",
+      "evidence": {
+        "cc": 331,
+        "coverage": 0.8839779005524862,
+        "crap": 502.11108579615893
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/go-modules.ts:stripGoComments",
+      "fingerprint": "bbf943f30a5e497eb1b9e2aafbe435b43b6b20284e72fba319b764e74562b349",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/go-modules.ts",
+      "span": {
+        "start_line": 304,
+        "start_col": 1,
+        "end_line": 368,
+        "end_col": 1
+      },
+      "symbol": "stripGoComments",
+      "message": "CRAP 59.3 (CC=27, cov=65%) exceeds threshold 30",
+      "evidence": {
+        "cc": 27,
+        "coverage": 0.6461538461538462,
+        "crap": 59.297653163404625
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/jvm-modules.ts:stripJvmComments",
+      "fingerprint": "1bb731e161ccb20cd5aeae573d411b1237847081fc4208d1f7afad0d773730ae",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/jvm-modules.ts",
+      "span": {
+        "start_line": 899,
+        "start_col": 1,
+        "end_line": 960,
+        "end_col": 1
+      },
+      "symbol": "stripJvmComments",
+      "message": "CRAP 42.5 (CC=26, cov=71%) exceeds threshold 30",
+      "evidence": {
+        "cc": 26,
+        "coverage": 0.7096774193548387,
+        "crap": 42.542042898862064
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/php-modules.ts:stripPhpCommentsAndStrings",
+      "fingerprint": "4c7ab8bffda80aae24700f8560709e138009d9ee9321a84856229b0c0a0600b0",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/php-modules.ts",
+      "span": {
+        "start_line": 336,
+        "start_col": 1,
+        "end_line": 395,
+        "end_col": 1
+      },
+      "symbol": "stripPhpCommentsAndStrings",
+      "message": "CRAP 34.9 (CC=24, cov=73%) exceeds threshold 30",
+      "evidence": {
+        "cc": 24,
+        "coverage": 0.7333333333333333,
+        "crap": 34.92266666666667
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "complexity:src/extract/php-modules.ts:skipPhpHeredoc",
+      "fingerprint": "15543eef46866d384ff490f2af35bca62832d46d2782ff92b088f60116c52016",
+      "rule": "complexity.untested",
+      "engine": "complexity",
+      "severity": "error",
+      "file": "src/extract/php-modules.ts",
+      "span": {
+        "start_line": 397,
+        "start_col": 1,
+        "end_line": 423,
+        "end_col": 1
+      },
+      "symbol": "skipPhpHeredoc",
+      "message": "CC 16 with 0% coverage meets new_fn_untested_cc 15",
+      "evidence": {
+        "cc": 16,
+        "coverage": 0.0,
+        "new_fn_untested_cc": 15
+      },
+      "suggested_action": "Add tests covering this function or split it",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/php-modules.ts:skipPhpHeredoc",
+      "fingerprint": "ba45e8ae99aab834cc706cf73efc589aad5f2dd74f14f049d2c337628c03e94d",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/php-modules.ts",
+      "span": {
+        "start_line": 397,
+        "start_col": 1,
+        "end_line": 423,
+        "end_col": 1
+      },
+      "symbol": "skipPhpHeredoc",
+      "message": "CRAP 272 (CC=16, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 16,
+        "coverage": 0.0,
+        "crap": 272.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/php-modules.ts:parseNamespaceLine",
+      "fingerprint": "8f3a5418b642037813cb499f186a666dbf7e6f58a94cad76bdd6da584903cdb0",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/php-modules.ts",
+      "span": {
+        "start_line": 499,
+        "start_col": 1,
+        "end_line": 686,
+        "end_col": 1
+      },
+      "symbol": "parseNamespaceLine",
+      "message": "CRAP 38.0 (CC=38, cov=98%) exceeds threshold 30",
+      "evidence": {
+        "cc": 38,
+        "coverage": 0.9787234042553191,
+        "crap": 38.01390828621789
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/python-modules.ts:setupPyEntryPoints",
+      "fingerprint": "7d97a4ed44757e1dc15e4150a42a2f0ba9d1652848108c18f1edbd2240301870",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/python-modules.ts",
+      "span": {
+        "start_line": 795,
+        "start_col": 1,
+        "end_line": 939,
+        "end_col": 1
+      },
+      "symbol": "setupPyEntryPoints",
+      "message": "CRAP 51.6 (CC=51, cov=94%) exceeds threshold 30",
+      "evidence": {
+        "cc": 51,
+        "coverage": 0.9379310344827586,
+        "crap": 51.621962032063635
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/ruby-modules.ts:tokenizeRuby",
+      "fingerprint": "50f84b516c0d02201ee0801928030110a836515c07712951480136e0a658a503",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/ruby-modules.ts",
+      "span": {
+        "start_line": 421,
+        "start_col": 1,
+        "end_line": 468,
+        "end_col": 1
+      },
+      "symbol": "tokenizeRuby",
+      "message": "CRAP 37.9 (CC=17, cov=58%) exceeds threshold 30",
+      "evidence": {
+        "cc": 17,
+        "coverage": 0.5833333333333334,
+        "crap": 37.90567129629629
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/ruby-modules.ts:applyRubyLine",
+      "fingerprint": "0adbb23d9c9f13753dd1005bebbc5d0588a887fda6dc33dcc05c309098667334",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/ruby-modules.ts",
+      "span": {
+        "start_line": 470,
+        "start_col": 1,
+        "end_line": 566,
+        "end_col": 1
+      },
+      "symbol": "applyRubyLine",
+      "message": "CRAP 79.5 (CC=34, cov=66%) exceeds threshold 30",
+      "evidence": {
+        "cc": 34,
+        "coverage": 0.6597938144329897,
+        "crap": 79.51813409622066
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/rust-modules.ts:tokenize",
+      "fingerprint": "b8c8ef074dbaa3d4a885845da32486d15cc7ca989c3eadd75facd8cbc5cb6b80",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/rust-modules.ts",
+      "span": {
+        "start_line": 48,
+        "start_col": 1,
+        "end_line": 103,
+        "end_col": 1
+      },
+      "symbol": "tokenize",
+      "message": "CRAP 32.7 (CC=15, cov=57%) exceeds threshold 30",
+      "evidence": {
+        "cc": 15,
+        "coverage": 0.5714285714285714,
+        "crap": 32.71137026239067
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/rust-modules.ts:splitCfgArguments",
+      "fingerprint": "cb86080bfddffa9c9951032c869313bc0a5d574898b089a7987a38368aa195f7",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/rust-modules.ts",
+      "span": {
+        "start_line": 125,
+        "start_col": 1,
+        "end_line": 141,
+        "end_col": 1
+      },
+      "symbol": "splitCfgArguments",
+      "message": "CRAP 56 (CC=7, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 7,
+        "coverage": 0.0,
+        "crap": 56.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/swift-modules.ts:stripSwiftComments",
+      "fingerprint": "a8b0cab2a2fb6d932e3357d85a5c1effc1a81cdb1e6e7a76638f4b676b16b638",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/swift-modules.ts",
+      "span": {
+        "start_line": 377,
+        "start_col": 1,
+        "end_line": 459,
+        "end_col": 1
+      },
+      "symbol": "stripSwiftComments",
+      "message": "CRAP 146.0 (CC=33, cov=53%) exceeds threshold 30",
+      "evidence": {
+        "cc": 33,
+        "coverage": 0.5301204819277109,
+        "crap": 145.97631985337193
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/swift-modules.ts:parseSymbolLine",
+      "fingerprint": "fbb3beabefbd331a161bbb1e9f9f739b0cd1ececa4eba1499f1014f39c3fc2f6",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/swift-modules.ts",
+      "span": {
+        "start_line": 505,
+        "start_col": 1,
+        "end_line": 667,
+        "end_col": 1
+      },
+      "symbol": "parseSymbolLine",
+      "message": "CRAP 46.8 (CC=36, cov=80%) exceeds threshold 30",
+      "evidence": {
+        "cc": 36,
+        "coverage": 0.7975460122699386,
+        "crap": 46.754346074707215
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/extract/web-modules.ts:parseExportSymbol",
+      "fingerprint": "121ea0f8e0f4cc125444e62df1e22fa3c5f29d534179e49825c09ac55fe9954a",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/extract/web-modules.ts",
+      "span": {
+        "start_line": 320,
+        "start_col": 1,
+        "end_line": 693,
+        "end_col": 1
+      },
+      "symbol": "parseExportSymbol",
+      "message": "CRAP 309.0 (CC=163, cov=82%) exceeds threshold 30",
+      "evidence": {
+        "cc": 163,
+        "coverage": 0.8235294117647058,
+        "crap": 309.01323020557714
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/file-tree.ts:explorerBadge",
+      "fingerprint": "a80138c96afde5ec9b08708dde8e53c83707f9aeede457e5dbacb8ae657c80b0",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/file-tree.ts",
+      "span": {
+        "start_line": 208,
+        "start_col": 1,
+        "end_line": 255,
+        "end_col": 1
+      },
+      "symbol": "explorerBadge",
+      "message": "CRAP 40 (CC=40, cov=100%) exceeds threshold 30",
+      "evidence": {
+        "cc": 40,
+        "coverage": 1.0,
+        "crap": 40.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/languages/highlighters/csharp.ts:registerCsharp",
+      "fingerprint": "951f369a96eb51176c619577338b9bfe383dd3c83baccb0007b0ec6f5c01fed0",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/languages/highlighters/csharp.ts",
+      "span": {
+        "start_line": 8,
+        "start_col": 1,
+        "end_line": 58,
+        "end_col": 1
+      },
+      "symbol": "registerCsharp",
+      "message": "CRAP 72 (CC=8, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 8,
+        "coverage": 0.0,
+        "crap": 72.0
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/languages/highlighters/typescript.ts:registerTypeScriptHighlighter",
+      "fingerprint": "4eee8d92f59e82866d6e41350448cd9bcfea31aa2e1dd7350fb5c2bc85f7965d",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/languages/highlighters/typescript.ts",
+      "span": {
+        "start_line": 3,
+        "start_col": 1,
+        "end_line": 62,
+        "end_col": 1
+      },
+      "symbol": "registerTypeScriptHighlighter",
+      "message": "CRAP 86.0 (CC=9, cov=2%) exceeds threshold 30",
+      "evidence": {
+        "cc": 9,
+        "coverage": 0.016666666666666666,
+        "crap": 86.017125
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/map-sources/fixtures.ts:createMemoryNotesSource",
+      "fingerprint": "a226088e9bb638526f18a4ac2a2218bd9f1a480d520d47cd8a1721307f111ec6",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/map-sources/fixtures.ts",
+      "span": {
+        "start_line": 35,
+        "start_col": 1,
+        "end_line": 169,
+        "end_col": 1
+      },
+      "symbol": "createMemoryNotesSource",
+      "message": "CRAP 90.7 (CC=21, cov=46%) exceeds threshold 30",
+      "evidence": {
+        "cc": 21,
+        "coverage": 0.45925925925925926,
+        "crap": 90.72778417924098
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/map-sources/tauri.ts:watchMap",
+      "fingerprint": "98bf2d890f9ec0833646c5d38f2f497fe4a709428a813c776780965c5aa71655",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/map-sources/tauri.ts",
+      "span": {
+        "start_line": 223,
+        "start_col": 1,
+        "end_line": 262,
+        "end_col": 1
+      },
+      "symbol": "watchMap",
+      "message": "CRAP 102.7 (CC=10, cov=3%) exceeds threshold 30",
+      "evidence": {
+        "cc": 10,
+        "coverage": 0.025,
+        "crap": 102.6859375
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/state-chart.ts:guardLabel",
+      "fingerprint": "bef0cd50b90d6e68fef6033541cc0cdbb092cfcb460196e990f281f7abe2d875",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/state-chart.ts",
+      "span": {
+        "start_line": 151,
+        "start_col": 1,
+        "end_line": 944,
+        "end_col": 1
+      },
+      "symbol": "guardLabel",
+      "message": "CRAP 169.2 (CC=152, cov=91%) exceeds threshold 30",
+      "evidence": {
+        "cc": 152,
+        "coverage": 0.9093198992443325,
+        "crap": 169.227535673884
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "crap:src/viewer/AtlasView.tsx:AtlasView",
+      "fingerprint": "c9660bcd1af948ef673f577a2ebacc79d1b4697015fbddd1e9b617044d4f3ba5",
+      "rule": "crap.over_threshold",
+      "engine": "crap",
+      "severity": "error",
+      "file": "src/viewer/AtlasView.tsx",
+      "span": {
+        "start_line": 109,
+        "start_col": 1,
+        "end_line": 463,
+        "end_col": 1
+      },
+      "symbol": "AtlasView",
+      "message": "CRAP 3165.6 (CC=56, cov=0%) exceeds threshold 30",
+      "evidence": {
+        "cc": 56,
+        "coverage": 0.0028169014084507044,
+        "crap": 3165.573173308448
+      },
+      "suggested_action": "Add tests covering branches or split the function",
+      "disposition": "fix"
+    },
+    {
+      "id": "a11y:src/viewer/AtlasView.tsx:296:label",
+      "fingerprint": "de9e407ba97f4f968a17b6bf0e43e29c9d254f3e27c2f28a6ddc3b59412d1256",
+      "rule": "a11y.label",
+      "engine": "a11y",
+      "severity": "warning",
+      "file": "src/viewer/AtlasView.tsx",
+      "span": {
+        "start_line": 296,
+        "start_col": 1,
+        "end_line": 296,
+        "end_col": 2
+      },
+      "symbol": null,
+      "message": "1.3.1 form control has no label",
+      "evidence": {
+        "rule": "label",
+        "sc": "1.3.1"
+      },
+      "suggested_action": "Give the control an accessible name or fix the structure.",
+      "disposition": "ask"
+    }
+  ],
+  "spec": {
+    "path": null,
+    "gaps": []
+  },
+  "fail_on": [
+    "types",
+    "tests",
+    "crap",
+    "secrets",
+    "lint"
+  ],
+  "runs": [
+    {
+      "engine": "compile",
+      "command": "{ mkdir -p .sc && printf '%s\\n' '{\"extends\":\"../tsconfig.json\",\"include\":[\"../crates/lightwell-core/fixtures/typescript-sample/lib.ts\",\"../crates/lightwell-core/fixtures/web-sample/vite.config.ts\",\"../e2e/app.spec.ts\",\"../e2e/atlas.spec.ts\",\"../e2e/commit-range.spec.ts\",\"../e2e/definitions.spec.ts\",\"../e2e/diff.spec.ts\",\"../e2e/edit.spec.ts\",\"../e2e/helpers.ts\",\"../e2e/insp.spec.ts\",\"../e2e/language-packs.spec.ts\",\"../e2e/map.spec.ts\",\"../e2e/modules-large.spec.ts\",\"../e2e/notes.spec.ts\",\"../e2e/set.spec.ts\",\"../e2e/source-files.spec.ts\",\"../e2e/spl.spec.ts\",\"../e2e/src.spec.ts\",\"../e2e/state-chart.spec.ts\",\"../e2e/tree.spec.ts\",\"../playwright.config.ts\",\"../scripts/check-config-infra-parity.ts\",\"../scripts/check-map.ts\",\"../scripts/check-python-parity.ts\",\"../scripts/generate-language-pack-catalog.ts\",\"../src/App.tsx\",\"../src/CommitDiffSummary.tsx\",\"../src/CommitRangePicker.tsx\",\"../src/EditorSettingsPanel.tsx\",\"../src/FileExplorer.tsx\",\"../src/LanguagePacksSettings.tsx\",\"../src/NoteContextMenu.tsx\",\"../src/NotesGitPanel.tsx\",\"../src/ProjectNotesDialog.tsx\",\"../src/SourceCodeEditor.tsx\",\"../src/SourceDiffEditor.tsx\",\"../src/SourceInspectorPanel.tsx\",\"../src/Splitter.tsx\",\"../src/StateChartFeature.tsx\",\"../src/UpdatePrompt.tsx\",\"../src/app-updates.test.ts\",\"../src/app-updates.ts\",\"../src/block-node.test.ts\",\"../src/block-source-files.test.ts\",\"../src/block-source-files.ts\",\"../src/check-release-text.test.ts\",\"../src/ci-workflow.test.ts\",\"../src/cli.ts\",\"../src/commit-diff-summary.test.ts\",\"../src/commit-diff-summary.ts\",\"../src/commit-diff.test.ts\",\"../src/commit-diff.ts\",\"../src/commit-range-picker.test.ts\",\"../src/compound-graph.test.ts\",\"../src/compound-layout-client.test.ts\",\"../src/compound-layout.test.ts\",\"../src/config-infra-highlight.test.ts\",\"../src/config-infra.test.ts\",\"../src/cpp-highlight.test.ts\",\"../src/cpp-modules.test.ts\",\"../src/desktop-updates.ts\",\"../src/docker-platform.test.ts\",\"../src/dotnet-highlight.test.ts\",\"../src/dotnet-modules.test.ts\",\"../src/editor-settings.test.ts\",\"../src/editor.worker.ts\",\"../src/extract/cargo.ts\",\"../src/extract/config-infra.ts\",\"../src/extract/cpp-modules.ts\",\"../src/extract/dotnet-modules.ts\",\"../src/extract/go-modules.ts\",\"../src/extract/jvm-modules.ts\",\"../src/extract/language.ts\",\"../src/extract/php-modules.ts\",\"../src/extract/python-modules.ts\",\"../src/extract/ruby-modules.ts\",\"../src/extract/rust-modules.ts\",\"../src/extract/swift-modules.ts\",\"../src/extract/typescript-modules.ts\",\"../src/extract/web-modules.ts\",\"../src/feature-flags.test.ts\",\"../src/feature-flags.ts\",\"../src/file-tree.test.ts\",\"../src/file-tree.ts\",\"../src/go-highlight.test.ts\",\"../src/go-modules.test.ts\",\"../src/jvm-highlight.test.ts\",\"../src/jvm-modules.test.ts\",\"../src/language-pack-activation.ts\",\"../src/language-pack-catalog.test.ts\",\"../src/language-pack-catalog.ts\",\"../src/language-pack-loader.test.ts\",\"../src/language-pack-settings.test.ts\",\"../src/language-pack-source.ts\",\"../src/language-registry.test.ts\",\"../src/languages/builtin-packs.ts\",\"../src/languages/extract-workspace.ts\",\"../src/languages/highlighters/config-infra.ts\",\"../src/languages/highlighters/cpp.ts\",\"../src/languages/highlighters/csharp.ts\",\"../src/languages/highlighters/go.ts\",\"../src/languages/highlighters/jvm.ts\",\"../src/languages/highlighters/php.ts\",\"../src/languages/highlighters/python.ts\",\"../src/languages/highlighters/ruby.ts\",\"../src/languages/highlighters/rust.ts\",\"../src/languages/highlighters/swift.ts\",\"../src/languages/highlighters/toml.ts\",\"../src/languages/highlighters/typescript.ts\",\"../src/languages/highlighters/web.ts\",\"../src/languages/language-pack.ts\",\"../src/languages/loader.ts\",\"../src/languages/manifest.ts\",\"../src/languages/packs/config-infra.ts\",\"../src/languages/packs/cpp.ts\",\"../src/languages/packs/dotnet.ts\",\"../src/languages/packs/go.ts\",\"../src/languages/packs/jvm.ts\",\"../src/languages/packs/php.ts\",\"../src/languages/packs/python.ts\",\"../src/languages/packs/ruby.ts\",\"../src/languages/packs/rust.ts\",\"../src/languages/packs/swift.ts\",\"../src/languages/packs/toml.ts\",\"../src/languages/packs/web.ts\",\"../src/languages/registry.ts\",\"../src/main.tsx\",\"../src/map-depth.test.ts\",\"../src/map-depth.ts\",\"../src/map-popout.test.ts\",\"../src/map-popout.ts\",\"../src/map-source.test.ts\",\"../src/map-source.ts\",\"../src/map-sources/fixtures.ts\",\"../src/map-sources/tauri-types.ts\",\"../src/map-sources/tauri.ts\",\"../src/model.ts\",\"../src/module-definition.test.ts\",\"../src/module-definition.ts\",\"../src/monaco-worker.d.ts\",\"../src/no-npx.test.ts\",\"../src/note-context-menu.test.ts\",\"../src/notes-reload.test.ts\",\"../src/notes-reload.ts\",\"../src/php-highlight.test.ts\",\"../src/php-modules.test.ts\",\"../src/project-notes-dialog.test.ts\",\"../src/python-highlight.test.ts\",\"../src/python-modules.test.ts\",\"../src/release-links.test.ts\",\"../src/rookrunner-workflow.test.ts\",\"../src/ruby-highlight.test.ts\",\"../src/ruby-modules.test.ts\",\"../src/schema.ts\",\"../src/source-inspector.test.ts\",\"../src/source-target.test.ts\",\"../src/source-target.ts\",\"../src/source-view-preferences.test.ts\",\"../src/source-view-preferences.ts\",\"../src/splitter-layout.test.ts\",\"../src/splitter-layout.ts\",\"../src/state-chart-view.test.ts\",\"../src/state-chart.test.ts\",\"../src/state-chart.ts\",\"../src/swift-highlight.test.ts\",\"../src/swift-modules.test.ts\",\"../src/tauri-map-source.test.ts\",\"../src/tauri-remove-args.test.ts\",\"../src/test-tools.ts\",\"../src/theme.test.ts\",\"../src/theme.ts\",\"../src/tree-select.test.ts\",\"../src/tree-select.ts\",\"../src/type-scale.test.ts\",\"../src/type-scale.ts\",\"../src/ubuntu-26-preview-workflow.test.ts\",\"../src/viewer-layout.test.ts\",\"../src/viewer/AtlasView.tsx\",\"../src/viewer/BlockNode.tsx\",\"../src/viewer/CompoundGraphView.tsx\",\"../src/viewer/atlas-layout.test.ts\",\"../src/viewer/atlas-layout.ts\",\"../src/viewer/atlas-lens.ts\",\"../src/viewer/compound-graph.ts\",\"../src/viewer/compound-layout-client.ts\",\"../src/viewer/compound-layout-worker.ts\",\"../src/viewer/compound-layout.ts\",\"../src/viewer/layout-wrap.test.ts\",\"../src/viewer/layout.ts\"]}' > .sc/tsconfig.sc.json && tsc --noEmit -p .sc/tsconfig.sc.json; _sc_tsc=$?; node --check 'crates/lightwell-core/fixtures/web-sample/next.config.mjs' && node --check 'e2e/generate-captures.mjs' && node --check 'scripts/check-dependency-licenses.mjs' && node --check 'scripts/check-language-pack-parity.mjs' && node --check 'scripts/check-live-refresh.mjs' && node --check 'scripts/check-rust-map-parity.mjs' && node --check 'scripts/ci/capture-map-controls.mjs' && node --check 'scripts/ci/capture-map-controls.test.mjs' && node --check 'scripts/seed-annotations.mjs' && node --check 'scripts/verify/breadcrumb-layout-proof.mjs' && node --check 'scripts/verify/dependency-chart-proof.mjs'; _sc_node=$?; [ \"$_sc_tsc\" -eq 0 ] && [ \"$_sc_node\" -eq 0 ]; }",
+      "exit_code": 0,
+      "duration_ms": 1110
+    },
+    {
+      "engine": "tests",
+      "command": "mkdir -p .sc/coverage && c8 --all --reporter=json --reports-dir=.sc/coverage npm test --silent",
+      "exit_code": 0,
+      "duration_ms": 8104
+    }
+  ]
+}

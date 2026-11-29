@@ -1,0 +1,15 @@
+ok   release-notes-from-tag strips SSH signature block
+ok   binary with minos 11.0 is accepted
+ok   binary with minos 12.0 is refused
+ok   app with LSMinimumSystemVersion 11.0 is accepted
+ok   app with LSMinimumSystemVersion 12.0 is refused
+ok   missing binary is refused
+ok   unsigned app is accepted
+ok   ad-hoc signed app is refused
+ok   missing app is refused
+ok   bundle script installs the CLI beside the desktop binary
+ok   bundled CLI is a separate file from the desktop binary
+ok   bundle script refuses a CLI built for macOS 12
+ok   refused CLI was not copied into the app
+ok   bundle script refuses a missing app
+ok   bundle script refuses a missing CLI

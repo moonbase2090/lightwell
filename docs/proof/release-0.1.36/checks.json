@@ -1,0 +1,8 @@
+{
+  "head": "66ea9467839f5c3b2cb1267d5bcbc761f58811d1",
+  "release_checks": "pass",
+  "cargo_deny": "advisories/bans/licenses/sources pass",
+  "release_text": "pass",
+  "cli_minimum_macos": "11.0",
+  "cli_sha256": "48dc99364d3467bb9676606d4b2af195dc69ed2f132c60e558a64a3abd845381"
+}

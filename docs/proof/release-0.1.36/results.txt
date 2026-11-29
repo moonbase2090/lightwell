@@ -1,0 +1,11 @@
+Release-link and release-text tests:12 passed,0 failed.
+Full frontend/helper suite:412 passed,0 failed.
+Rust workspace tests:246 passed,0 failed,1 existing ignore.
+Frontend production build:PASS.
+advisories ok, bans ok, licenses ok, sources ok
+lightwell 0.1.36
+Built CLI minimum macOS version:11.0
+CLI smoke passed: schema v1,968blocks,1013connections.
+Release-text scan including draft tag notes:PASS.
+Version/packaging invariants:PASS; exactly eight changed files; no third-party lockfile changes.
+Analysis:existing full-tree debt on base and head;zero new finding fingerprints.
