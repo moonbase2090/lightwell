@@ -1,0 +1,25 @@
+normal:
+Located Modules control after 3 attempt(s).
+The built app showed module before, then module after following a Rust source edit.
+
+startup-before:
+Could not locate the Show changes toolbar label.
+
+startup-after:
+Located Modules control after 11 attempt(s).
+The built app showed module before, then module after following a Rust source edit.
+
+startup-never-ready:
+Could not locate the Show changes toolbar label.
+The view controls did not become ready within 60 seconds (29 attempts).
+
+unchanged-source:
+Located Modules control after 2 attempt(s).
+The live map did not show the expected after label during after.
+Unchanged-source negative control failed waiting for after, as expected.
+
+412 frontend/helper tests pass; production build and doctor pass.
+
+Both targeted mutants survive the original6 tests and fail the new8 tests.
+
+Analysis retains existing debt on base and head with zero new finding fingerprints.

@@ -1,0 +1,33 @@
+{
+  "script_head": "cb7941177908c4c1d6d5364f6378c529afd78720",
+  "script_sha256": {
+    "scripts/ci/capture-live-refresh.sh": "dfe355be3ad352ec60eaf8b952e68c38fe3990420df86b25d4969b2ac56f9247",
+    "scripts/ci/capture-map-controls.mjs": "839129b9a9bbb77c2ec3b0fa94e3849ef5ab2dcc2eb2187338959f4e59a2b913",
+    "scripts/ci/capture-map-controls.test.mjs": "eaecc4d694eb15920862b617aba5ac60dc5dc6dea690ea50b8991ee58eb91f14"
+  },
+  "environment": [
+    "Ubuntu 24.04.5 LTS",
+    "aarch64",
+    "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "v18.19.1",
+    "tesseract 5.3.4"
+  ],
+  "gui_sha256": "e1753a5063317d909f83ad83bd9e753f37b17ab379471d4b243a7ec4405740bf",
+  "gui_build_commit": "896af6eacdeb024f0dd9864d877ee7aa838c5038",
+  "application_sources_unchanged_from_gui_build": true,
+  "metadata_delay_seconds": {
+    "before": 20,
+    "after": 20,
+    "never_ready": 90
+  },
+  "screenshots": "Original native window captures, unchanged.",
+  "resource_cleanup": "VM terminated; temporary transfer objects removed.",
+  "image_sha256": {
+    "normal-after.png": "540cc64fb6d8d860b6d295ad446f5c5b9e412b36aaec4abbff742ab66d10095a",
+    "before-controls.png": "ce0a7469a9dfd2051758265800eae08070a2b6e2020e94dc2817b6f7c0897ff7",
+    "slow-start-controls.png": "6520982760969a2f7124b2067855a54b77b9cb6474a3f67cc1af589019e74472",
+    "slow-start-after.png": "b863499b7d2a1e5fa1f647077a3bac2e9b9d399ca6a20b449741ca82528f47e9",
+    "never-ready-controls.png": "ce0a7469a9dfd2051758265800eae08070a2b6e2020e94dc2817b6f7c0897ff7",
+    "unchanged-source.png": "84a2d046e752cf6d8a769c763a041399865a0ca26d53cec3f465d686d338a819"
+  }
+}

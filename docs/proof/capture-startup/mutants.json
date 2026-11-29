@@ -1,0 +1,10 @@
+{
+  "always-midpoint": {
+    "original_suite": "survives",
+    "new_suite": "killed"
+  },
+  "footer-above-toolbar": {
+    "original_suite": "survives",
+    "new_suite": "killed"
+  }
+}
