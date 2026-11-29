@@ -11,8 +11,11 @@
     "lightwell-cli": "0.1.36"
   },
   "pre_tag_gates": [
-    "Windows native launch/folder-open/update validation pending",
-    "Owner must confirm dependency-alert status; integration read was denied"
+    "Windows native launch/folder-open/update validation pending"
   ],
-  "publication": "No tag or release created."
+  "publication": "No tag or release created.",
+  "dependency_alert_status": {
+    "open_alerts": 0,
+    "source": "Owner confirmation"
+  }
 }

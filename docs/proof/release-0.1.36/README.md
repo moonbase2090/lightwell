@@ -24,4 +24,4 @@ macOS builds used SDK 26.5 and `MACOSX_DEPLOYMENT_TARGET=11.0`. The built CLI re
 
 [Clean-base report](base-report.json), [head report](head-report.json) and [comparison](analysis-comparison.json) retain both full analysis results with repository-relative paths. Compile, tests and secrets pass. Existing complexity/coverage debt remains unchanged; there are zero new finding fingerprints. Diff selection still returns full-tree scope, and no gate was suppressed.
 
-[Draft tag notes](tag-notes.md) are scanned release text for owner review. Windows native launch/folder-open/update validation is pending, and the owner must confirm dependency-alert status because the repository integration could not read it. No tag or release was created.
+[Draft tag notes](tag-notes.md) are scanned release text for owner review. The owner confirmed zero open dependency alerts. Windows native launch/folder-open/update validation is the remaining pre-tag gate. No tag or release was created.
