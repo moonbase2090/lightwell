@@ -10,6 +10,12 @@ if [[ ! -x "$app_path" ]]; then
   exit 1
 fi
 
+controls_helper="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/capture-map-controls.mjs"
+if ! command -v tesseract >/dev/null 2>&1; then
+  printf 'Capture requires tesseract-ocr.\n' >&2
+  exit 1
+fi
+
 mkdir -p "$artifact_dir"
 workspace="$(mktemp -d)"
 config_home="$(mktemp -d)"
@@ -37,8 +43,17 @@ const [workspace, recentPath] = process.argv.slice(2);
 fs.writeFileSync(recentPath, JSON.stringify([{ id: workspace, label: "Theme proof" }]));
 NODE
 
+# Keep Show changes out of its Git error state during captures.
+git -C "$workspace" init -q
+git -C "$workspace" add Cargo.toml src
+GIT_AUTHOR_NAME="Moonbase 2090" GIT_AUTHOR_EMAIL="322824348+mb2090@users.noreply.github.com" \
+GIT_COMMITTER_NAME="Moonbase 2090" GIT_COMMITTER_EMAIL="322824348+mb2090@users.noreply.github.com" \
+  git -C "$workspace" -c commit.gpgsign=false commit -qm "Create capture fixture"
+
 XDG_CONFIG_HOME="$config_home" XDG_DATA_HOME="$data_home" xvfb-run -a --server-args='-screen 0 1440x900x24' \
   bash -e -u -o pipefail -c '
+    controls_helper="$1"
+    shift
     app_path="$1"
     artifact_dir="$2"
     app_log="$3"
@@ -101,9 +116,8 @@ XDG_CONFIG_HOME="$config_home" XDG_DATA_HOME="$data_home" xvfb-run -a --server-a
       splitter_inner_y=$((main_top + 47 + main_height - 47 - 8 - 197 + 4))
     fi
 
-    # Theme proof checks graph-node fills and outlines at fixed coordinates.
-    # The Modules toggle is in the Show changes row, right-aligned above the map.
-    xdotool mousemove --window "$window_id" 805 180 click 1
+    read -r modules_x modules_y < <(node "$controls_helper" click "$window_id" "$artifact_dir/controls")
+    xdotool mousemove --window "$window_id" "$modules_x" "$modules_y" click 1
     sleep 3
 
     capture_theme() {
@@ -191,4 +205,4 @@ XDG_CONFIG_HOME="$config_home" XDG_DATA_HOME="$data_home" xvfb-run -a --server-a
       fi
     done
     printf "The built app applied Follow system, Dark, Light, and Blueprint from Settings.\n"
-  ' lightwell-theme-picker "$app_path" "$artifact_dir" "$app_log" "$capture_splitters"
+  ' lightwell-theme-picker "$controls_helper" "$app_path" "$artifact_dir" "$app_log" "$capture_splitters"
