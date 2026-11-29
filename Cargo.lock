@@ -1983,7 +1983,7 @@ dependencies = [
 
 [[package]]
 name = "lightwell-app"
-version = "0.1.35"
+version = "0.1.36"
 dependencies = [
  "dbus",
  "glib",
@@ -2001,7 +2001,7 @@ dependencies = [
 
 [[package]]
 name = "lightwell-cli"
-version = "0.1.35"
+version = "0.1.36"
 dependencies = [
  "lightwell-core",
  "serde_json",
@@ -2009,7 +2009,7 @@ dependencies = [
 
 [[package]]
 name = "lightwell-core"
-version = "0.1.35"
+version = "0.1.36"
 dependencies = [
  "fs2",
  "glob",
