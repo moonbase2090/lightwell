@@ -18,6 +18,12 @@ test("obscured Modules is located between its same-row named neighbors", () => {
   assert.equal(target.y, 620);
 });
 
+test("the Modules word wins when it is offset from its neighbors midpoint", () => {
+  const target = findMapControls([word("atlas", 2000, 600), word("modules", 2160, 600, 100), word("files", 2340, 600)]);
+  assert.equal(target.x, 2210);
+  assert.equal(target.y, 620);
+});
+
 test("map text and unrelated Atlas / Files rows cannot produce a click", () => {
   assert.throws(() => findMapControls([word("atlas", 100, 100), word("files", 500, 500)]), /found 0/);
   assert.throws(() => findMapControls([word("atlas", 100, 100), word("files", 5000, 100)]), /found 0/);
@@ -30,6 +36,11 @@ test("map OCR excludes the toolbar, footer and source column using label bounds"
   const moved = words.map((item) => ({ ...item, top: item.top + 400 }));
   assert.equal(mapCrop(moved), "650x420+0+270");
   assert.throws(() => mapCrop(toolbar), /Feature groups/);
+});
+
+test("map bounds ignore a Feature groups heading above the toolbar", () => {
+  const words = [word("feature", 80, 100), word("groups", 240, 100), ...toolbar, word("feature", 80, 2400), word("groups", 240, 2400)];
+  assert.equal(mapCrop(words), "650x420+0+170");
 });
 
 test("TSV parsing accepts word boxes and rejects hierarchy and invalid geometry", () => {
