@@ -112,8 +112,28 @@ XDG_CONFIG_HOME="$config_home" XDG_DATA_HOME="$data_home" xvfb-run -a --server-a
       return 1
     }
 
-    sleep 8
-    read -r modules_x modules_y < <(node "$controls_helper" click "$window_id" "$artifact_dir/controls")
+    controls_deadline=$((SECONDS + 60))
+    controls_point=""
+    controls_attempts=0
+    while (( SECONDS < controls_deadline )); do
+      if ! kill -0 "$app_pid" 2>/dev/null; then
+        cat "$app_log" >&2
+        printf "Lightwell exited while waiting for the view controls.\n" >&2
+        exit 1
+      fi
+      controls_attempts=$((controls_attempts + 1))
+      if controls_point="$(node "$controls_helper" click "$window_id" "$artifact_dir/controls" 2>"$artifact_dir/controls.log")"; then
+        break
+      fi
+      sleep 1
+    done
+    if [[ -z "$controls_point" ]]; then
+      cat "$artifact_dir/controls.log" >&2
+      printf "The view controls did not become ready within 60 seconds (%s attempts).\n" "$controls_attempts" >&2
+      exit 1
+    fi
+    printf "Located Modules control after %s attempt(s).\n" "$controls_attempts"
+    read -r modules_x modules_y <<<"$controls_point"
     xdotool mousemove --window "$window_id" "$modules_x" "$modules_y" click 1
     wait_for_label ready CRATE
     # The default depth hides Rust modules. Search brings their parent into scope.
