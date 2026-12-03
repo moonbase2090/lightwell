@@ -12,11 +12,13 @@ import {
   parseHandedMessage,
   type HandedMapHost,
 } from "./map-sources/handed.js";
+import { SOURCE_READY_MESSAGE, SOURCE_REQUEST_MESSAGE, SOURCE_RESPONSE_MESSAGE } from "./map-sources/handed-editor.js";
 import { parseAnnotationOverlay, parseFactMap, resolveMap } from "./schema.js";
 
 function fakeHost() {
   let deliver: (data: unknown, trusted: boolean) => void = () => {};
   let ready = 0;
+  const posted: unknown[] = [];
   const host: HandedMapHost = {
     listen(onMessage) {
       deliver = onMessage;
@@ -25,8 +27,11 @@ function fakeHost() {
     announceReady() {
       ready += 1;
     },
+    post(message) {
+      posted.push(message);
+    },
   };
-  return { host, send: (data: unknown, trusted = true) => deliver(data, trusted), readyCount: () => ready };
+  return { host, posted, send: (data: unknown, trusted = true) => deliver(data, trusted), readyCount: () => ready };
 }
 
 const mapMessage = { type: HANDED_MAP_MESSAGE, facts: scorecardFacts, annotations: scorecardAnnotations };
@@ -168,6 +173,54 @@ test("a pinned parent origin rejects the framing page from any other origin", ()
   const { parent, deliver } = fakeWindows("?parentOrigin=https%3A%2F%2Ftry.example");
   assert.equal(deliver(parent, "https://try.example"), true);
   assert.equal(deliver(parent, "https://evil.example"), false);
+});
+
+test("the viewer has no editor until the page offers its files", async () => {
+  const { host, send } = fakeHost();
+  const source = createHandedMapSource(host);
+  const editorNow = () => source.editor;
+  send(mapMessage);
+  assert.equal(editorNow(), undefined);
+  send({ ...mapMessage, source: true });
+  const editor = editorNow();
+  assert.ok(editor);
+  assert.equal(editor.readOnly, true);
+});
+
+test("a source-ready message offers the files later and tells a watcher to redraw", async () => {
+  const { host, send } = fakeHost();
+  const source = createHandedMapSource(host);
+  send(mapMessage);
+  await source.loadMap(HANDED_MAP_ID);
+  const seen: MapSourceDocument[] = [];
+  assert.ok(source.watchMap);
+  await source.watchMap(HANDED_MAP_ID, (document) => seen.push(document), () => {});
+  const editorNow = () => source.editor;
+  assert.equal(editorNow(), undefined);
+  send({ type: SOURCE_READY_MESSAGE });
+  assert.ok(editorNow());
+  assert.equal(seen.length, 1);
+});
+
+test("a block's file is requested from the page with the path in the facts, and a source message from an untrusted sender is ignored", async () => {
+  const { host, posted, send } = fakeHost();
+  const source = createHandedMapSource(host);
+  send({ ...mapMessage, source: true });
+  const block = (scorecardFacts.blocks as Array<{ id: string; sourcePath: string | null }>).find((candidate) => candidate.sourcePath !== null);
+  assert.ok(block?.sourcePath);
+  assert.ok(source.editor);
+  const pending = source.editor.inspectBlock(HANDED_MAP_ID, block.id);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const request = posted[0] as { type: string; id: number; blockId: string; path: string };
+  assert.equal(request.type, SOURCE_REQUEST_MESSAGE);
+  assert.equal(request.blockId, block.id);
+  assert.equal(request.path, block.sourcePath);
+
+  send({ type: SOURCE_RESPONSE_MESSAGE, id: request.id, path: "forged", content: "evil" }, false);
+  send({ type: SOURCE_RESPONSE_MESSAGE, id: request.id, path: block.sourcePath, content: "fn real() {}\n" });
+  const document = await pending;
+  assert.equal(document.path, block.sourcePath);
+  assert.equal(document.content, "fn real() {}\n");
 });
 
 test("the ready signal goes to the framing page, to the pinned origin when there is one", () => {

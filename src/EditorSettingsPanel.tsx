@@ -396,7 +396,7 @@ export default function EditorSettingsPanel({
             <LanguagePacksSettings source={languagePacks} workspaceId={workspaceId ?? null} />
           )}
 
-          {editor !== undefined && <>
+          {editor !== undefined && editor.readOnly !== true && <>
           <h3 className="settings-section-title settings-editor-section">Editor</h3>
           <p className="settings-explainer">
             The inspector is read-only. Use <strong>Open in editor</strong> to make changes in your editor.

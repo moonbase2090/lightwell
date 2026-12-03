@@ -42,6 +42,7 @@ import {
 } from "@xyflow/react";
 import { isTauri } from "@tauri-apps/api/core";
 import type { MapSource, MapSourceDocument, MapSourceEntry, ProjectNoteView, ProjectNotesSnapshot, ResolvedCommitRange, SourceDefinition } from "./map-source.js";
+import { moduleAttributesLabel, moduleKindLabel } from "./module-language.js";
 import CommitRangePicker from "./CommitRangePicker.js";
 import {
   closeMapPopoutWindow,
@@ -219,7 +220,7 @@ function kindLabel(block: DisplayBlock): string {
     case "workspace": return "workspace root";
     case "crate": return "Cargo crate";
     case "app": return "binary entry point";
-    case "module": return "Rust module";
+    case "module": return moduleKindLabel(block.language);
     case "cargo_feature": return "Cargo feature";
     default: {
       const exhaustive: never = block;
@@ -485,7 +486,7 @@ function DetailsPanel({
         <div className="detail-pair"><span>TARGET TYPE</span><code>{node.targetKind}</code></div>
       )}
       {node.type === "module" && node.cfgAttributes.length > 0 && (
-        <div className="detail-pair"><span>COMPILE CONDITIONS</span><code>{node.cfgAttributes.join(" · ")}</code></div>
+        <div className="detail-pair"><span>{moduleAttributesLabel(node.language)}</span><code>{node.cfgAttributes.join(" · ")}</code></div>
       )}
       {node.type === "module" && node.unresolved && (
         <div className="stale-note"><CircleAlert size={14} /> The declaration has no source file at its resolved path.</div>
@@ -1679,9 +1680,15 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
     setSelectedId(block.id);
     setActiveFeatureId(null);
     setActiveNodeId(null);
+    // A read-only source shows the block's file as soon as the block is selected.
+    if (mapSource.editor?.openOnSelect === true && block.type === "module" && block.sourcePath !== null) {
+      setInspectedDiffPath(null);
+      setInspectedBlockId(block.id);
+      setEditorActionError("");
+    }
     if (mapView === "files") return;
     if (block.children.length > 0) setScopePath((current) => current.at(-1) === block.id ? current : [...current, block.id]);
-  }, [mapView, selectTreeNode]);
+  }, [mapSource.editor, mapView, selectTreeNode]);
 
   const openBlockInspector = useCallback((block: DisplayBlock) => {
     activateBlock(block);
@@ -1837,7 +1844,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
     }
     setSelectedId(node.id);
     if (mapView === "atlas") {
-      setInspectedBlockId(null);
+      setInspectedBlockId(mapSource.editor?.openOnSelect === true && node.type === "module" && node.sourcePath !== null ? node.id : null);
       return;
     }
     if (mapSource.editor !== undefined) {
@@ -2184,7 +2191,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       items={noteMenuItems({
         notesAvailable,
         hasNote: notedBlockIds.has(noteMenuBlock.id),
-        canOpen: noteMenu.line === undefined && mapSource.editor !== undefined,
+        canOpen: noteMenu.line === undefined && mapSource.editor !== undefined && mapSource.editor.readOnly !== true,
         sourcePath: noteMenuBlock.sourcePath,
         ...(noteMenu.line === undefined ? {} : { wordWrap, wordWrapShortcut }),
       })}
@@ -2529,7 +2536,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       theme={theme}
       openingEditor={openingEditor}
       editorError={editorActionError}
-      onOpenInEditor={() => { void handleOpenInEditor(); }}
+      {...(mapSource.editor?.readOnly === true ? {} : { onOpenInEditor: () => { void handleOpenInEditor(); } })}
       onClose={() => {
         setInspectedBlockId(null);
         setInspectedDiffPath(null);

@@ -46,7 +46,8 @@ export default function SourceInspectorPanel({
   readonly theme: ResolvedTheme;
   readonly openingEditor: boolean;
   readonly editorError: string;
-  readonly onOpenInEditor: () => void;
+  /** Absent when the source has no editor to open the file in. */
+  readonly onOpenInEditor?: () => void;
   readonly onClose: () => void;
   /** Label of the note button for this block, or undefined when notes are unavailable. */
   readonly noteAction?: "Add note" | "Edit note";
@@ -94,14 +95,16 @@ export default function SourceInspectorPanel({
         </label>
       )}
 
-      <button
-        className="open-in-editor-button"
-        type="button"
-        onClick={onOpenInEditor}
-        disabled={inspection.kind !== "ready" || openingEditor}
-      >
-        <ArrowUpRight size={15} />{openingEditor ? "Opening editor…" : "Open in editor"}
-      </button>
+      {onOpenInEditor !== undefined && (
+        <button
+          className="open-in-editor-button"
+          type="button"
+          onClick={onOpenInEditor}
+          disabled={inspection.kind !== "ready" || openingEditor}
+        >
+          <ArrowUpRight size={15} />{openingEditor ? "Opening editor…" : "Open in editor"}
+        </button>
+      )}
       {noteAction !== undefined && onAddNote !== undefined && (
         <button className="inspector-add-note-button" type="button" onClick={onAddNote} title={`${noteAction} (N) · right-click a line for more`}>
           <StickyNote size={14} />{noteAction}<kbd>N</kbd>
