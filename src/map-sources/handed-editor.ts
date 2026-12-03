@@ -62,6 +62,10 @@ function describeFailure(answer: Extract<Answer, { kind: "error" }>): string {
       return "This file is not text, so it is not shown here.";
     case "starting":
       return "The sandbox is still starting.";
+    case "outside-root":
+      return "This file is outside the project folder, so it is not shown.";
+    case "not-found":
+      return "This file is not in the project folder.";
     default:
       return `Could not read this file: ${answer.error}`;
   }

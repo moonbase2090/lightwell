@@ -49,7 +49,9 @@ test("too-large, binary and other errors read as one line each", async () => {
   for (const [answer, message] of [
     [{ error: "too-large", bytes: 600000 }, /586 KB, too large/],
     [{ error: "binary" }, /not text/],
-    [{ error: "outside-root" }, /Could not read this file: outside-root/],
+    [{ error: "outside-root" }, /outside the project folder/],
+    [{ error: "not-found" }, /not in the project folder/],
+    [{ error: "kernel-panic" }, /Could not read this file: kernel-panic/],
   ] as const) {
     const { handed, requests, tick } = setup();
     const pending = handed.editor.inspectBlock("handed", "fn:add");
