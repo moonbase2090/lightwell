@@ -8,7 +8,6 @@ import {
   HANDED_MAP_MESSAGE,
   HANDED_READY_MESSAGE,
   createHandedMapSource,
-  handedMapEnabled,
   handedMapHostForWindow,
   parseHandedMessage,
   type HandedMapHost,
@@ -109,13 +108,6 @@ test("an unknown map id is refused", async () => {
   await assert.rejects(source.loadMap("other"), /not available in this viewer/);
   assert.ok(source.watchMap);
   await assert.rejects(source.watchMap("other", () => {}, () => {}), /not available in this viewer/);
-});
-
-test("the embed build flag is on only for the exact value true", () => {
-  assert.equal(handedMapEnabled("true"), true);
-  assert.equal(handedMapEnabled(undefined), false);
-  assert.equal(handedMapEnabled("false"), false);
-  assert.equal(handedMapEnabled(""), false);
 });
 
 interface FakeWindow {

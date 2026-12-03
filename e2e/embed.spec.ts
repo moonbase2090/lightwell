@@ -42,6 +42,21 @@ test.describe("embed build", () => {
     expect(requests.filter((request) => dataTypes.has(request.type))).toEqual([]);
   });
 
+  test("the bundle carries none of the checked-in preview maps", async ({ page }) => {
+    const bodies: Promise<string>[] = [];
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "script") bodies.push(response.text());
+    });
+    await page.goto("/");
+    await expect(page.getByText("Loading workspaces")).toBeVisible();
+    const scripts = await Promise.all(bodies);
+    expect(scripts.length).toBeGreaterThan(0);
+    // Phrases from the checked-in maps, which hold project notes that are not meant to ship in the embed.
+    for (const phrase of ["local code-quality gate", "workspace:prismattyc", "workspace:scorecard"]) {
+      expect(scripts.some((script) => script.includes(phrase)), `the bundle contains "${phrase}"`).toBe(false);
+    }
+  });
+
   test("a page that frames the viewer hands it a map once the viewer says it is ready", async ({ page }) => {
     await page.route(`${HOST_ORIGIN}/host`, (route) => route.fulfill({
       contentType: "text/html",

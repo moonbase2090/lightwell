@@ -101,7 +101,3 @@ export function handedMapHostForWindow(win: Window): HandedMapHost {
     },
   };
 }
-
-export function handedMapEnabled(value: string | undefined): boolean {
-  return value === "true";
-}
