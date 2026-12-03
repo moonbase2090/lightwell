@@ -42,6 +42,8 @@ export function parseHandedMessage(data: unknown): MapSourceDocument | null {
  */
 export function createHandedMapSource(host: HandedMapHost): MapSource {
   let current: MapSourceDocument | null = null;
+  // The map the viewer last loaded, so a map that arrives before it starts watching is not lost.
+  let loaded: MapSourceDocument | null = null;
   const watchers = new Set<(document: MapSourceDocument) => void>();
   const waiting: Array<(document: MapSourceDocument) => void> = [];
 
@@ -66,11 +68,17 @@ export function createHandedMapSource(host: HandedMapHost): MapSource {
     },
     async loadMap(id) {
       if (id !== HANDED_MAP_ID) throw new Error(`Map "${id}" is not available in this viewer.`);
-      return handed();
+      loaded = await handed();
+      return loaded;
     },
     async watchMap(id, onChange) {
       if (id !== HANDED_MAP_ID) throw new Error(`Map "${id}" is not available in this viewer.`);
       watchers.add(onChange);
+      if (current !== null && current !== loaded) {
+        const missed = current;
+        loaded = missed;
+        queueMicrotask(() => { if (watchers.has(onChange)) onChange(missed); });
+      }
       return () => { watchers.delete(onChange); };
     },
   };

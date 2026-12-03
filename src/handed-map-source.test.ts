@@ -72,6 +72,7 @@ test("a later message replaces the map and reaches a watcher until it stops watc
   const { host, send } = fakeHost();
   const source = createHandedMapSource(host);
   send(mapMessage);
+  await source.loadMap(HANDED_MAP_ID);
   const seen: MapSourceDocument[] = [];
   assert.ok(source.watchMap);
   const stop = await source.watchMap(HANDED_MAP_ID, (document) => seen.push(document), () => {});
@@ -85,6 +86,22 @@ test("a later message replaces the map and reaches a watcher until it stops watc
   stop();
   send(mapMessage);
   assert.equal(seen.length, 1);
+});
+
+test("a map handed in between loading and watching still reaches the watcher", async () => {
+  const { host, send } = fakeHost();
+  const source = createHandedMapSource(host);
+  send({ type: HANDED_MAP_MESSAGE, facts: { nope: true } });
+  const first = await source.loadMap(HANDED_MAP_ID);
+  assert.throws(() => parseFactMap(first.facts));
+
+  send(mapMessage);
+  const seen: MapSourceDocument[] = [];
+  assert.ok(source.watchMap);
+  await source.watchMap(HANDED_MAP_ID, (document) => seen.push(document), () => {});
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(seen.length, 1);
+  assert.equal(parseFactMap(seen[0]?.facts).project.name, "Scorecard");
 });
 
 test("facts handed in alone get an empty notes overlay that the viewer accepts", () => {

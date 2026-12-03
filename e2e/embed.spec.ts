@@ -105,10 +105,31 @@ test.describe("embed build", () => {
     await expect(page.getByText(/Could not apply a live map update/)).toBeHidden();
   });
 
-  test("a map the viewer cannot read shows an error, not a blank page", async ({ page }) => {
+  test("a map the viewer cannot read shows an error, and a valid map handed in after it replaces the error", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => window.postMessage({ type: "lightwell:map", facts: { nope: true } }, "*"));
     await expect(page.getByText(/Could not load map data|does not match/i).first()).toBeVisible();
+    await page.evaluate((map) => window.postMessage({ type: "lightwell:map", ...map }, "*"), scorecard);
+    await expect(page.getByLabel("Project summary")).toContainText("Scorecard");
+  });
+
+  test("the viewer loads all of its files, the logo included, from the path it is hosted at", async ({ page }) => {
+    const prefix = "/hosted/under/a/path/";
+    const requested: string[] = [];
+    // Serve the build from a nested path, as a host that publishes only the embed directory would.
+    await page.route(`${EMBED}${prefix}**`, async (route) => {
+      const file = new URL(route.request().url()).pathname.slice(prefix.length);
+      requested.push(`/${file}`);
+      await route.fulfill({ response: await route.fetch({ url: `${EMBED}/${file}` }) });
+    });
+    await page.route(`${EMBED}/lightwell-mark.svg`, (route) => route.fulfill({ status: 404, body: "outside the build" }));
+    await page.goto(`${EMBED}${prefix}`);
+    await page.evaluate((map) => window.postMessage({ type: "lightwell:map", ...map }, "*"), scorecard);
+    await expect(page.getByLabel("Project summary")).toContainText("Scorecard");
+    const logo = page.getByRole("img", { name: "Lightwell" });
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    expect(requested).toContain("/lightwell-mark.svg");
   });
 });
 
