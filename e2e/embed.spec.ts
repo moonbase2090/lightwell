@@ -93,6 +93,18 @@ test.describe("embed build", () => {
     await expect(viewer.getByLabel("Project summary")).toBeHidden();
   });
 
+  test("the status bar does not call a map with no crates a cargo map", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate((map) => window.postMessage({ type: "lightwell:map", ...map }, "*"), scorecard);
+    await expect(page.locator(".statusbar")).toContainText("cargo metadata --no-deps");
+    await expect(page.locator(".statusbar")).toContainText("8 crates mapped");
+    const noCrates = { ...scorecard, facts: { ...(scorecard.facts as { stats: object }), stats: { ...(scorecard.facts as { stats: object }).stats, crates: 0, modules: 29 } } };
+    await page.evaluate((map) => window.postMessage({ type: "lightwell:map", ...map }, "*"), noCrates);
+    await expect(page.locator(".statusbar")).toContainText("29 modules mapped");
+    await expect(page.locator(".statusbar")).not.toContainText("cargo");
+    await expect(page.locator(".statusbar")).not.toContainText("crates mapped");
+  });
+
   test("a map for another project arrives while a block is selected", async ({ page }) => {
     await page.goto("/");
     await page.evaluate((map) => window.postMessage({ type: "lightwell:map", ...map }, "*"), scorecard);

@@ -42,6 +42,7 @@ import {
 } from "@xyflow/react";
 import { isTauri } from "@tauri-apps/api/core";
 import type { MapSource, MapSourceDocument, MapSourceEntry, ProjectNoteView, ProjectNotesSnapshot, ResolvedCommitRange, SourceDefinition } from "./map-source.js";
+import { mapFooterText } from "./map-footer.js";
 import { moduleAttributesLabel, moduleKindLabel } from "./module-language.js";
 import CommitRangePicker from "./CommitRangePicker.js";
 import {
@@ -2123,6 +2124,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
   const currentCrumbNames = validPath.map((id) => map.blockById.get(id)).filter((item): item is DisplayBlock => item !== undefined);
   const fileCrumbs = mapView !== "files" || scope === undefined ? [] : fileScopeCrumbs(fileScope, scopeDirectory(scope.sourcePath));
   const nodeSearch = map.nodes;
+  const footer = mapFooterText(map.facts.stats);
   const handleSearchKey = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Escape") setSearch("");
     if (event.key === "Enter" && search.trim().length > 0) {
@@ -2752,9 +2754,9 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       {connectorLayer}
       <div className="statusbar">
         <span><span className="statusbar-dot" /> Map is local and source-backed</span>
-        <span><GitBranch size={12} /> {map.facts.project.name} <i /> cargo metadata --no-deps</span>
+        <span><GitBranch size={12} /> {map.facts.project.name}{footer.source !== null && <> <i /> {footer.source}</>}</span>
         <span><FileCode2 size={12} /> annotations kept in a separate overlay</span>
-        <span className="statusbar-right"><Check size={12} /> {map.facts.stats.crates} crates mapped</span>
+        <span className="statusbar-right"><Check size={12} /> {footer.mapped}</span>
       </div>
       {noteChrome}
       {settingsOpen && (
