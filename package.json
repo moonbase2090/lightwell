@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
+    "build:embed": "tsc --noEmit && vite build --mode embed",
     "test": "tsx --test src/*.test.ts src/viewer/*.test.ts scripts/ci/*.test.mjs",
     "test:language-packs": "tsx --test src/language-pack-loader.test.ts",
     "generate:language-packs": "tsx scripts/generate-language-pack-catalog.ts",
