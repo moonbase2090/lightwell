@@ -102,6 +102,10 @@ export interface EditorTemplatePreset {
 }
 
 export interface MapEditorSource {
+  /** True for a source that only reads files: no open-in-editor action and no editor settings. */
+  readonly readOnly?: boolean;
+  /** True when selecting a block with a source file opens its source straight away. */
+  readonly openOnSelect?: boolean;
   definitions(workspaceId: string): Promise<readonly SourceDefinition[]>;
   inspectBlock(workspaceId: string, blockId: string): Promise<SourceFileDocument>;
   openBlock(workspaceId: string, blockId: string): Promise<void>;

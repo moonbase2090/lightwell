@@ -35,17 +35,17 @@ export default defineConfig({
   projects: [
     {
       name: "embed",
-      testMatch: /embed\.spec\.ts/,
+      testMatch: /embed(-[a-z]+)?\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:4174", viewport: { width: 1440, height: 925 } },
     },
     {
       name: "desktop",
-      testIgnore: /embed\.spec\.ts/,
+      testIgnore: /embed(-[a-z]+)?\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 925 } },
     },
     {
       name: "narrow",
-      testIgnore: /embed\.spec\.ts/,
+      testIgnore: /embed(-[a-z]+)?\.spec\.ts/,
       // style.css sets `body { min-width: 920px }`, so 920px is the smallest
       // width the layout supports without horizontal overflow.
       use: { ...devices["Desktop Chrome"], viewport: { width: 920, height: 725 } },
