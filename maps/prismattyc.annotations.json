@@ -75,7 +75,7 @@
       "sourceFingerprint": "e28f311da9abf291914f934ca180e5023d0e74eb7f168d818c21f41e82152347"
     },
     "module:prismattyc-core:crate root::damage": {
-      "description": "Per-frame grid damage for the host paint path (PT-242). Cell dirty and row dirty track writes. Scroll events are recorded separately so a consumer can blit without walking the grid.",
+      "description": "Per-frame grid damage for the host paint path. Cell dirty and row dirty track writes. Scroll events are recorded separately so a consumer can blit without walking the grid.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "aa390453d866a406d67732f2a66b89314f3ed62df42431bbc97b2039a7981e47"
@@ -93,7 +93,7 @@
       "sourceFingerprint": "9e0dfa8e0d58da05a802c3381e1f052ef428ceb4696c0e510de637e99ba6b4b1"
     },
     "module:prismattyc-core:crate root::test_time": {
-      "description": "Wall-clock scale for test duration budgets (PT-254).",
+      "description": "Wall-clock scale for test duration budgets.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "c691d72574286dd13ec21dbdbd6987bbf83a83b3330dc99d3cc3af9c8ed22516"
@@ -177,19 +177,19 @@
       "sourceFingerprint": "708ac9cec95bcfc2903593dd9b0bee044dfb02fe3d946ce81d67537711f3f421"
     },
     "module:prismattyc-host:prismattyc-host::a11y": {
-      "description": "AccessKit chrome tree for `prismattyc-host` (PT-173 / PT-174 / PT-175, accessibility). Tree shape is a pure function of [`ChromeSnapshot`]. Window, mux, and AccessKit side effects stay in the caller.",
+      "description": "AccessKit chrome tree for `prismattyc-host` (accessibility). Tree shape is a pure function of [`ChromeSnapshot`]. Window, mux, and AccessKit side effects stay in the caller.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "bde6ab9a75992a629cb07ef138bb5d3ed9b4912fee8cde86f951eeacb4c99c38"
     },
     "module:prismattyc-host:prismattyc-host::attach_adopt": {
-      "description": "Adopt nested TTY attaches (PT-210). `pmux new NAME` or `pmux attach` typed into a host pane runs a `pmux-attach` child under that pane's shell. The host never spawned it, so the pane carried no attach mark: the tab cache omitted it, `pmux space save` recorded no tabs, and `space open` fanned the sessions out one tab per session.",
+      "description": "Adopt nested TTY attaches. `pmux new NAME` or `pmux attach` typed into a host pane runs a `pmux-attach` child under that pane's shell. The host never spawned it, so the pane carried no attach mark: the tab cache omitted it, `pmux space save` recorded no tabs, and `space open` fanned the sessions out one tab per session.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "a30ec66ba5f448995154331a104c5461e9f5b89d70aabc5c8e0d25a7eb0d9ae2"
     },
     "module:prismattyc-host:prismattyc-host::attach_log": {
-      "description": "Log-backed attach pane (PT-111). The windowed host used to attach a pmuxd session by spawning `pmux attach --session-id ID` as a PTY child and running a second emulator over the ANSI that child painted. This module replaces that child with two control-plane connections: * a **reader** connection parked in `SubscribePane`, which turns the per-pane event log into [`LogMessage`]s for [`crate::mux::PaneRuntime`]; * a **writer** connection that sends key bytes with `WritePane` under the controller lease (acquired on the first key, released after [`LEASE_IDLE`]) and pushes host geometry to the server with `Resize`.",
+      "description": "Log-backed attach pane. The windowed host used to attach a pmuxd session by spawning `pmux attach --session-id ID` as a PTY child and running a second emulator over the ANSI that child painted. This module replaces that child with two control-plane connections: * a **reader** connection parked in `SubscribePane`, which turns the per-pane event log into [`LogMessage`]s for [`crate::mux::PaneRuntime`]; * a **writer** connection that sends key bytes with `WritePane` under the controller lease (acquired on the first key, released after [`LEASE_IDLE`]) and pushes host geometry to the server with `Resize`.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "0c241de389b0838fc54f037658e8c756eb547c6cb802ab6e6c5f7dd7cdade487"
@@ -213,13 +213,13 @@
       "sourceFingerprint": "85e1d1bae2b452bca06a69daca92c13902612d72113f334a3919905f81a40fd5"
     },
     "module:prismattyc-host:prismattyc-host::config_template": {
-      "description": "Full commented `config.toml` template (PT-84). [`CONFIG_KEYS`] is the source of truth for names, docs, ranges, and defaults. The generator, `--help`, and the field-coverage test read it.",
+      "description": "Full commented `config.toml` template. [`CONFIG_KEYS`] is the source of truth for names, docs, ranges, and defaults. The generator, `--help`, and the field-coverage test read it.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "f0c264aadd514edf6e8af509c20ee472bb71f821d0a1340c7d9a82afe7653dfa"
     },
     "module:prismattyc-host:prismattyc-host::frame_damage": {
-      "description": "Pixel-space damage retained by presentation backends. The compositor passes the returned [`FrameDamage`] to the PT-244 aged buffer repair layer. The layer unions this frame with every newer frame that the selected wl_shm slot missed (including age 2 and age 3 slots) before copying pixels.",
+      "description": "Pixel-space damage retained by presentation backends. The compositor passes the returned [`FrameDamage`] to the aged buffer repair layer. The layer unions this frame with every newer frame that the selected wl_shm slot missed (including age 2 and age 3 slots) before copying pixels.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "f5810874fa27aa144a102a6b870995631bdd51beb64e60e76d88880c37f60123"
@@ -249,7 +249,7 @@
       "sourceFingerprint": "125564372e03c86c5afb7277003757b21d6dfed1d8f914c1a0b2d6a495c49c34"
     },
     "module:prismattyc-host:prismattyc-host::keybind": {
-      "description": "User keybindings for host actions (keybindings, PT-41). One table maps named [`Action`]s to [`Chord`]s. Dispatch, the chord strip, `--help`, and `docs/config.md` all read this table, so a rebinding shows up everywhere.",
+      "description": "User keybindings for host actions (keybindings). One table maps named [`Action`]s to [`Chord`]s. Dispatch, the chord strip, `--help`, and `docs/config.md` all read this table, so a rebinding shows up everywhere.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "610073f3b3e6e1f90528187c3300b19a1d01019dc09bc66b9a6eb25db2114b11"
@@ -303,13 +303,13 @@
       "sourceFingerprint": "f6740c4f71c9e7cb1ecfaeedb3cba7eb22128f764425e8adb0e4892a21726643"
     },
     "module:prismattyc-host:prismattyc-host::notify": {
-      "description": "Desktop notifications for the windowed host (PT-39). Spawn-and-forget over the platform CLI: `notify-send` on Linux/BSD, `osascript` on macOS. Every failure — missing binary, no notification daemon, no session bus — is swallowed, so a bell can never take the host down.",
+      "description": "Desktop notifications for the windowed host. Spawn-and-forget over the platform CLI: `notify-send` on Linux/BSD, `osascript` on macOS. Every failure — missing binary, no notification daemon, no session bus — is swallowed, so a bell can never take the host down.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "513eccdf6f73ea717794e2f2fa0136d654f9116af644be993d06ae07f60c78c9"
     },
     "module:prismattyc-host:prismattyc-host::palette": {
-      "description": "Pure command-palette state and keyboard behavior (PT-92, direction C): a query row, filter chips, a RECENT section, a MATCHES section, and a detail box for the selected row. No pixels here; `raster.rs` paints the [`PaletteView`] this module builds.",
+      "description": "Pure command-palette state and keyboard behavior (direction C): a query row, filter chips, a RECENT section, a MATCHES section, and a detail box for the selected row. No pixels here; `raster.rs` paints the [`PaletteView`] this module builds.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "07e0c999e6bc072d6c3e1e2a9b9f9341f0bd34c2eddeaba7108f7dc8c69b3390"
@@ -345,7 +345,7 @@
       "sourceFingerprint": "5278b7ac583d3d87f058d918c806985622eb4917f0415a80d79ed57c6976996d"
     },
     "module:prismattyc-host:prismattyc-host::regroup": {
-      "description": "Apply an attach-tabs file to a live host (PT-65, PT-213). Sessions already attached move (identity preserved). Sessions in the file but not attached get a new pane via `pmux attach`.",
+      "description": "Apply an attach-tabs file to a live host. Sessions already attached move (identity preserved). Sessions in the file but not attached get a new pane via `pmux attach`.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "bad315174132155de3dbd07f19a8533b78f9f57d6559aab790c6e08b5fc18f2b"
@@ -417,7 +417,7 @@
       "sourceFingerprint": "0358277ead3303401f75db8d514847835672abbd0fa2bef78096b56befa69822"
     },
     "module:prismattyc-host:prismattyc-host::space_rail": {
-      "description": "Spaces rail (PT-91): the saved spaces (`spaces/*.json`) as fixed-width chips on one edge of the window, the space counterpart of the tab strip. The rail is a view over the spaces directory. It never owns a Session: a chip opens a space through `pmux space open`, renames the file, or deletes it after a confirm.",
+      "description": "Spaces rail: the saved spaces (`spaces/*.json`) as fixed-width chips on one edge of the window, the space counterpart of the tab strip. The rail is a view over the spaces directory. It never owns a Session: a chip opens a space through `pmux space open`, renames the file, or deletes it after a confirm.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "33f820745ff0a883fe01c99c4903122ffd7152fa58c19552de6d8fc1e0e0c52b"
@@ -453,25 +453,25 @@
       "sourceFingerprint": "5dcdc7ece2e5537b9784f549e0368ca96a9a715e8b6657e9cecc012c17fe16a7"
     },
     "module:prismattyc-host:prismattyc-host::title_row": {
-      "description": "Title-row label and unfocused-pane notice (PT-190). Pure decisions. Window, mux, and paint side effects stay in the caller.",
+      "description": "Title-row label and unfocused-pane notice. Pure decisions. Window, mux, and paint side effects stay in the caller.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "22af6cc6d7365df280fb10b9e173775cb8f4a4d68c54a253ed5bc9e5ec9ca9b5"
     },
     "module:prismattyc-host:prismattyc-host::walkthrough": {
-      "description": "Walkthrough session, caption band, and host detectors (PT-192–196). Catalog, progress, and `detect_step` live in `prismattyc_mux::walkthrough`. This module keeps `WalkthroughLive`, caption geometry, and hit testing.",
+      "description": "Walkthrough session, caption band, and host detectors. Catalog, progress, and `detect_step` live in `prismattyc_mux::walkthrough`. This module keeps `WalkthroughLive`, caption geometry, and hit testing.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "a36da8b3a4edfeb5971ff1d8294602423da0e46251eefb3e9591c23fc7e37348"
     },
     "module:prismattyc-host:prismattyc-host::walkthrough_audio": {
-      "description": "Bundled walkthrough narration (PT-197). Clips are generated offline by `scripts/walkthrough-voice.sh`. Runtime never calls ElevenLabs.",
+      "description": "Bundled walkthrough narration. Clips are generated offline by `scripts/walkthrough-voice.sh`. Runtime never calls ElevenLabs.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "f1b77fa532713611a48842348a2424d599dcf0b9cfac4d11222ee2670688d780"
     },
     "module:prismattyc-host:prismattyc-host::wayland_shm": {
-      "description": "Native Wayland `wl_shm` present with per-pixel alpha (PT-118). softbuffer 0.4 hardcodes `wl_shm` `Xrgb8888`, so its Wayland path drops the alpha byte. This module presents `Argb8888` buffers on the winit window's own `wl_surface` through a guest handle on the same connection. ARGB8888 is one of the two `wl_shm` formats every compositor must accept, so the path is portable by specification rather than by probing. winit clears the opaque region on `with_transparent(true)` windows (`reload_transparency_hint`), so an ARGB buffer alone gives real show-through; no EGL/Vulkan driver path is involved.",
+      "description": "Native Wayland `wl_shm` present with per-pixel alpha. softbuffer 0.4 hardcodes `wl_shm` `Xrgb8888`, so its Wayland path drops the alpha byte. This module presents `Argb8888` buffers on the winit window's own `wl_surface` through a guest handle on the same connection. ARGB8888 is one of the two `wl_shm` formats every compositor must accept, so the path is portable by specification rather than by probing. winit clears the opaque region on `with_transparent(true)` windows (`reload_transparency_hint`), so an ARGB buffer alone gives real show-through; no EGL/Vulkan driver path is involved.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "5c74e904cdd27eef5cafa1b01be826237c471cc03c9626d1fa7a3062bc1eb40e"
@@ -501,7 +501,7 @@
       "sourceFingerprint": "42184a1a2dcfdd02428abd481a54462d6e01529ae67e0ac42148d82e32e528d9"
     },
     "module:prismattyc-labs:crate root": {
-      "description": "Prismattyc browser labs (PT-106 POC). Pure client WASM: in-memory agent mail + splash `art_frame` from core. No PTYs, sockets, or pmuxd.",
+      "description": "Prismattyc browser labs (proof of concept). Pure client WASM: in-memory agent mail + splash `art_frame` from core. No PTYs, sockets, or pmuxd.",
       "kind": "MODULE",
       "status": "wip",
       "sourceFingerprint": "9ea96f03000ba549ee16c53ba71a46eb142a9127fecad9983ff56a05883f039d"
@@ -513,7 +513,7 @@
       "sourceFingerprint": "5377627d3de1c0f0b8f7c41aa38104684775cba55d03884bce01a53f2e4fd2d4"
     },
     "module:prismattyc-labs:crate root::mailbox": {
-      "description": "In-memory agent mailbox for the browser lab. Mirrors the `prismattyc-mux` mailbox lifecycle (open → held → commit/release) without SQLite or Unix sockets — pure client WASM per PT-106. The contract this file must keep true (see `prismattyc-mux/src/mailbox/store.rs`): - letters are keyed by recipient agent id, never by session; - **open** letters wait to be claimed; **held** letters are claimed but uncommitted; - `claim` returns every uncommitted letter (open become held, already-held are re-listed — the reconnect recovery path); - `commit` deletes held letters **by id**; `release` returns held letters **by id** to open; ids this agent does not currently hold are ignored, not an error; - `depth` reports both tiers, `(open, held)`.",
+      "description": "In-memory agent mailbox for the browser lab. Mirrors the `prismattyc-mux` mailbox lifecycle (open → held → commit/release) without SQLite or Unix sockets — pure client WASM. The contract this file must keep true (see `prismattyc-mux/src/mailbox/store.rs`): - letters are keyed by recipient agent id, never by session; - **open** letters wait to be claimed; **held** letters are claimed but uncommitted; - `claim` returns every uncommitted letter (open become held, already-held are re-listed — the reconnect recovery path); - `commit` deletes held letters **by id**; `release` returns held letters **by id** to open; ids this agent does not currently hold are ignored, not an error; - `depth` reports both tiers, `(open, held)`.",
       "kind": "MODULE",
       "status": "wip",
       "sourceFingerprint": "6b09542e89a6ed4f35a02ce96735a8dcc57901215562cb1d4bd9df61f566f751"
@@ -645,7 +645,7 @@
       "sourceFingerprint": "4ce2d566b328e054ad9ca7e657fa1017138639cf713d2c1d5ee51844a2c87deb"
     },
     "module:prismattyc-mux:crate root::host_register": {
-      "description": "Registered windowed host next to the mux socket (PT-65). The host writes `{stem}.host.pid` at start and removes it on exit. Alive means `kill(pid, 0)` succeeds.",
+      "description": "Registered windowed host next to the mux socket. The host writes `{stem}.host.pid` at start and removes it on exit. Alive means `kill(pid, 0)` succeeds.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "4f29034a7f418b0f9cfcdc5197add940208e64541eb7db9b2e118aba8bdd1b2c"
@@ -723,13 +723,13 @@
       "sourceFingerprint": "b0a9f44cbedb4f6d35da0dae3d1a22aa96e565d74759c6f9ea9f20bb59cb82fa"
     },
     "module:prismattyc-mux:crate root::pane_log": {
-      "description": "Per-pane event log (PT-76) and SubscribePane catch-up (PT-77). Sequence numbers are monotonic and never reused. The ring is bounded by payload bytes (default 4 MiB), not event count.",
+      "description": "Per-pane event log and SubscribePane catch-up. Sequence numbers are monotonic and never reused. The ring is bounded by payload bytes (default 4 MiB), not event count.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "575aacd2a68bcd0a51e832b92e6831f65d6708c0bf570b05931fd262227744d9"
     },
     "module:prismattyc-mux:crate root::pane_log_persist": {
-      "description": "Persist pane-log snapshot + tail next to `mail.db` (PT-115). The file is instance-keyed (`pane-log-<instance>.json`). Restore matches session name and pane index, not pane slot order.",
+      "description": "Persist pane-log snapshot + tail next to `mail.db`. The file is instance-keyed (`pane-log-<instance>.json`). Restore matches session name and pane index, not pane slot order.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "9b0f664995e8670c0068254e9007e83e56c69f9d8b1dfa63538d77d49809dce2"
@@ -771,7 +771,7 @@
       "sourceFingerprint": "a8514a7453621e5083cb48c00cdcf7f0d8d61a26f170d1a5242e165dd51fdae2"
     },
     "module:prismattyc-mux:crate root::remote_size": {
-      "description": "Pane-size arbitration for shared attach (PT-200). The most recently active client sets the pane size (tmux `window-size latest`). `--fit` always wins.",
+      "description": "Pane-size arbitration for shared attach. The most recently active client sets the pane size (tmux `window-size latest`). `--fit` always wins.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "ff70b380bd7fd1ffc531b656bae5fd28ad524f98c964586daf2f53788a035d97"
@@ -825,7 +825,7 @@
       "sourceFingerprint": "a8a0e14e75744835d9755b47b200f0e58fd7b143aa839a7ed94a2598c22f516d"
     },
     "module:prismattyc-mux:crate root::walkthrough": {
-      "description": "Shared walkthrough catalog, progress, and detectors (PT-192–198). Pure parse, validation, XDG progress load/save, `detect_step`, and the boss snapshot matcher. Host caption geometry and `WalkthroughLive` stay in `prismattyc-host`.",
+      "description": "Shared walkthrough catalog, progress, and detectors. Pure parse, validation, XDG progress load/save, `detect_step`, and the boss snapshot matcher. Host caption geometry and `WalkthroughLive` stay in `prismattyc-host`.",
       "kind": "MODULE",
       "status": "ready",
       "sourceFingerprint": "4e6fbe5574dda225ad07f5c5dc8b406c1003352f6e035de5517566d9dcb77134"
