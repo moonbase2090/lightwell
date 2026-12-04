@@ -1051,6 +1051,67 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
     let cancelled = false;
     let unwatch: (() => void) | undefined;
     setLoadedMap({ kind: "loading", id: mapKey });
+
+    const acceptUpdate = (updatedDocument: MapSourceDocument) => {
+      if (cancelled) return;
+      try {
+        const updatedMap = resolveMap(
+          parseFactMap(updatedDocument.facts),
+          parseAnnotationOverlay(updatedDocument.annotations),
+        );
+        setLoadedMap((current) => {
+          if (current.id !== mapKey) return current;
+          if (current.kind === "ready") {
+            return { ...current, map: updatedMap, projectNotes: updatedDocument.projectNotes ?? current.projectNotes };
+          }
+          // A map that failed to load is replaced by the first update that reads.
+          if (current.kind === "error") {
+            return { kind: "ready", id: mapKey, map: updatedMap, projectNotes: updatedDocument.projectNotes ?? { kind: "ready", notes: [] } };
+          }
+          return current;
+        });
+        setMapCatalog((current) => current.kind === "ready"
+          ? {
+              kind: "ready",
+              entries: current.entries.map((entry) => entry.id === mapKey
+                ? { ...entry, label: updatedMap.facts.project.name }
+                : entry),
+            }
+          : current);
+        setWorkspaceError("");
+        setMapRefreshVersion((version) => version + 1);
+      } catch (error: unknown) {
+        setWorkspaceError(`Could not apply a live map update: ${describeError(error, "Invalid map data.")}`);
+      }
+    };
+
+    // Watch for live updates whether or not the first load reads, so a source that can hand in a
+    // corrected map recovers a map that failed to load.
+    const startWatching = () => {
+      const watchMap = mapSource.watchMap;
+      if (watchMap === undefined) return;
+      const onNotes = typeof import.meta.env !== "undefined" && import.meta.env.VITE_ENABLE_NOTES_CAS !== "false"
+        ? (snapshot: ProjectNotesSnapshot) => {
+            if (cancelled) return;
+            setLoadedMap((current) => current.kind === "ready" && current.id === mapKey
+              ? { ...current, projectNotes: snapshot }
+              : current);
+          }
+        : undefined;
+      void watchMap.call(mapSource, mapKey, acceptUpdate, (error) => {
+        if (!cancelled) {
+          setWorkspaceError(`Live refresh failed: ${describeError(error, "The workspace watcher stopped.")}`);
+        }
+      }, onNotes).then((cleanup) => {
+        if (cancelled) cleanup();
+        else unwatch = cleanup;
+      }).catch((error: unknown) => {
+        if (!cancelled) {
+          setWorkspaceError(`Live refresh failed: ${describeError(error, "Could not watch this workspace.")}`);
+        }
+      });
+    };
+
     void Promise.resolve()
       .then(() => mapSource.loadMap(mapKey))
       .then((document) => {
@@ -1074,59 +1135,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
                   : entry),
               }
               : current);
-
-          const acceptUpdate = (updatedDocument: MapSourceDocument) => {
-            if (cancelled) return;
-            try {
-              const updatedMap = resolveMap(
-                parseFactMap(updatedDocument.facts),
-                parseAnnotationOverlay(updatedDocument.annotations),
-              );
-              setLoadedMap((current) => current.kind === "ready" && current.id === mapKey
-                ? {
-                    ...current,
-                    map: updatedMap,
-                    projectNotes: updatedDocument.projectNotes ?? current.projectNotes,
-                  }
-                : current);
-              setMapCatalog((current) => current.kind === "ready"
-                ? {
-                    kind: "ready",
-                    entries: current.entries.map((entry) => entry.id === mapKey
-                      ? { ...entry, label: updatedMap.facts.project.name }
-                      : entry),
-                  }
-                : current);
-              setWorkspaceError("");
-              setMapRefreshVersion((version) => version + 1);
-            } catch (error: unknown) {
-              setWorkspaceError(`Could not apply a live map update: ${describeError(error, "Invalid map data.")}`);
-            }
-          };
-
-          const watchMap = mapSource.watchMap;
-          if (watchMap !== undefined) {
-            const onNotes = typeof import.meta.env !== "undefined" && import.meta.env.VITE_ENABLE_NOTES_CAS !== "false"
-              ? (snapshot: ProjectNotesSnapshot) => {
-                  if (cancelled) return;
-                  setLoadedMap((current) => current.kind === "ready" && current.id === mapKey
-                    ? { ...current, projectNotes: snapshot }
-                    : current);
-                }
-              : undefined;
-            void watchMap.call(mapSource, mapKey, acceptUpdate, (error) => {
-              if (!cancelled) {
-                setWorkspaceError(`Live refresh failed: ${describeError(error, "The workspace watcher stopped.")}`);
-              }
-            }, onNotes).then((cleanup) => {
-              if (cancelled) cleanup();
-              else unwatch = cleanup;
-            }).catch((error: unknown) => {
-              if (!cancelled) {
-                setWorkspaceError(`Live refresh failed: ${describeError(error, "Could not watch this workspace.")}`);
-              }
-            });
-          }
+          startWatching();
         }
       })
       .catch((error: unknown) => {
@@ -1136,6 +1145,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
             id: mapKey,
             message: describeError(error, "Could not load map data."),
           });
+          startWatching();
         }
       });
     return () => {
@@ -2640,7 +2650,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
     <div className="workspace-shell" data-theme={theme} ref={shellRef} style={textSizeVars(textSize) as CSSProperties}>
       <header className={`topbar${openWorkspaceAction === undefined ? "" : " desktop-topbar"}`}>
         <div className="brand-block">
-          <div className="brand-mark"><img className="brand-logo" src="/lightwell-mark.svg" width={32} height={32} alt="Lightwell" draggable={false} /></div>
+          <div className="brand-mark"><img className="brand-logo" src={`${import.meta.env.BASE_URL}lightwell-mark.svg`} width={32} height={32} alt="Lightwell" draggable={false} /></div>
           <div><div className="brand-name">Lightwell<span className="brand-version">LOCAL</span></div></div>
         </div>
         <div className="project-select-wrap">

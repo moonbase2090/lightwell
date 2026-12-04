@@ -9,4 +9,5 @@ interface ImportMetaEnv {
   readonly VITE_ENABLE_NOTES_CAS?: string;
   readonly VITE_ENABLE_COMPOUND_LAYOUT?: string;
   readonly VITE_ENABLE_STATE_CHART?: string;
+  readonly VITE_HANDED_MAP?: string;
 }
