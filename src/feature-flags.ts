@@ -7,9 +7,9 @@ export function projectNotesEnabled(value: string | undefined): boolean {
   return value !== "false";
 }
 
-/** The compound dependency layout stays off until its rendering slice lands. */
+/** The compound dependency layout is on unless the build disables it exactly. */
 export function compoundLayoutEnabled(value: string | undefined): boolean {
-  return value === "true";
+  return value !== "false";
 }
 
 /** Source-derived state charts stay off unless the build opts in exactly. */

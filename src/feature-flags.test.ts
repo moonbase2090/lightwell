@@ -3,18 +3,19 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { commitDiffEnabled, compoundLayoutEnabled, mapPopoutEnabled, notesCasEnabled, notesStaleActionsEnabled, projectNotesEnabled, stateChartEnabled } from "./feature-flags.js";
 
-test("compound layout stays off unless VITE_ENABLE_COMPOUND_LAYOUT is exactly true", () => {
-  assert.equal(compoundLayoutEnabled(undefined), false);
-  assert.equal(compoundLayoutEnabled(""), false);
+test("compound layout stays on unless VITE_ENABLE_COMPOUND_LAYOUT is exactly false", () => {
+  assert.equal(compoundLayoutEnabled(undefined), true);
+  assert.equal(compoundLayoutEnabled(""), true);
   assert.equal(compoundLayoutEnabled("false"), false);
-  assert.equal(compoundLayoutEnabled("TRUE"), false);
-  assert.equal(compoundLayoutEnabled(" true "), false);
+  assert.equal(compoundLayoutEnabled("FALSE"), true);
+  assert.equal(compoundLayoutEnabled(" false "), true);
   assert.equal(compoundLayoutEnabled("true"), true);
 });
 
-test("the app starts the compound layout worker only behind the exact true flag", () => {
+test("the app starts the compound layout worker unless the flag is exactly false", () => {
   const app = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
-  assert.match(app, /import\.meta\.env\.VITE_ENABLE_COMPOUND_LAYOUT !== "true"/);
+  assert.match(app, /import\.meta\.env\.VITE_ENABLE_COMPOUND_LAYOUT !== "false"/);
+  assert.match(app, /import\.meta\.env\.VITE_ENABLE_COMPOUND_LAYOUT === "false"/);
   assert.match(app, /createCompoundLayoutFeature\("true"\)/);
 });
 

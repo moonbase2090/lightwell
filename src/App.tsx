@@ -730,12 +730,12 @@ function RestoreViewport({
 
 function App({ mapSource }: { readonly mapSource: MapSource }) {
   const [compoundLayoutFeature] = useState<CompoundLayoutFeature>(() => (
-    import.meta.env.VITE_ENABLE_COMPOUND_LAYOUT === "true"
+    import.meta.env.VITE_ENABLE_COMPOUND_LAYOUT !== "false"
       ? createCompoundLayoutFeature("true")
       : { kind: "disabled" }
   ));
   useEffect(() => {
-    if (import.meta.env.VITE_ENABLE_COMPOUND_LAYOUT !== "true") return undefined;
+    if (import.meta.env.VITE_ENABLE_COMPOUND_LAYOUT === "false") return undefined;
     return () => {
       if (compoundLayoutFeature.kind === "enabled") compoundLayoutFeature.client.dispose();
     };
