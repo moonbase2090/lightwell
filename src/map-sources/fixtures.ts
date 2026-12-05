@@ -1,5 +1,5 @@
-import prismattycAnnotations from "../../maps/prismattyc.annotations.json";
-import prismattycFacts from "../../maps/prismattyc.facts.json";
+import prismattycAnnotations from "../../maps/lightwell.annotations.json";
+import prismattycFacts from "../../maps/lightwell.facts.json";
 import scorecardAnnotations from "../../maps/scorecard.annotations.json";
 import scorecardFacts from "../../maps/scorecard.facts.json";
 import type { MapSource, MapSourceDocument, ProjectNotesSnapshot, ProjectNotesSource } from "../map-source.js";
