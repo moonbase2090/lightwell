@@ -394,6 +394,8 @@ jobs:
         with:
           python-version: "3.12"
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+      - name: Install unzip for release-text tests
+        run: choco install unzip --version=6.0.0.20250209 --yes --no-progress
       - run: npm ci
       - run: npm test
       - run: npm run build
