@@ -455,12 +455,19 @@ unpack_and_scan() {
       fi
       ;;
     zip)
+      local -a zip_extract=(unzip -q "$file" -d "$dest")
       if ! command -v unzip >/dev/null 2>&1; then
-        echo "check-release-text: unzip is required to scan zip artifacts" >&2
-        fail=1
-        return 0
+        # Windows ships a ZIP-capable tar. Git Bash's tar may be GNU tar.
+        local system_root="${SYSTEMROOT:-${SystemRoot:-}}"
+        local windows_tar="${system_root//\\//}/System32/tar.exe"
+        if [[ -z "$system_root" || ! -x "$windows_tar" ]]; then
+          echo "check-release-text: no ZIP extractor found" >&2
+          fail=1
+          return 0
+        fi
+        zip_extract=("$windows_tar" -xkf "$file" -C "$dest")
       fi
-      if ! unzip -q "$file" -d "$dest"; then
+      if ! "${zip_extract[@]}"; then
         echo "check-release-text: could not unpack zip: $display" >&2
         fail=1
         return 0
