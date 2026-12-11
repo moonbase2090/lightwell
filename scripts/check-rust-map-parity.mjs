@@ -108,7 +108,7 @@ try {
       "--quiet",
       "--locked",
       "-p",
-      "lightwell-cli",
+      "lightwell",
       "--",
       "extract",
       checkout,

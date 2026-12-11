@@ -5,7 +5,10 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "Shared extraction model and schema-v1 map types for Lightwell"
+description = "Extract source code structure and dependencies into workspace maps"
+readme = "../../README.md"
+keywords = ["code-analysis", "workspace", "dependency-graph"]
+categories = ["development-tools", "parsing"]
 
 [dependencies]
 fs2.workspace = true

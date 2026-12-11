@@ -29,5 +29,5 @@ if [[ ! -d node_modules ]]; then
   npm ci
 fi
 
-cargo build -p lightwell-cli --locked
+cargo build -p lightwell --locked
 echo "verify doctor: ok"

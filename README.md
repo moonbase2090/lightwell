@@ -58,7 +58,7 @@ Settings saves three text sizes on this device: UI text, source code, and tree a
 From the clone:
 
 ```sh
-cargo install --path crates/lightwell-cli
+cargo install lightwell
 lightwell extract . --name Lightwell -o /tmp/lightwell-map.json
 ```
 

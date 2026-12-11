@@ -8,7 +8,7 @@ import fixtures from "../crates/lightwell-core/fixtures/python-metadata-cases.js
 import { extractCargoMap } from "../src/extract/cargo.js";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const build = spawnSync("cargo", ["build", "--quiet", "--locked", "-p", "lightwell-cli"], { cwd: repositoryRoot, encoding: "utf8" });
+const build = spawnSync("cargo", ["build", "--quiet", "--locked", "-p", "lightwell"], { cwd: repositoryRoot, encoding: "utf8" });
 if (build.error) throw build.error;
 assert.equal(build.status, 0, build.stderr);
 const target = process.env.CARGO_TARGET_DIR ?? path.join(repositoryRoot, "target");

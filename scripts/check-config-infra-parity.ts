@@ -12,7 +12,7 @@ const temporaryRoot = mkdtempSync(path.join(os.tmpdir(), "lightwell-config-infra
 const rustMapPath = path.join(temporaryRoot, "rust-map.json");
 try {
   const result = spawnSync("cargo", [
-    "run", "--quiet", "--locked", "-p", "lightwell-cli", "--",
+    "run", "--quiet", "--locked", "-p", "lightwell", "--",
     "extract", fixtureRoot, "-o", rustMapPath, "--name", "ConfigInfra",
   ], { cwd: repositoryRoot, encoding: "utf8" });
   if (result.error !== undefined) throw result.error;
