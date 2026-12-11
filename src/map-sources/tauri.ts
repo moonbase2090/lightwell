@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import type { MapHistorySource, MapSource, ProjectNoteInput, ProjectNotesSource } from "../map-source.js";
+import type { FeatureGroupsSource, MapHistorySource, MapSource, ProjectNoteInput, ProjectNotesSource } from "../map-source.js";
 import type { LanguagePackSource } from "../language-pack-source.js";
 import {
   parseBlockDiffDocument,
@@ -12,6 +12,7 @@ import {
   parseMapSourceDocument,
   parseMapSourceEntries,
   parseMapSourceEntry,
+  parseFeatureGroupsUpdate,
   parseProjectNotesSnapshot,
   parseNotesGitStatus,
   parseNoteCommitResult,
@@ -52,6 +53,24 @@ function rejectNoteCommand(cause: unknown): never {
   if (cause instanceof Error) throw cause;
   throw new Error("Could not save this project note.");
 }
+
+const featureGroupsApi: FeatureGroupsSource = {
+  createGroup(workspaceId, label) {
+    return invoke<unknown>("create_feature_group", { path: workspaceId, label });
+  },
+  renameGroup(workspaceId, groupId, label) {
+    return invoke<unknown>("rename_feature_group", { path: workspaceId, groupId, label });
+  },
+  deleteGroup(workspaceId, groupId) {
+    return invoke<unknown>("delete_feature_group", { path: workspaceId, groupId });
+  },
+  saveFeature(workspaceId, feature) {
+    return invoke<unknown>("save_workspace_feature", { path: workspaceId, feature });
+  },
+  deleteFeature(workspaceId, featureId) {
+    return invoke<unknown>("delete_workspace_feature", { path: workspaceId, featureId });
+  },
+};
 
 const projectNotesApi: ProjectNotesSource = {
   ...((typeof import.meta.env === "undefined" ? undefined : import.meta.env.VITE_ENABLE_NOTE_GIT) === "true" ? { git: {
@@ -220,7 +239,7 @@ export const tauriMapSource: MapSource = {
     const result = await invoke<unknown>("open_workspace");
     return result === null ? null : parseMapSourceEntry(result);
   },
-  async watchMap(id, onChange, onError, onNotes) {
+  async watchMap(id, onChange, onError, onNotes, onFeatureGroups) {
     let commandFinished = false;
     let pendingUpdate: ReturnType<typeof parseWorkspaceMapUpdate> | undefined;
     const unlistenNotes = typeof import.meta.env !== "undefined" && import.meta.env.VITE_ENABLE_NOTES_CAS !== "false" && onNotes !== undefined
@@ -234,6 +253,19 @@ export const tauriMapSource: MapSource = {
           }
         })
       : () => undefined;
+    const unlistenGroups = onFeatureGroups === undefined
+      ? () => undefined
+      : await listen<unknown>("workspace-groups-changed", (event) => {
+          try {
+            const update = parseFeatureGroupsUpdate(event.payload);
+            if (update.path !== id) return;
+            onFeatureGroups(update.error === undefined
+              ? { annotations: update.annotations }
+              : { annotations: update.annotations, error: update.error });
+          } catch (error: unknown) {
+            onError(error);
+          }
+        });
     const unlistenMap = await listen<unknown>("workspace-map-changed", (event) => {
       try {
         const update = parseWorkspaceMapUpdate(event.payload);
@@ -253,13 +285,16 @@ export const tauriMapSource: MapSource = {
       return () => {
         unlistenMap();
         unlistenNotes();
+        unlistenGroups();
       };
     } catch (error: unknown) {
       unlistenMap();
       unlistenNotes();
+      unlistenGroups();
       throw error;
     }
   },
+  featureGroups: featureGroupsApi,
   ...((typeof import.meta.env === "undefined" ? undefined : import.meta.env.VITE_ENABLE_PROJECT_NOTES) === "false"
     ? {}
     : { projectNotes: projectNotesApi }),

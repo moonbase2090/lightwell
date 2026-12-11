@@ -35,7 +35,37 @@ export type ProjectNotesSnapshot =
 export interface MapSourceDocument {
   readonly facts: unknown;
   readonly annotations: unknown;
+  /** Why the workspace's saved feature groups could not be read, when they could not. */
+  readonly featureGroupsError?: string;
   readonly projectNotes?: ProjectNotesSnapshot;
+}
+
+/** What the user enters for a feature. `id` is null when creating one. */
+export interface FeatureInput {
+  readonly id: string | null;
+  readonly groupId: string;
+  readonly label: string;
+  readonly description: string;
+  readonly status: "ready" | "wip" | "deprecated";
+  readonly memberIds: readonly string[];
+}
+
+/** A change to the workspace's feature groups. */
+export interface FeatureGroupsUpdate {
+  readonly annotations: unknown;
+  readonly error?: string;
+}
+
+/**
+ * Creates, renames and deletes the feature groups and features of a workspace. Each call saves the
+ * change and resolves with the annotation overlay as it is afterwards.
+ */
+export interface FeatureGroupsSource {
+  createGroup(workspaceId: string, label: string): Promise<unknown>;
+  renameGroup(workspaceId: string, groupId: string, label: string): Promise<unknown>;
+  deleteGroup(workspaceId: string, groupId: string): Promise<unknown>;
+  saveFeature(workspaceId: string, feature: FeatureInput): Promise<unknown>;
+  deleteFeature(workspaceId: string, featureId: string): Promise<unknown>;
 }
 
 export interface ProjectNoteInput {
@@ -204,8 +234,11 @@ export interface MapSource {
     onChange: (document: MapSourceDocument) => void,
     onError: (error: unknown) => void,
     onNotes?: (snapshot: ProjectNotesSnapshot) => void,
+    onFeatureGroups?: (update: FeatureGroupsUpdate) => void,
   ): Promise<() => void>;
   readonly projectNotes?: ProjectNotesSource;
+  /** Present when the source can save feature groups: the desktop app. */
+  readonly featureGroups?: FeatureGroupsSource;
   readonly editor?: MapEditorSource;
   readonly languagePacks?: LanguagePackSource;
   /** Present only when the commit diff view is enabled. */
