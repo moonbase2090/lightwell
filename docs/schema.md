@@ -48,6 +48,31 @@ Each fact block gets a 1–3 sentence description, a visual kind (`APP`, `CRATE`
 
 Overlay `features` are virtual feature boxes. Each one has a description, status, a list of fact block IDs, and a fingerprint for each member. These boxes power the feature strip at the bottom of the viewer. Overlay `groups` arrange feature IDs into selectable strips.
 
+## Feature groups
+
+The desktop app and `lightwell groups` store feature groups in `.lightwell/groups.json`, creating the directory and file on the first saved change:
+
+```json
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "feature:map-reading",
+      "label": "Map reading",
+      "description": "Reads the workspace map.",
+      "kind": "FEATURE",
+      "status": "ready",
+      "memberIds": ["crate:lightwell-core"],
+      "pathLabel": "crates/lightwell-core/Cargo.toml",
+      "sourceFingerprints": { "crate:lightwell-core": "<sha256 from the matching facts block>" }
+    }
+  ],
+  "groups": [{ "id": "group:engine", "label": "Engine", "featureIds": ["feature:map-reading"] }]
+}
+```
+
+`features` and `groups` have the shape of the overlay fields of the same names. The desktop app puts them into the annotation overlay it hands the viewer, so a workspace needs no overlay file. A feature needs a name of at most 80 characters, a description of at most 400, a status of `ready`, `wip` or `deprecated`, and at least one member block that exists in the current map. Deleting a group also deletes the features no other group lists. A file that is not valid schema v1 is reported and never rewritten.
+
 ## Project notes
 
 The CLI stores project notes in `.lightwell/notes.json`, creating the directory and file on the first saved note:
