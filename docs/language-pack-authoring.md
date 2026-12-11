@@ -32,7 +32,7 @@ Every field below is required. Unknown fields are rejected on the manifest and o
 | `extractors.workspace` | Host workspace-extractor hook name, or `null`. |
 | `fixtures` | Repository-relative fixture directory, or `null`. |
 
-At least one of `extensions`, `basenames`, and `basenamePrefixes` must contain an entry. The lists may contain empty arrays individually. The TOML built-in is the checked-in JSON example of a highlight-only pack: `src/languages/manifests/toml.language-pack.json`. The other built-ins are TypeScript objects under `src/languages/packs/`. `npm run generate:language-packs` writes them to `src/languages/manifests/builtin.language-packs.json`, which the Rust loader embeds.
+At least one of `extensions`, `basenames`, and `basenamePrefixes` must contain an entry. The lists may contain empty arrays individually. The TOML built-in is the checked-in JSON example of a highlight-only pack: `src/languages/manifests/toml.language-pack.json`. The other built-ins are TypeScript objects under `src/languages/packs/`. `npm run generate:language-packs` writes them to both `src/languages/manifests/builtin.language-packs.json` and `crates/lightwell-core/resources/builtin.language-packs.json`; the Rust loader embeds the latter.
 
 `monaco.byExtension` keys use the same extension syntax as `extensions`, but they do not have to be listed there. The web pack maps `.json` and does not list `.json` as an extension; `package.json` is claimed with a basename. Basename and prefix override keys must match a name declared on this pack. Matching is case-insensitive. The TypeScript parser stores those override keys in lowercase (`Ledgerfile` is stored as `ledgerfile`). The Rust parser keeps the spelling from the file, and the desktop viewer then runs the TypeScript parser, so a pack that reaches the viewer has lowercase keys.
 
@@ -122,16 +122,16 @@ npm run check:language-packs
 
 `npm run check:language-packs` (`scripts/check-language-pack-parity.mjs`) does four things:
 
-1. Runs `npm run generate:language-packs` and fails if `src/languages/manifests/builtin.language-packs.json` changes.
+1. Runs `npm run generate:language-packs` and fails if either generated built-in catalog changes.
 2. Asserts that `resources/language-packs/demo/language-pack.json` and `crates/lightwell-core/fixtures/language-pack-sample/.lightwell/language-packs/demo.language-pack.json` are the same JSON value.
 3. Runs `npm run test:language-packs`.
 4. Runs `cargo test -p lightwell-core --lib language_pack::tests --locked` and `cargo test -p lightwell-app --bin lightwell language_packs --locked`.
 
-After an intentional edit to a built-in pack object, regenerate the catalog and commit it:
+After an intentional edit to a built-in pack object, regenerate both catalogs and commit them:
 
 ```sh
 npm run generate:language-packs
-git add src/languages/manifests/builtin.language-packs.json
+git add src/languages/manifests/builtin.language-packs.json crates/lightwell-core/resources/builtin.language-packs.json
 ```
 
 The desktop command `validate_language_pack` reads a manifest through the Rust parser. A catalog source is a bundled id under the app resource directory `language-packs/<id>/language-pack.json`. A path source must be absolute; a directory means `language-pack.json` inside it. Install copies that file into the application config directory under `language-packs` and refuses to replace an existing file unless replacement was requested. The viewer exposes these commands when the app is built with `VITE_ENABLE_LANGUAGE_PACKS=true` (`src/map-sources/tauri.ts`). The parsers and tests run either way.
