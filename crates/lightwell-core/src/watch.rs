@@ -370,6 +370,14 @@ mod tests {
             &fixture.root,
             &fixture.root.join(".lightwell/notes.json")
         ));
+        assert!(
+            !relevant(".lightwell/groups.json"),
+            "groups.json must not force a map re-extract"
+        );
+        assert!(event_is_notes_path(
+            &fixture.root,
+            &fixture.root.join(".lightwell/groups.json")
+        ));
         assert!(event_is_notes_path(
             &fixture.root,
             &fixture.root.join(".lightwell")
