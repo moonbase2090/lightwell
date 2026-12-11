@@ -86,7 +86,7 @@ else
     esac
     (
       cd "$repo_root"
-      cargo build --release --locked -p lightwell-cli --target "$triple" --target-dir "$target_dir"
+      cargo build --release --locked -p lightwell --target "$triple" --target-dir "$target_dir"
     )
     bin="$target_dir/$triple/release/lightwell"
     if [[ ! -x "$bin" ]]; then

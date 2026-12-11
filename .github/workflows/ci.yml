@@ -39,13 +39,13 @@ jobs:
       - run: cargo test -p lightwell-core --lib --locked
       - name: Exercise project note save, stale marking, and removal
         run: |
-          cargo build --locked -p lightwell-cli
+          cargo build --locked -p lightwell
           scripts/smoke-project-notes.sh "$GITHUB_WORKSPACE/target/debug/lightwell"
       - name: Extract a schema-v1 map with the Rust CLI
         run: |
-          cargo run --quiet --locked -p lightwell-cli -- --help
-          cargo run --quiet --locked -p lightwell-cli -- open --help
-          cargo run --quiet --locked -p lightwell-cli -- extract . -o "$RUNNER_TEMP/lightwell-cli-map.json" --name Lightwell
+          cargo run --quiet --locked -p lightwell -- --help
+          cargo run --quiet --locked -p lightwell -- open --help
+          cargo run --quiet --locked -p lightwell -- extract . -o "$RUNNER_TEMP/lightwell-cli-map.json" --name Lightwell
           node_modules/.bin/tsx scripts/check-map.ts "$RUNNER_TEMP/lightwell-cli-map.json"
       - name: Watch a Rust source change with the Rust CLI
         run: node scripts/check-live-refresh.mjs "$GITHUB_WORKSPACE/target/debug/lightwell"
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
       - name: Build the CLI
-        run: cargo build --release --locked -p lightwell-cli
+        run: cargo build --release --locked -p lightwell
       - name: Smoke the CLI
         run: scripts/ci/smoke-cli.sh target/release/lightwell "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lightwell-map.json"
       - name: Check the minimum macOS version
@@ -399,5 +399,5 @@ jobs:
       - run: npm run build
       - run: python scripts/release/windows_msi_test.py
       - run: cargo test -p lightwell-core --lib --locked
-      - run: cargo test -p lightwell-cli --locked
+      - run: cargo test -p lightwell --locked
       - run: cargo test -p lightwell-app --bin lightwell --locked
