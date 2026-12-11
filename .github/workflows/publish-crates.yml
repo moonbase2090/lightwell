@@ -63,7 +63,7 @@ jobs:
         run: |
           version="${RELEASE_VERSION#v}"
           for attempt in $(seq 1 12); do
-            if cargo info "lightwell-core@$version" >/dev/null 2>&1; then
+            if cargo info --registry crates-io "lightwell-core@$version" >/dev/null 2>&1; then
               echo "lightwell-core $version is visible in the registry."
               exit 0
             fi
