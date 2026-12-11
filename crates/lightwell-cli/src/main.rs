@@ -6,6 +6,8 @@ use lightwell_core::{
     FactBlock, FactMap, MapStats, MapWatchError, MapWatcher, NotesError, Project, WorkspaceBlock,
     MAP_SCHEMA_VERSION,
 };
+mod groups;
+
 use std::env;
 use std::error::Error;
 use std::ffi::{OsStr, OsString};
@@ -14,7 +16,7 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const USAGE: &str = "Usage:\n  lightwell extract <repository> -o <facts.json> [--name <label>]\n  lightwell blocks [--json] [--file <path>]\n  lightwell notes list [-C|--repo <path>] [--json] [--check] [--map <facts.json>]\n  lightwell notes for-file [-C|--repo <path>] <path> [--json]\n  lightwell notes set [-C|--repo <path>] [--replace] [--json] [--map <facts.json>] <block-id> <text...>\n  lightwell notes set [-C|--repo <path>] --file <path> [--replace] [--json] [--map <facts.json>] <text...>\n  lightwell notes review [-C|--repo <path>] [--json] <block-id>\n  lightwell notes rm-stale [-C|--repo <path>] --yes [--json]\n  lightwell notes rm [-C|--repo <path>] [--json] <block-id>\n  lightwell open <block-id>\n  lightwell watch <repository> [--name <label>]\n  lightwell --version\n  lightwell help";
+const USAGE: &str = "Usage:\n  lightwell extract <repository> -o <facts.json> [--name <label>]\n  lightwell blocks [--json] [--file <path>]\n  lightwell notes list [-C|--repo <path>] [--json] [--check] [--map <facts.json>]\n  lightwell notes for-file [-C|--repo <path>] <path> [--json]\n  lightwell notes set [-C|--repo <path>] [--replace] [--json] [--map <facts.json>] <block-id> <text...>\n  lightwell notes set [-C|--repo <path>] --file <path> [--replace] [--json] [--map <facts.json>] <text...>\n  lightwell notes review [-C|--repo <path>] [--json] <block-id>\n  lightwell notes rm-stale [-C|--repo <path>] --yes [--json]\n  lightwell notes rm [-C|--repo <path>] [--json] <block-id>\n  lightwell groups list [-C|--repo <path>]\n  lightwell groups add [-C|--repo <path>] <name...>\n  lightwell groups rename [-C|--repo <path>] <group-id> <name...>\n  lightwell groups rm [-C|--repo <path>] <group-id>\n  lightwell groups set-feature [-C|--repo <path>] --group <group-id> --name <name> --block <block-id>... [--id <feature-id>] [--description <text>] [--status ready|wip|deprecated]\n  lightwell groups rm-feature [-C|--repo <path>] <feature-id>\n  lightwell open <block-id>\n  lightwell watch <repository> [--name <label>]\n  lightwell --version\n  lightwell help";
 
 const NOTES_STALE_ACTIONS_ENV: &str = "LIGHTWELL_ENABLE_NOTES_STALE_ACTIONS";
 
@@ -23,6 +25,7 @@ enum Invocation {
     Extract(ExtractOptions),
     Blocks(BlocksOptions),
     Notes(NotesOptions),
+    Groups(groups::GroupsOptions),
     Open(OpenOptions),
     Watch(WatchOptions),
 }
@@ -126,6 +129,13 @@ fn main() -> ExitCode {
                 }
             }
         },
+        Ok(Invocation::Groups(options)) => match groups::run_groups_command(options) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(error) => {
+                eprintln!("lightwell: {error}");
+                ExitCode::FAILURE
+            }
+        },
         Ok(Invocation::Open(options)) => match open_block_in_editor(options) {
             Ok(()) => ExitCode::SUCCESS,
             Err(error) => {
@@ -159,6 +169,9 @@ fn parse_invocation(mut arguments: impl Iterator<Item = OsString>) -> Result<Inv
     }
     if command == OsStr::new("notes") {
         return parse_notes_command(arguments);
+    }
+    if command == OsStr::new("groups") {
+        return groups::parse_groups_command(arguments).map(Invocation::Groups);
     }
     if command == OsStr::new("open") {
         return parse_open(arguments);

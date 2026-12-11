@@ -198,6 +198,7 @@ fn classify_watch(
 fn event_is_notes_path(repository_path: &Path, event_path: &Path) -> bool {
     event_path.starts_with(repository_path)
         && (event_path.ends_with(Path::new(".lightwell").join("notes.json"))
+            || event_path.ends_with(Path::new(".lightwell").join("groups.json"))
             || event_path.ends_with(".lightwell"))
 }
 
