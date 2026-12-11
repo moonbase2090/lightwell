@@ -198,6 +198,7 @@ fn classify_watch(
 fn event_is_notes_path(repository_path: &Path, event_path: &Path) -> bool {
     event_path.starts_with(repository_path)
         && (event_path.ends_with(Path::new(".lightwell").join("notes.json"))
+            || event_path.ends_with(Path::new(".lightwell").join("groups.json"))
             || event_path.ends_with(".lightwell"))
 }
 
@@ -368,6 +369,14 @@ mod tests {
         assert!(event_is_notes_path(
             &fixture.root,
             &fixture.root.join(".lightwell/notes.json")
+        ));
+        assert!(
+            !relevant(".lightwell/groups.json"),
+            "groups.json must not force a map re-extract"
+        );
+        assert!(event_is_notes_path(
+            &fixture.root,
+            &fixture.root.join(".lightwell/groups.json")
         ));
         assert!(event_is_notes_path(
             &fixture.root,

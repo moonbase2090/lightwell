@@ -9,6 +9,7 @@ import type {
   ResolvedCommitRange,
   EditorSettings,
   EditorTemplatePreset,
+  FeatureGroupsUpdate,
   MapSourceDocument,
   MapSourceEntry,
   ProjectNoteView,
@@ -149,15 +150,21 @@ export function parseMapSourceDocument(value: unknown): MapSourceDocument {
     throw new Error("The desktop app returned an invalid workspace map.");
   }
 
-  if (!("projectNotes" in value)) {
-    return { facts: value.facts, annotations: value.annotations };
-  }
+  const featureGroupsError = typeof value.featureGroupsError === "string" ? value.featureGroupsError : undefined;
+  const base = featureGroupsError === undefined
+    ? { facts: value.facts, annotations: value.annotations }
+    : { facts: value.facts, annotations: value.annotations, featureGroupsError };
+  if (!("projectNotes" in value)) return base;
+  return { ...base, projectNotes: parseProjectNotesSnapshot(value.projectNotes) };
+}
 
-  return {
-    facts: value.facts,
-    annotations: value.annotations,
-    projectNotes: parseProjectNotesSnapshot(value.projectNotes),
-  };
+export function parseFeatureGroupsUpdate(value: unknown): { readonly path: string } & FeatureGroupsUpdate {
+  if (!isRecord(value) || typeof value.path !== "string" || !("annotations" in value)) {
+    throw new Error("The desktop app returned an invalid feature groups update.");
+  }
+  return typeof value.featureGroupsError === "string"
+    ? { path: value.path, annotations: value.annotations, error: value.featureGroupsError }
+    : { path: value.path, annotations: value.annotations };
 }
 
 function parseProjectNoteView(value: unknown): ProjectNoteView {

@@ -25,6 +25,9 @@ import {
   GitBranch,
   Layers3,
   Maximize2,
+  Pencil,
+  Plus,
+  Trash2,
   Search,
   RotateCw,
   Settings2,
@@ -41,7 +44,7 @@ import {
   type NodeMouseHandler,
 } from "@xyflow/react";
 import { isTauri } from "@tauri-apps/api/core";
-import type { MapSource, MapSourceDocument, MapSourceEntry, ProjectNoteView, ProjectNotesSnapshot, ResolvedCommitRange, SourceDefinition } from "./map-source.js";
+import type { FeatureGroupsUpdate, FeatureInput, MapSource, MapSourceDocument, MapSourceEntry, ProjectNoteView, ProjectNotesSnapshot, ResolvedCommitRange, SourceDefinition } from "./map-source.js";
 import { mapFooterText } from "./map-footer.js";
 import { moduleAttributesLabel, moduleKindLabel } from "./module-language.js";
 import CommitRangePicker from "./CommitRangePicker.js";
@@ -78,6 +81,7 @@ import type { CommitChanges, CommitSummary } from "./map-source.js";
 import { readThemePreference, resolveTheme, saveThemePreference, type ThemePreference } from "./theme.js";
 import { clampTextSize, readTextSize, textSizeVars, writeTextSize, type TextSize } from "./type-scale.js";
 import { readWordWrapPreference, readWordWrapShortcut, saveWordWrapPreference, saveWordWrapShortcut } from "./source-view-preferences.js";
+import { FeatureDialog, GroupNameDialog } from "./FeatureGroupDialogs.js";
 import ProjectNotesDialog from "./ProjectNotesDialog.js";
 import { readNoteRevisionConflict } from "./notes-reload.js";
 import NoteContextMenu, {
@@ -398,6 +402,7 @@ function DetailsPanel({
   onAddNote,
   note,
   onBlockContextMenu,
+  onEditFeature,
 }: {
   readonly node: DisplayNode;
   readonly map: ResolvedMap;
@@ -410,6 +415,8 @@ function DetailsPanel({
   /** The saved project note for this block, shown above the stats. */
   readonly note?: ProjectNoteView;
   readonly onBlockContextMenu?: (block: DisplayBlock, x: number, y: number) => void;
+  /** Opens the feature editor; present for a feature when feature groups can be saved. */
+  readonly onEditFeature?: () => void;
 }) {
   const rowMenuProps = (block: DisplayBlock) => onBlockContextMenu === undefined ? {} : {
     "aria-haspopup": "menu" as const,
@@ -444,6 +451,9 @@ function DetailsPanel({
           ))}
         </div>
         <div className="detail-path"><span>GROUP</span><code>{node.pathLabel}</code></div>
+        {onEditFeature !== undefined && (
+          <button className="open-block-button" type="button" onClick={onEditFeature}><Pencil size={13} /> Edit feature</button>
+        )}
       </aside>
     );
   }
@@ -576,6 +586,11 @@ function FeatureFooter({
   onGroupChange,
   onFeatureSelect,
   onFeatureHover,
+  groupsError,
+  onNewGroup,
+  onRenameGroup,
+  onDeleteGroup,
+  onNewFeature,
 }: {
   readonly map: ResolvedMap;
   readonly group: AnnotationOverlay["groups"][number] | undefined;
@@ -584,6 +599,13 @@ function FeatureFooter({
   readonly onGroupChange: (id: string) => void;
   readonly onFeatureSelect: (feature: DisplayFeature) => void;
   readonly onFeatureHover: (id: string | null) => void;
+  /** Why the saved groups could not be read; the footer shows it in place of the groups. */
+  readonly groupsError: string;
+  /** The editing actions are present only when the source can save feature groups. */
+  readonly onNewGroup?: () => void;
+  readonly onRenameGroup?: (id: string) => void;
+  readonly onDeleteGroup?: (id: string) => void;
+  readonly onNewFeature?: () => void;
 }) {
   const groups = map.annotations.groups;
   const currentGroup = groups.find((item) => item.id === group?.id) ?? groups[0];
@@ -605,7 +627,16 @@ function FeatureFooter({
               {item.label}<span>{item.featureIds.length}</span>
             </button>
           ))}
+          {onNewGroup !== undefined && (
+            <button className="group-tab group-tab-add" type="button" aria-label="New group" title="New feature group" onClick={onNewGroup}><Plus size={13} /></button>
+          )}
         </div>
+        {currentGroup !== undefined && onRenameGroup !== undefined && onDeleteGroup !== undefined && (
+          <div className="group-actions">
+            <button type="button" aria-label="Rename group" title="Rename this group" onClick={() => onRenameGroup(currentGroup.id)}><Pencil size={13} /></button>
+            <button type="button" aria-label="Delete group" title="Delete this group" onClick={() => onDeleteGroup(currentGroup.id)}><Trash2 size={13} /></button>
+          </div>
+        )}
         <span className="footer-hint">Hover a feature to trace its code</span>
       </div>
       <div className="feature-cards">
@@ -631,7 +662,22 @@ function FeatureFooter({
             </button>
           );
         })}
-        {features.length === 0 && <div className="feature-empty">No feature notes in this group.</div>}
+        {onNewFeature !== undefined && currentGroup !== undefined && (
+          <button className="feature-card feature-card-new" type="button" onClick={onNewFeature}>
+            <span className="feature-type">NEW</span>
+            <span className="feature-title"><Plus size={14} /> New feature</span>
+            <span className="feature-meta">Pick blocks to group</span>
+          </button>
+        )}
+        {groupsError !== "" && <div className="feature-empty feature-groups-error" role="alert"><CircleAlert size={14} /> {groupsError}</div>}
+        {groupsError === "" && groups.length === 0 && (
+          <div className="feature-empty">
+            {onNewGroup === undefined
+              ? "No feature groups in this map."
+              : <>No feature groups yet. <button className="feature-empty-action" type="button" onClick={onNewGroup}>Create a group</button> to collect related blocks.</>}
+          </div>
+        )}
+        {groupsError === "" && groups.length > 0 && features.length === 0 && onNewFeature === undefined && <div className="feature-empty">No feature notes in this group.</div>}
       </div>
     </footer>
   );
@@ -807,6 +853,9 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
   }, [mapKey, mapSource.languagePacks]);
   const [loadedMap, setLoadedMap] = useState<LoadedMapState>({ kind: "loading", id: null });
   const [workspaceError, setWorkspaceError] = useState("");
+  const [featureGroupsError, setFeatureGroupsError] = useState("");
+  const [featureDialog, setFeatureDialog] = useState<{ readonly feature?: DisplayFeature } | null>(null);
+  const [groupDialog, setGroupDialog] = useState<{ readonly groupId: string | null } | null>(null);
   const [openingWorkspace, setOpeningWorkspace] = useState(false);
   const [notesDialog, setNotesDialog] = useState<{ readonly blockId: string | null; readonly initialText: string } | null>(null);
   const notesDirtyRef = useRef(false);
@@ -1081,6 +1130,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
             }
           : current);
         setWorkspaceError("");
+        setFeatureGroupsError(updatedDocument.featureGroupsError ?? "");
         setMapRefreshVersion((version) => version + 1);
       } catch (error: unknown) {
         setWorkspaceError(`Could not apply a live map update: ${describeError(error, "Invalid map data.")}`);
@@ -1100,11 +1150,25 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
               : current);
           }
         : undefined;
+      const onFeatureGroups = mapSource.featureGroups === undefined
+        ? undefined
+        : (update: FeatureGroupsUpdate) => {
+            if (cancelled) return;
+            try {
+              const annotations = parseAnnotationOverlay(update.annotations);
+              setLoadedMap((current) => current.kind === "ready" && current.id === mapKey
+                ? { ...current, map: resolveMap(current.map.facts, annotations) }
+                : current);
+              setFeatureGroupsError(update.error ?? "");
+            } catch (error: unknown) {
+              setWorkspaceError(`Could not apply a feature group update: ${describeError(error, "Invalid feature group data.")}`);
+            }
+          };
       void watchMap.call(mapSource, mapKey, acceptUpdate, (error) => {
         if (!cancelled) {
           setWorkspaceError(`Live refresh failed: ${describeError(error, "The workspace watcher stopped.")}`);
         }
-      }, onNotes).then((cleanup) => {
+      }, onNotes, onFeatureGroups).then((cleanup) => {
         if (cancelled) cleanup();
         else unwatch = cleanup;
       }).catch((error: unknown) => {
@@ -1123,6 +1187,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
         );
         if (!cancelled) {
           setWorkspaceError("");
+          setFeatureGroupsError(document.featureGroupsError ?? "");
           setLoadedMap({
             kind: "ready",
             id: mapKey,
@@ -1377,6 +1442,49 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       : current);
     if (import.meta.env.VITE_ENABLE_MAP_POPOUT !== "false") setNotesRevision((current) => current + 1);
   }, [mapKey]);
+
+  const featureGroupsSource = mapSource.featureGroups;
+  const applyAnnotations = useCallback((annotations: unknown) => {
+    const overlay = parseAnnotationOverlay(annotations);
+    setLoadedMap((current) => current.kind === "ready" && current.id === mapKey
+      ? { ...current, map: resolveMap(current.map.facts, overlay) }
+      : current);
+    setFeatureGroupsError("");
+    return overlay;
+  }, [mapKey]);
+  const createFeatureGroup = useCallback(async (label: string) => {
+    if (featureGroupsSource === undefined || mapKey === null) return;
+    const known = new Set(map?.annotations.groups.map((group) => group.id));
+    const overlay = applyAnnotations(await featureGroupsSource.createGroup(mapKey, label));
+    const created = overlay.groups.find((group) => !known.has(group.id));
+    if (created !== undefined) setActiveGroupId(created.id);
+    setActiveFeatureId(null);
+  }, [featureGroupsSource, mapKey, map, applyAnnotations]);
+  const renameFeatureGroup = useCallback(async (groupId: string, label: string) => {
+    if (featureGroupsSource === undefined || mapKey === null) return;
+    applyAnnotations(await featureGroupsSource.renameGroup(mapKey, groupId, label));
+  }, [featureGroupsSource, mapKey, applyAnnotations]);
+  const deleteFeatureGroup = useCallback(async (groupId: string) => {
+    if (featureGroupsSource === undefined || mapKey === null) return;
+    const overlay = applyAnnotations(await featureGroupsSource.deleteGroup(mapKey, groupId));
+    setActiveGroupId(overlay.groups[0]?.id ?? "");
+    setActiveFeatureId(null);
+    setSelectedId((current) => overlay.features.some((feature) => feature.id === current) || !current.startsWith("feature:") ? current : (map?.facts.project.id ?? current));
+  }, [featureGroupsSource, mapKey, map, applyAnnotations]);
+  const saveFeatureInGroup = useCallback(async (input: FeatureInput) => {
+    if (featureGroupsSource === undefined || mapKey === null) return;
+    const overlay = applyAnnotations(await featureGroupsSource.saveFeature(mapKey, input));
+    setActiveGroupId(input.groupId);
+    setActiveFeatureId(null);
+    const saved = input.id ?? overlay.groups.find((group) => group.id === input.groupId)?.featureIds.at(-1) ?? null;
+    if (saved !== null) setSelectedId(saved);
+  }, [featureGroupsSource, mapKey, applyAnnotations]);
+  const deleteFeatureById = useCallback(async (featureId: string) => {
+    if (featureGroupsSource === undefined || mapKey === null) return;
+    applyAnnotations(await featureGroupsSource.deleteFeature(mapKey, featureId));
+    setActiveFeatureId(null);
+    setSelectedId((current) => current === featureId ? (map?.facts.project.id ?? current) : current);
+  }, [featureGroupsSource, mapKey, map, applyAnnotations]);
 
   useEffect(() => {
     if (map === null || initializedMapKeyRef.current === mapKey) return;
@@ -2359,6 +2467,20 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       onGroupChange={(id) => { setActiveGroupId(id); setActiveFeatureId(null); }}
       onFeatureSelect={(feature) => { setSelectedId(feature.id); setActiveFeatureId(null); setActiveNodeId(null); setInspectedBlockId(null); }}
       onFeatureHover={(id) => { setActiveFeatureId(id); if (id !== null) setActiveNodeId(null); }}
+      groupsError={featureGroupsError}
+      {...(featureGroupsSource === undefined ? {} : {
+        onNewGroup: () => setGroupDialog({ groupId: null }),
+        onRenameGroup: (id: string) => setGroupDialog({ groupId: id }),
+        onDeleteGroup: (id: string) => {
+          const target = map.annotations.groups.find((item) => item.id === id);
+          if (target === undefined) return;
+          const count = target.featureIds.length;
+          const detail = count === 0 ? "" : ` and its ${count} ${count === 1 ? "feature" : "features"}`;
+          if (!window.confirm(`Delete the group ${target.label}${detail}? Blocks stay on the map.`)) return;
+          deleteFeatureGroup(id).catch((error: unknown) => setWorkspaceError(describeError(error, "Could not delete the group.")));
+        },
+        onNewFeature: () => setFeatureDialog({}),
+      })}
     />
   );
   const stateChartCanvas = import.meta.env.VITE_ENABLE_STATE_CHART !== "false" && stateChartOpen ? (
@@ -2604,6 +2726,7 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       canOpenSource={mapSource.editor !== undefined}
       onSelectBlock={setSelectedId}
       onBlockContextMenu={showBlockMenu}
+      {...(featureGroupsSource !== undefined && selected.virtual ? { onEditFeature: () => setFeatureDialog({ feature: selected }) } : {})}
       {...(noteByBlockId.has(selected.id) ? { note: noteByBlockId.get(selected.id)! } : {})}
       {...(selectedNoteAction === undefined ? {} : {
         noteAction: selectedNoteAction,
@@ -2617,6 +2740,27 @@ function App({ mapSource }: { readonly mapSource: MapSource }) {
       {noteMenuView}
       {noteActionError.length > 0 && (
         <div className="note-action-error" role="alert"><CircleAlert size={14} />{noteActionError}</div>
+      )}
+      {groupDialog !== null && featureGroupsSource !== undefined && (
+        <GroupNameDialog
+          title={groupDialog.groupId === null ? "New feature group" : "Rename feature group"}
+          initial={groupDialog.groupId === null ? "" : map.annotations.groups.find((item) => item.id === groupDialog.groupId)?.label ?? ""}
+          submitLabel={groupDialog.groupId === null ? "Create group" : "Save name"}
+          onSubmit={(label) => groupDialog.groupId === null ? createFeatureGroup(label) : renameFeatureGroup(groupDialog.groupId, label)}
+          onClose={() => setGroupDialog(null)}
+        />
+      )}
+      {featureDialog !== null && featureGroupsSource !== undefined && chosenGroup !== undefined && (
+        <FeatureDialog
+          map={map}
+          groupId={featureDialog.feature === undefined
+            ? chosenGroup.id
+            : map.annotations.groups.find((item) => item.featureIds.includes(featureDialog.feature!.id))?.id ?? chosenGroup.id}
+          {...(featureDialog.feature === undefined ? {} : { feature: featureDialog.feature })}
+          onSave={saveFeatureInGroup}
+          {...(featureDialog.feature === undefined ? {} : { onDelete: () => deleteFeatureById(featureDialog.feature!.id) })}
+          onClose={() => setFeatureDialog(null)}
+        />
       )}
       {notesDialog !== null && projectNotesSource !== undefined && (
         <ProjectNotesDialog

@@ -7,6 +7,7 @@ mod editor;
 mod extract;
 mod facts;
 mod go_source;
+mod groups;
 mod jvm_source;
 pub mod language_pack;
 mod manifest;
@@ -40,6 +41,10 @@ pub use extract::{
 pub use facts::{
     AppBlock, BlockBase, CargoFeatureBlock, Connection, CrateBlock, DependencyScope, FactBlock,
     FactGroup, FactMap, MapStats, ModuleBlock, Project, WorkspaceBlock, MAP_SCHEMA_VERSION,
+};
+pub use groups::{
+    create_group, delete_feature, delete_group, load_feature_groups, rename_group, save_feature,
+    FeatureEntry, FeatureGroupEntry, FeatureGroups, FeatureInput, GroupsError,
 };
 pub use language_pack::{
     builtin_language_pack_manifests, default_user_language_packs_directory, load_language_packs,

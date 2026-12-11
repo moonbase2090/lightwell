@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Feature groups work in the desktop app for any workspace it opens, with no CLI step. The footer has a "+" tab to create a group, buttons to rename or delete the active group, a "New feature" card, and a feature editor with a searchable block picker, status and group. Groups are saved in `.lightwell/groups.json`, and a change from the app or from `lightwell groups` shows in the open app.
+- `lightwell groups` lists, creates, renames and removes feature groups and features from the command line, printing JSON for scripts and agents.
+
 ## 0.1.36 - 2026-11-28
 
 ### Fixed

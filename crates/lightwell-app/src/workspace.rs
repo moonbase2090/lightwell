@@ -1,10 +1,11 @@
 use lightwell_core::{
-    block_diff_for, commit_changes_for, definitions_for_map, discover_project_workspace,
-    extract_cargo_map, filter_commits_that_are_ancestors, open_target, path_diff_for,
-    project_notes_for_map, recent_commits, remove_project_note_expecting, resolve_block_target,
-    resolve_block_target_in_map, set_project_note_for_map_expecting,
-    update_project_note_text_expecting, BlockDiffDocument, CommitChanges, CommitSummary,
-    EditorError, EditorSettings, EditorTarget, EditorTemplatePreset, FactMap, MapExtractionError,
+    block_diff_for, commit_changes_for, create_group, definitions_for_map, delete_feature,
+    delete_group, discover_project_workspace, extract_cargo_map, filter_commits_that_are_ancestors,
+    load_feature_groups, open_target, path_diff_for, project_notes_for_map, recent_commits,
+    remove_project_note_expecting, rename_group, resolve_block_target, resolve_block_target_in_map,
+    save_feature, set_project_note_for_map_expecting, update_project_note_text_expecting,
+    BlockDiffDocument, CommitChanges, CommitSummary, EditorError, EditorSettings, EditorTarget,
+    EditorTemplatePreset, FactMap, FeatureGroups, FeatureInput, GroupsError, MapExtractionError,
     MapWatchError, MapWatcher, NoteConflictCurrent, NoteWriteExpectation, NotesError,
     ProjectNoteView, WatchUpdate, EDITOR_TEMPLATE_PRESETS,
 };
@@ -35,6 +36,9 @@ pub struct WorkspaceEntry {
 pub struct WorkspaceMapDocument {
     facts: FactMap,
     annotations: Value,
+    /// Why the workspace's feature groups could not be read. The groups are left out until the
+    /// file is fixed, and the file is never rewritten.
+    feature_groups_error: Option<String>,
     project_notes: ProjectNotesState,
 }
 
@@ -77,9 +81,18 @@ struct WorkspaceNotesUpdate {
     project_notes: ProjectNotesState,
 }
 
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct WorkspaceGroupsUpdate {
+    path: String,
+    annotations: Value,
+    feature_groups_error: Option<String>,
+}
+
 enum WorkspaceWatchMessage {
     Map(WorkspaceMapUpdate),
     Notes(WorkspaceNotesUpdate),
+    Groups(WorkspaceGroupsUpdate),
 }
 
 #[derive(Debug, Serialize)]
@@ -502,6 +515,9 @@ fn start_workspace_watcher(
                     WorkspaceWatchMessage::Notes(update) => {
                         thread_app.emit("workspace-notes-changed", update)
                     }
+                    WorkspaceWatchMessage::Groups(update) => {
+                        thread_app.emit("workspace-groups-changed", update)
+                    }
                 };
                 if let Err(error) = emitted {
                     eprintln!("Lightwell could not send a workspace update: {error}");
@@ -577,6 +593,16 @@ fn forward_map_changes(
                 if !emit(WorkspaceWatchMessage::Notes(update)) {
                     break;
                 }
+                // A change to `.lightwell` can be the groups file as well as the notes file.
+                let (annotations, feature_groups_error) = workspace_annotations(root, &facts);
+                let update = WorkspaceGroupsUpdate {
+                    path: root.to_string_lossy().into_owned(),
+                    annotations,
+                    feature_groups_error,
+                };
+                if !emit(WorkspaceWatchMessage::Groups(update)) {
+                    break;
+                }
             }
             Err(error @ MapWatchError::Extraction(_)) => {
                 eprintln!("Lightwell could not refresh the workspace map: {error}");
@@ -647,22 +673,35 @@ fn workspace_root(path: &str) -> Result<PathBuf, String> {
     Ok(root)
 }
 
-fn empty_annotations(facts: &FactMap) -> Value {
+fn annotations_with_groups(facts: &FactMap, groups: &FeatureGroups) -> Value {
     json!({
         "schemaVersion": 1,
         "projectId": &facts.project.id,
         "blocks": {},
-        "features": [],
-        "groups": [],
+        "features": groups.features,
+        "groups": groups.groups,
     })
+}
+
+/// The annotation overlay for a workspace: the feature groups saved in `.lightwell/groups.json`.
+/// A file that cannot be read leaves the groups out and reports why.
+fn workspace_annotations(root: &Path, facts: &FactMap) -> (Value, Option<String>) {
+    match load_feature_groups(root) {
+        Ok(groups) => (annotations_with_groups(facts, &groups), None),
+        Err(error) => (
+            annotations_with_groups(facts, &FeatureGroups::default()),
+            Some(error.to_string()),
+        ),
+    }
 }
 
 fn workspace_map_document(root: &Path, facts: FactMap) -> WorkspaceMapDocument {
     let project_notes = notes_state(root, &facts);
-    let annotations = empty_annotations(&facts);
+    let (annotations, feature_groups_error) = workspace_annotations(root, &facts);
     WorkspaceMapDocument {
         facts,
         annotations,
+        feature_groups_error,
         project_notes,
     }
 }
@@ -805,17 +844,83 @@ fn write_recent_workspaces(path: &Path, workspaces: &[WorkspaceEntry]) -> Result
     })
 }
 
+fn feature_group_result(
+    watchers: &WorkspaceWatchers,
+    root: &Path,
+    result: Result<FeatureGroups, GroupsError>,
+) -> Result<Value, String> {
+    let groups = result.map_err(|error| error.to_string())?;
+    let facts = watchers.current_map(root)?;
+    Ok(annotations_with_groups(&facts, &groups))
+}
+
+#[tauri::command(async)]
+pub fn create_feature_group(
+    watchers: State<'_, WorkspaceWatchers>,
+    path: String,
+    label: String,
+) -> Result<Value, String> {
+    let root = workspace_root(&path)?;
+    feature_group_result(&watchers, &root, create_group(&root, &label))
+}
+
+#[tauri::command(async)]
+pub fn rename_feature_group(
+    watchers: State<'_, WorkspaceWatchers>,
+    path: String,
+    group_id: String,
+    label: String,
+) -> Result<Value, String> {
+    let root = workspace_root(&path)?;
+    feature_group_result(&watchers, &root, rename_group(&root, &group_id, &label))
+}
+
+#[tauri::command(async)]
+pub fn delete_feature_group(
+    watchers: State<'_, WorkspaceWatchers>,
+    path: String,
+    group_id: String,
+) -> Result<Value, String> {
+    let root = workspace_root(&path)?;
+    feature_group_result(&watchers, &root, delete_group(&root, &group_id))
+}
+
+#[tauri::command(async)]
+pub fn save_workspace_feature(
+    watchers: State<'_, WorkspaceWatchers>,
+    path: String,
+    feature: FeatureInput,
+) -> Result<Value, String> {
+    let root = workspace_root(&path)?;
+    let facts = watchers.current_map(&root)?;
+    feature_group_result(&watchers, &root, save_feature(&root, &facts, &feature))
+}
+
+#[tauri::command(async)]
+pub fn delete_workspace_feature(
+    watchers: State<'_, WorkspaceWatchers>,
+    path: String,
+    feature_id: String,
+) -> Result<Value, String> {
+    let root = workspace_root(&path)?;
+    feature_group_result(&watchers, &root, delete_feature(&root, &feature_id))
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         forward_map_changes, normalize_editor_settings, read_editor_settings,
-        read_recent_workspaces, workspace_root, write_editor_settings, write_recent_workspaces,
-        WorkspaceEntry, WorkspaceWatchMessage,
+        read_recent_workspaces, workspace_annotations, workspace_root, write_editor_settings,
+        write_recent_workspaces, WorkspaceEntry, WorkspaceWatchMessage,
     };
-    use lightwell_core::{extract_cargo_map, EditorSettings, FactBlock, MapWatcher};
+    use lightwell_core::{
+        create_group, extract_cargo_map, EditorSettings, FactBlock, FactMap, MapWatcher,
+    };
+    use serde_json::json;
     use std::fs;
     use std::path::PathBuf;
     use std::sync::{Arc, RwLock};
+    use std::thread;
     use std::time::{SystemTime, UNIX_EPOCH};
 
     fn temporary_directory(label: &str) -> PathBuf {
@@ -989,7 +1094,7 @@ mod tests {
                 updates.push(update);
                 false
             }
-            WorkspaceWatchMessage::Notes(_) => true,
+            WorkspaceWatchMessage::Notes(_) | WorkspaceWatchMessage::Groups(_) => true,
         });
 
         assert_eq!(updates.len(), 1);
@@ -1005,6 +1110,84 @@ mod tests {
             serde_json::to_value(&*cached).unwrap(),
         );
         drop(cached);
+        fs::remove_dir_all(root).expect("temporary folder should be removed");
+    }
+
+    #[test]
+    fn a_groups_file_change_forwards_the_saved_groups() {
+        let root = temporary_directory("forward-groups");
+        fs::create_dir_all(root.join("src")).expect("fixture source folder should be created");
+        fs::write(
+            root.join("Cargo.toml"),
+            "[package]\nname = \"groups-fixture\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+        )
+        .expect("fixture manifest should be written");
+        fs::write(root.join("src/lib.rs"), "pub fn value() -> u8 { 1 }\n")
+            .expect("fixture library should be written");
+        let root = root.canonicalize().expect("fixture root should resolve");
+        create_group(&root, "First").expect("first group should save");
+
+        let mut watcher = MapWatcher::new(&root, None).expect("watcher should start");
+        let cache =
+            RwLock::new(extract_cargo_map(&root, None).expect("fixture map should extract"));
+        let writer_root = root.clone();
+        let writer = thread::spawn(move || {
+            thread::sleep(std::time::Duration::from_millis(300));
+            create_group(&writer_root, "Second").expect("second group should save");
+        });
+
+        let mut forwarded = None;
+        forward_map_changes(&mut watcher, &cache, &root, |update| match update {
+            WorkspaceWatchMessage::Groups(update) => {
+                let count = update.annotations["groups"].as_array().map_or(0, Vec::len);
+                if count == 2 {
+                    forwarded = Some(update);
+                    false
+                } else {
+                    true
+                }
+            }
+            _ => true,
+        });
+        writer.join().expect("writer thread should finish");
+
+        let update = forwarded.expect("a groups update should be forwarded");
+        assert_eq!(update.path, root.to_string_lossy());
+        assert_eq!(update.feature_groups_error, None);
+        assert_eq!(update.annotations["groups"][1]["label"], "Second");
+        assert_eq!(
+            update.annotations["projectId"],
+            cache.read().unwrap().project.id
+        );
+        fs::remove_dir_all(root).expect("temporary folder should be removed");
+    }
+
+    #[test]
+    fn an_unreadable_groups_file_is_reported_and_leaves_the_groups_out() {
+        let root = temporary_directory("damaged-groups");
+        fs::create_dir_all(root.join(".lightwell")).expect("fixture folder should be created");
+        fs::write(root.join(".lightwell/groups.json"), "<<<<<<< ours")
+            .expect("damaged file should be written");
+        let facts = FactMap::schema_v1(
+            lightwell_core::Project {
+                id: "workspace:t".to_owned(),
+                name: "t".to_owned(),
+                root_path: ".".to_owned(),
+            },
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            lightwell_core::MapStats::default(),
+        );
+        let (annotations, error) = workspace_annotations(&root, &facts);
+        assert!(error
+            .expect("the damage should be reported")
+            .contains("not valid"));
+        assert_eq!(annotations["groups"], json!([]));
+        assert_eq!(
+            fs::read_to_string(root.join(".lightwell/groups.json")).unwrap(),
+            "<<<<<<< ours"
+        );
         fs::remove_dir_all(root).expect("temporary folder should be removed");
     }
 }

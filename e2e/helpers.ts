@@ -104,6 +104,51 @@ export async function gotoIpc(page: Page, overrides: {
       if (handler === undefined) throw new Error("The map subscription is missing.");
       handler({ event: "workspace-map-changed", id: 1, payload: { workspaceId, document: Reflect.get(maps, workspaceId) } });
     };
+    // The desktop app keeps feature groups in `.lightwell/groups.json`; the mock keeps them here.
+    const groupsState: { features: Record<string, unknown>[]; groups: { id: string; label: string; featureIds: string[] }[] } = { features: [], groups: [] };
+    w.__LW_FAIL_FEATURE_SAVE__ = undefined;
+    const slug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+    const uniqueId = (prefix: string, label: string, taken: string[]) => {
+      let id = `${prefix}:${slug(label)}`;
+      for (let n = 2; taken.includes(id); n += 1) id = `${prefix}:${slug(label)}-${n}`;
+      return id;
+    };
+    const featureGroupsCommand = (cmd: string, args: Record<string, unknown>, doc: { facts: { blocks: { id: string; fingerprint: string; sourcePath: string | null }[] }; annotations: Record<string, unknown> }) => {
+      if (cmd === "create_feature_group") {
+        const label = String(args.label ?? "").trim().replace(/\s+/g, " ");
+        if (label === "") throw "Give the group a name.";
+        groupsState.groups.push({ id: uniqueId("group", label, groupsState.groups.map((g) => g.id)), label, featureIds: [] });
+      } else if (cmd === "rename_feature_group") {
+        const group = groupsState.groups.find((g) => g.id === args.groupId);
+        if (!group) throw `No feature group has the ID ${String(args.groupId)}.`;
+        group.label = String(args.label);
+      } else if (cmd === "delete_feature_group") {
+        const index = groupsState.groups.findIndex((g) => g.id === args.groupId);
+        if (index < 0) throw `No feature group has the ID ${String(args.groupId)}.`;
+        const [removed] = groupsState.groups.splice(index, 1);
+        for (const id of removed.featureIds) {
+          if (!groupsState.groups.some((g) => g.featureIds.includes(id))) groupsState.features = groupsState.features.filter((f) => f.id !== id);
+        }
+      } else if (cmd === "save_workspace_feature") {
+        if (w.__LW_FAIL_FEATURE_SAVE__) throw String(w.__LW_FAIL_FEATURE_SAVE__);
+        const input = args.feature as { id: string | null; groupId: string; label: string; description: string; status: string; memberIds: string[] };
+        w.__LW_FEATURE_INPUT__ = input;
+        const members = input.memberIds.map((id) => doc.facts.blocks.find((b) => b.id === id) ?? (() => { throw `The workspace map has no block with the ID ${id}.`; })());
+        const id = input.id ?? uniqueId("feature", input.label, groupsState.features.map((f) => String(f.id)));
+        const entry = {
+          id, label: input.label.trim(), description: input.description, kind: "FEATURE", status: input.status, memberIds: input.memberIds,
+          pathLabel: members[0]?.sourcePath ?? "", sourceFingerprints: Object.fromEntries(members.map((b) => [b.id, b.fingerprint])),
+        };
+        const at = groupsState.features.findIndex((f) => f.id === id);
+        if (at >= 0) groupsState.features[at] = entry; else groupsState.features.push(entry);
+        for (const group of groupsState.groups) group.featureIds = group.featureIds.filter((f) => f !== id);
+        groupsState.groups.find((g) => g.id === input.groupId)?.featureIds.push(id);
+      } else {
+        groupsState.features = groupsState.features.filter((f) => f.id !== args.featureId);
+        for (const group of groupsState.groups) group.featureIds = group.featureIds.filter((f) => f !== args.featureId);
+      }
+      return { ...doc.annotations, features: groupsState.features, groups: groupsState.groups };
+    };
     const notesState: { notes: { blockId: string; text: string; sourceFingerprint: string; author: string; updatedAt: string; stale: boolean }[] } = {
       notes: [],
     };
@@ -237,6 +282,12 @@ export async function gotoIpc(page: Page, overrides: {
           return languagePackSnapshot();
         case "open_language_packs_directory":
           return undefined;
+        case "create_feature_group":
+        case "rename_feature_group":
+        case "delete_feature_group":
+        case "save_workspace_feature":
+        case "delete_workspace_feature":
+          return featureGroupsCommand(cmd, args, Reflect.get(caps.maps, String(args.path)) as Parameters<typeof featureGroupsCommand>[2]);
         case "add_workspace_note":
         case "edit_workspace_note": {
           notesRevision += 1;

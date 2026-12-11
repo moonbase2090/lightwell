@@ -195,6 +195,17 @@ lightwell notes rm-stale --yes
 lightwell notes rm crate:lightwell-core
 ```
 
+Feature groups use the same file the desktop app edits, `.lightwell/groups.json`. Each command prints the groups as one line of JSON:
+
+```sh
+lightwell groups list
+lightwell groups add Core engine
+lightwell groups set-feature --group group:core-engine --name "Map reading" --block crate:lightwell-core --description "Reads the workspace map." --status ready
+lightwell groups rename group:core-engine Engine
+lightwell groups rm-feature feature:map-reading
+lightwell groups rm group:engine
+```
+
 `lightwell notes set` writes `.lightwell/notes.json` but does not stage or commit it. Agents and other automation that want the note in version control should run `git add .lightwell/notes.json` after a successful save, then commit and push with their usual Git workflow. The notes CLI does not run `git add` or `git commit`.
 
 Use a `blocks[].id` value from the extracted map. `lightwell blocks` lists the current workspace's blocks with their IDs, labels, kinds, and source paths (`--json` for machine-readable output, `--file <path>` to list only the blocks from one source file), so no separate extract step is needed to find an ID. `notes set --file <path> <text...>` saves a note on the one block whose source path matches exactly; when several blocks share that file (for example a module and its symbols) it lists the candidate block IDs and saves nothing, and when none match it suggests similar paths. An unknown block ID in `notes set` also prints did-you-mean block IDs on stderr. `notes list` extracts the current workspace map, or reads a facts file passed with `--map`, and marks a note stale when its block is missing or its source fingerprint changed. Stale notes stay in the file until you remove or replace them. With `LIGHTWELL_ENABLE_NOTES_STALE_ACTIONS=true`, `notes review <block-id>` re-fingerprints a note whose text still matches the current block, and `notes rm-stale --yes` deletes every stale note (`--yes` required). Those two commands refuse to run when the environment variable is unset. The checked-in browser preview continues to use the separate `maps/*.annotations.json` overlays above. See [the schema reference](docs/schema.md) for both formats.
