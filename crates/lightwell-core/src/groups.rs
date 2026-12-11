@@ -4,9 +4,11 @@
 //! `docs/schema.md`). The desktop app and the CLI both read and write it, so a group made in
 //! either place shows in the other. Facts and project notes stay in their own files.
 
+use fs2::FileExt;
 use std::collections::BTreeMap;
 use std::fmt;
 use std::fs;
+use std::fs::OpenOptions;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
@@ -115,6 +117,27 @@ impl std::error::Error for GroupsError {}
 
 fn groups_path(root: &Path) -> PathBuf {
     root.join(".lightwell").join("groups.json")
+}
+
+fn lock_groups(root: &Path) -> Result<std::fs::File, GroupsError> {
+    let directory = root.join(".lightwell");
+    fs::create_dir_all(&directory).map_err(|source| GroupsError::Io {
+        path: directory.clone(),
+        source,
+    })?;
+    let path = directory.join("groups.lock");
+    let lock = OpenOptions::new()
+        .create(true)
+        .read(true)
+        .write(true)
+        .open(&path)
+        .map_err(|source| GroupsError::Io {
+            path: path.clone(),
+            source,
+        })?;
+    lock.lock_exclusive()
+        .map_err(|source| GroupsError::Io { path, source })?;
+    Ok(lock)
 }
 
 /// Reads the feature groups of the workspace at `root`. A workspace with no file has none.
@@ -231,6 +254,7 @@ fn unique_id<'a>(prefix: &str, label: &str, existing: impl Iterator<Item = &'a S
 /// Returns an error for an empty or over-long name or when the file cannot be read or written.
 pub fn create_group(root: &Path, label: &str) -> Result<FeatureGroups, GroupsError> {
     let label = clean_label(label, "group")?;
+    let _lock = lock_groups(root)?;
     let mut groups = load_feature_groups(root)?;
     let id = unique_id("group", &label, groups.groups.iter().map(|group| &group.id));
     groups.groups.push(FeatureGroupEntry {
@@ -254,6 +278,7 @@ pub fn rename_group(
     label: &str,
 ) -> Result<FeatureGroups, GroupsError> {
     let label = clean_label(label, "group")?;
+    let _lock = lock_groups(root)?;
     let mut groups = load_feature_groups(root)?;
     let group = groups
         .groups
@@ -271,6 +296,7 @@ pub fn rename_group(
 ///
 /// Returns an error when the group does not exist or the file cannot be read or written.
 pub fn delete_group(root: &Path, group_id: &str) -> Result<FeatureGroups, GroupsError> {
+    let _lock = lock_groups(root)?;
     let mut groups = load_feature_groups(root)?;
     let position = groups
         .groups
@@ -327,6 +353,7 @@ pub fn save_feature(
 ) -> Result<FeatureGroups, GroupsError> {
     let label = clean_label(&input.label, "feature")?;
     let description = clean_description(&input.description)?;
+    let _lock = lock_groups(root)?;
     if !matches!(input.status.as_str(), "ready" | "wip" | "deprecated") {
         return Err(GroupsError::Rejected(
             "The status must be ready, wip or deprecated.".to_owned(),
@@ -407,6 +434,7 @@ pub fn save_feature(
 ///
 /// Returns an error when the feature does not exist or the file cannot be read or written.
 pub fn delete_feature(root: &Path, feature_id: &str) -> Result<FeatureGroups, GroupsError> {
+    let _lock = lock_groups(root)?;
     let mut groups = load_feature_groups(root)?;
     if !groups
         .features
@@ -505,6 +533,22 @@ mod tests {
         assert_eq!(groups.groups.len(), 1);
         assert_eq!(groups.groups[0].id, "group:core-engine");
         assert_eq!(groups.groups[0].label, "Core engine");
+    }
+
+    #[test]
+    fn concurrent_group_creates_keep_both_updates() {
+        let project = TempProject::new("concurrent-create");
+        let root = project.0.clone();
+        let first = std::thread::spawn(move || create_group(&root, "First").unwrap());
+        let root = project.0.clone();
+        let second = std::thread::spawn(move || create_group(&root, "Second").unwrap());
+        first.join().unwrap();
+        second.join().unwrap();
+
+        let groups = load_feature_groups(&project.0).unwrap();
+        assert_eq!(groups.groups.len(), 2);
+        assert!(groups.groups.iter().any(|group| group.label == "First"));
+        assert!(groups.groups.iter().any(|group| group.label == "Second"));
     }
 
     #[test]
