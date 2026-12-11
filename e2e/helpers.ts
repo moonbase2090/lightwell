@@ -287,7 +287,7 @@ export async function gotoIpc(page: Page, overrides: {
         case "delete_feature_group":
         case "save_workspace_feature":
         case "delete_workspace_feature":
-          return featureGroupsCommand(cmd, args, caps.maps[String(args.path)]);
+          return featureGroupsCommand(cmd, args, Reflect.get(caps.maps, String(args.path)) as Parameters<typeof featureGroupsCommand>[2]);
         case "add_workspace_note":
         case "edit_workspace_note": {
           notesRevision += 1;
