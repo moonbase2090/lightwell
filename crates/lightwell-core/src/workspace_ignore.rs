@@ -2,7 +2,7 @@ use std::path::{Component, Path};
 use std::sync::OnceLock;
 
 const IGNORED_DIRECTORY_NAMES_JSON: &str =
-    include_str!("../../../shared/workspace-ignored-directories.json");
+    include_str!("../resources/workspace-ignored-directories.json");
 
 fn ignored_directory_names() -> &'static [&'static str] {
     static NAMES: OnceLock<Vec<&'static str>> = OnceLock::new();

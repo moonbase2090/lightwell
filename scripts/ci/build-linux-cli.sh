@@ -11,5 +11,5 @@ case "$target" in
 esac
 
 CARGO_ZIGBUILD_ZIG_PATH=zig cargo zigbuild \
-  --release --locked -p lightwell-cli \
+  --release --locked -p lightwell \
   --target "$target.2.28"

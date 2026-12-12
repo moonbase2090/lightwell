@@ -48,13 +48,13 @@ jobs:
       - run: cargo test -p lightwell-core --lib --locked
       - name: Exercise project note save, stale marking, and removal
         run: |
-          cargo build --locked -p lightwell-cli
+          cargo build --locked -p lightwell
           scripts/smoke-project-notes.sh "$GITHUB_WORKSPACE/target/debug/lightwell"
       - name: Extract a schema-v1 map with the Rust CLI
         run: |
-          cargo run --quiet --locked -p lightwell-cli -- --help
-          cargo run --quiet --locked -p lightwell-cli -- open --help
-          cargo run --quiet --locked -p lightwell-cli -- extract . -o "$RUNNER_TEMP/lightwell-cli-map.json" --name Lightwell
+          cargo run --quiet --locked -p lightwell -- --help
+          cargo run --quiet --locked -p lightwell -- open --help
+          cargo run --quiet --locked -p lightwell -- extract . -o "$RUNNER_TEMP/lightwell-cli-map.json" --name Lightwell
           node_modules/.bin/tsx scripts/check-map.ts "$RUNNER_TEMP/lightwell-cli-map.json"
       - name: Watch a Rust source change with the Rust CLI
         run: node scripts/check-live-refresh.mjs "$GITHUB_WORKSPACE/target/debug/lightwell"

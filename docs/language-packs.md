@@ -71,11 +71,11 @@ Run the parity gate after changing a manifest, built-in pack, or loader:
 npm run check:language-packs
 ```
 
-The command regenerates the built-in catalog and fails if it changed, verifies that the bundled and workspace sample manifests match, and runs the TypeScript and Rust loader tests. Commit the generated catalog after an intentional built-in change:
+The command regenerates both the web catalog and the copy embedded by the Rust crate, fails if either changed, verifies that the bundled and workspace sample manifests match, and runs the TypeScript and Rust loader tests. The full npm test suite also checks that both packaged Rust resources match their shared sources. Commit both generated catalogs after an intentional built-in change:
 
 ```sh
 npm run generate:language-packs
-git add src/languages/manifests/builtin.language-packs.json
+git add src/languages/manifests/builtin.language-packs.json crates/lightwell-core/resources/builtin.language-packs.json
 ```
 
 The complete sample lives at `crates/lightwell-core/fixtures/language-pack-sample`. TOML is the built-in example loaded from a version 1 JSON manifest.

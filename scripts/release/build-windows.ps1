@@ -46,7 +46,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Lightwell GUI build failed.' }
         New-Item -ItemType Directory -Force -Path (Join-Path $payloadPath 'bin') | Out-Null
         Copy-Item -Force -LiteralPath (Join-Path $binDir 'lightwell.exe') -Destination (Join-Path $payloadPath 'Lightwell.exe')
-        cargo build --locked --release --target $Target -p lightwell-cli
+        cargo build --locked --release --target $Target -p lightwell
         if ($LASTEXITCODE -ne 0) { throw 'Lightwell CLI build failed.' }
         Copy-Item -Force -LiteralPath (Join-Path $binDir 'lightwell.exe') -Destination (Join-Path $payloadPath 'bin\lightwell.exe')
     }

@@ -1982,6 +1982,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "lightwell"
+version = "0.1.36"
+dependencies = [
+ "lightwell-core",
+ "serde_json",
+]
+
+[[package]]
 name = "lightwell-app"
 version = "0.1.36"
 dependencies = [
@@ -1997,14 +2005,6 @@ dependencies = [
  "tauri-plugin-updater",
  "tempfile",
  "url",
-]
-
-[[package]]
-name = "lightwell-cli"
-version = "0.1.36"
-dependencies = [
- "lightwell-core",
- "serde_json",
 ]
 
 [[package]]

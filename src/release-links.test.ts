@@ -54,7 +54,7 @@ test("release packaging versions match the package version", () => {
   const pkgbuild = readRepoText(new URL("../packaging/arch/PKGBUILD", import.meta.url));
   assert.equal(pkgbuild.match(/^pkgver=(.+)$/m)?.[1], version);
   const cargoLock = readRepoText(new URL("../Cargo.lock", import.meta.url));
-  for (const name of ["lightwell-app", "lightwell-cli", "lightwell-core"]) {
+  for (const name of ["lightwell-app", "lightwell", "lightwell-core"]) {
     const entry = cargoLock.split("[[package]]").find((block) => block.includes(`name = "${name}"\n`));
     assert.equal(entry?.match(/^version = "([^"]+)"$/m)?.[1], version, `${name} lock version`);
   }

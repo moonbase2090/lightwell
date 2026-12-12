@@ -196,7 +196,7 @@ struct ManifestCandidate {
 
 pub fn builtin_language_pack_manifests(
 ) -> Result<Vec<LanguagePackManifest>, LanguagePackLoaderError> {
-    let source = include_str!("../../../src/languages/manifests/builtin.language-packs.json");
+    let source = include_str!("../resources/builtin.language-packs.json");
     let manifests: Vec<LanguagePackManifest> = serde_json::from_str(source).map_err(|error| {
         LanguagePackLoaderError::BuiltinManifest(format!(
             "Could not parse the built-in language pack catalog: {error}"

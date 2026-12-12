@@ -1,16 +1,19 @@
 [package]
-name = "lightwell-cli"
+name = "lightwell"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "Command-line interface for Lightwell Rust workspace maps"
+description = "Command-line tools for inspecting and validating Lightwell workspaces"
+readme = "../../README.md"
+keywords = ["code-analysis", "workspace", "dependency-graph"]
+categories = ["command-line-utilities", "development-tools"]
 
 [[bin]]
 name = "lightwell"
 path = "src/main.rs"
 
 [dependencies]
-lightwell-core = { path = "../lightwell-core" }
+lightwell-core = { version = "0.1.36", path = "../lightwell-core" }
 serde_json.workspace = true

@@ -36,7 +36,7 @@ test("windows runs the npm suite and the cargo tests", () => {
   assert.equal(block.includes("setup-mingw"), false);
   assert.match(block, /npm test\n/);
   assert.match(block, /cargo test -p lightwell-core --lib --locked/);
-  assert.match(block, /cargo test -p lightwell-cli --locked/);
+  assert.match(block, /cargo test -p lightwell --locked/);
   assert.match(block, /cargo test -p lightwell-app --bin lightwell --locked/);
   assert.match(block, /python scripts\/release\/windows_msi_test.py/);
 });

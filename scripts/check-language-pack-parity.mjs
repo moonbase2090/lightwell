@@ -3,11 +3,12 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
 const catalogPath = "src/languages/manifests/builtin.language-packs.json";
+const packagedCatalogPath = "crates/lightwell-core/resources/builtin.language-packs.json";
 const bundledSamplePath = "resources/language-packs/demo/language-pack.json";
 const workspaceSamplePath = "crates/lightwell-core/fixtures/language-pack-sample/.lightwell/language-packs/demo.language-pack.json";
 
 run(npmCommand(), ["run", "generate:language-packs"]);
-run("git", ["diff", "--exit-code", "--", catalogPath]);
+run("git", ["diff", "--exit-code", "--", catalogPath, packagedCatalogPath]);
 
 assert.deepEqual(
   readJson(bundledSamplePath),
